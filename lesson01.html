@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: AI Fundamentals for Educators | AI-101 AI Fundamentals for Educators</title>
+<meta name="description" content="AI-101 Lesson 1: what artificial intelligence is, how a model learns from training data and answers through inference, and where your judgment fits in AI-assisted teaching.">
+<script>(function(){try{var t=localStorage.getItem('ai101-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#7a859b; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab; --primary-tint:#e7eefb;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff; --flag:#b0233a;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb;
+  color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem;margin-top:1.6rem}
+h4{font-size:1.05rem;margin-top:1rem}
+p{margin:0 0 .9em;max-width:70ch}
+ul,ol{max-width:70ch}
+li{margin:.25rem 0}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:.75rem}
+
+/* header (from the launch page) */
+.site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+.theme-toggle .i-sun{display:none}
+.theme-toggle[aria-pressed="true"] .i-sun{display:inline}
+.theme-toggle[aria-pressed="true"] .i-moon{display:none}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav: breadcrumb and lesson links */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.page-nav ol,.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem;max-width:none}
+.page-nav li{margin:0}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs li+li::before{content:"\203A";margin-right:.6rem;color:var(--muted)}
+.crumbs [aria-current="page"]{display:inline-block;padding:.45rem .1rem;font-size:.95rem;color:var(--text)}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{padding-top:clamp(2rem,5vw,3.25rem);padding-bottom:clamp(2rem,5vw,3.25rem)}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.hero .subtitle{font-size:1.2rem;font-style:italic;color:var(--muted);margin-top:-.2rem}
+.hero-summary{font-size:1.1rem}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;max-width:none}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700;margin:0}
+
+/* layout with roadmap */
+.layout > *{min-width:0}
+.layout{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-top:2rem;padding-bottom:2rem}
+.roadmap{position:sticky;top:5.5rem;max-height:calc(100vh - 6.5rem);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem 1.1rem}
+.roadmap h2{font-size:1.15rem;margin-bottom:.6rem}
+.roadmap ol{list-style:none;margin:0;padding:0}
+.roadmap li{margin:.1rem 0}
+.roadmap a{display:flex;gap:.5rem;align-items:flex-start;padding:.35rem .25rem;min-height:2rem;font-size:.95rem;line-height:1.35}
+.roadmap .rm-num{flex:none;min-width:1.4rem;font-weight:700}
+.roadmap .rm-done{flex:none;margin-left:auto;font-weight:700;color:var(--accent)}
+.progress-wrap{margin-top:.9rem;border-top:1px solid var(--border);padding-top:.8rem}
+.progress-wrap label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.3rem}
+progress{width:100%;height:1rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.92rem;font-weight:700}
+@media (max-width:56rem){.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}.roadmap{position:static;max-height:none}}
+@media (max-width:40rem),(max-height:32rem){.roadmap{top:1rem}}
+
+/* lesson sections */
+.lesson-section{padding:0 0 2.25rem;margin-bottom:2.25rem;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section:last-child{border-bottom:0}
+.sec-num{display:inline-grid;place-items:center;min-width:2rem;height:2rem;margin-right:.5rem;border-radius:.35rem;background:var(--primary-tint);color:var(--primary);font-size:1.05rem;border:1.5px solid var(--primary);vertical-align:.15em}
+.done-check{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--border);border-radius:.4rem;max-width:max-content;font-weight:700}
+.done-check input{width:1.5rem;height:1.5rem;accent-color:var(--accent);margin:0;flex:none}
+.lead{font-size:1.08rem}
+
+/* callouts */
+.callout{border:1px solid var(--border-strong);border-left:8px solid var(--primary);background:var(--card);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0;max-width:72ch}
+.callout p:last-child{margin-bottom:0}
+.callout .callout-title{font-weight:700;margin-bottom:.35rem;display:flex;align-items:center;gap:.45rem;color:var(--heading)}
+.callout.mistake{border-left-color:var(--flag)}
+.callout.field{border-left-color:var(--accent);background:var(--accent-tint)}
+.callout.tip{border-left-color:var(--d4)}
+.callout.job{border-left-color:var(--d3);background:var(--surface)}
+
+/* figures */
+figure{margin:1.25rem 0;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem}
+figure svg{width:100%;height:auto;display:block;max-width:44rem;margin:0 auto}
+.fig-scroll{overflow-x:auto}
+.fig-scroll:focus-visible{outline:3px solid var(--focus)}
+@media (max-width:40rem){.fig-scroll svg{min-width:34rem}}
+figcaption{font-size:.95rem;color:var(--muted);margin-top:.6rem}
+figcaption strong{color:var(--text)}
+.dg .box{fill:var(--card);stroke:var(--border-strong);stroke-width:1.5}
+.dg .box-a{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg .box-p{fill:var(--primary-tint);stroke:var(--primary);stroke-width:2}
+.dg .box-w{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.dg .lbl{font-family:Georgia,serif;font-size:16px;font-weight:700;fill:var(--heading)}
+.dg .sub{font-family:Arial,sans-serif;font-size:13px;fill:var(--muted)}
+.dg .arrow{stroke:var(--primary);stroke-width:2.5;fill:none}
+.dg .head{fill:var(--primary)}
+.dg .ring1{fill:var(--surface);stroke:var(--border-strong);stroke-width:2}
+.dg .ring2{fill:var(--primary-tint);stroke:var(--primary);stroke-width:2}
+.dg .ring3{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+details.desc{margin-top:.5rem}
+details.desc summary,details.warm summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center;color:var(--link)}
+details.warm{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.1rem 1rem;margin:.6rem 0;max-width:72ch}
+details.warm[open]{padding-bottom:.8rem}
+details.warm summary{color:var(--heading)}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+.table-wrap:focus-visible{outline:3px solid var(--focus)}
+table{border-collapse:collapse;width:100%;min-width:36rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+tbody th{font-weight:700}
+.placeholder,.verify{font-weight:700;color:var(--flag)}
+
+/* objectives */
+.objectives{padding-left:1.4rem}
+.objectives li{margin:.55rem 0}
+.bloom{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.02rem .45rem;border:1.5px solid var(--primary);color:var(--primary);background:var(--card);margin-left:.3rem;white-space:nowrap}
+
+/* interactive tools */
+.tool{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.5rem;padding:1.25rem;margin:1.5rem 0;display:grid;gap:1rem}
+.tool.practice{border-top-color:var(--accent)}
+.tool > h3,.tool > h4{margin:0}
+.task{font-weight:700;margin:0}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0;min-width:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;min-height:2.5rem}
+.choice input{width:1.5rem;height:1.5rem;accent-color:var(--primary);margin:.15rem 0 0;flex:none}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="text"],select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+.btn-primary:hover,.btn-secondary:hover,.btn-plain:hover{text-decoration:underline}
+.feedback{margin:0;padding:.7rem .9rem;border-radius:.4rem;border:1px solid var(--border);background:var(--surface);max-width:72ch}
+.feedback:empty{display:none}
+.feedback.ok{border-left:6px solid var(--accent)}
+.feedback.no{border-left:6px solid var(--flag)}
+.readout{display:grid;gap:.4rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.9rem 1rem}
+.readout p{margin:0}
+.readout dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}
+.readout dt{font-weight:700}
+.readout dd{margin:0}
+.train-list{list-style:none;padding:0;margin:0;display:grid;gap:.25rem;max-width:none}
+.train-list li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem;padding:.35rem .5rem;border:1px solid var(--border);border-radius:.35rem;margin:0}
+.train-list input{width:1.5rem;height:1.5rem;margin:.15rem 0 0;flex:none;accent-color:var(--primary)}
+.train-list .lab-tag{margin-left:auto;flex:none;font-size:.85rem;font-weight:700;border:1.5px solid currentColor;border-radius:.3rem;padding:0 .4rem}
+.lab-i{color:var(--primary)}
+.lab-p{color:var(--accent)}
+.missions{margin:0;padding-left:1.4rem}
+.status-pill{display:inline-block;font-weight:700;border-radius:.3rem;padding:.1rem .55rem;border:2px solid currentColor}
+.st-hold{color:var(--flag)}
+.st-revise{color:var(--d3)}
+.st-ready{color:var(--accent)}
+.flags{margin:.3rem 0 0;padding-left:1.2rem}
+.statement{font-style:italic}
+.source-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem;max-width:72ch}
+.source-box p:last-child,.source-box ol:last-child{margin-bottom:0}
+.steps{padding-left:1.4rem}
+.steps li{margin:.5rem 0}
+.claim{border:1px solid var(--border);border-radius:.4rem;padding:.7rem .9rem}
+
+/* practice queue and self-check */
+.q-block{border:1px solid var(--border);border-radius:.45rem;padding:1rem;display:grid;gap:.7rem;background:var(--card)}
+.q-block .q-meta{font-size:.85rem;color:var(--muted);margin:0}
+.q-why{margin:.3rem 0 0;padding-left:1.2rem}
+.score{font-size:1.1rem;font-weight:700}
+.not-graded{color:var(--muted)}
+
+/* glossary */
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));max-width:none}
+.flip-grid li{margin:0}
+.flip{width:100%;height:100%;min-height:7.5rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.4rem;text-align:left;font:inherit;color:var(--text);background:var(--card);border:2px solid var(--control-border);border-radius:.5rem;padding:.9rem 1rem;cursor:pointer}
+.flip .term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem;color:var(--heading)}
+.flip .def{font-size:.98rem;line-height:1.5}
+.flip .flip-hint{margin-top:auto;font-size:.88rem;font-weight:700;color:var(--link)}
+.flip[aria-expanded="true"]{background:var(--primary-tint);border-color:var(--primary)}
+
+/* next steps cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));max-width:none}
+.card-grid li{margin:0}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem}
+.card h3{margin:0;font-size:1.15rem}
+.card p{margin:0}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;font-weight:700;font-size:.92rem;border-radius:.3rem;padding:.15rem .55rem;border:1.5px solid currentColor}
+.type-lesson{color:var(--primary);background:var(--primary-tint)}
+.type-activity{color:var(--accent);background:var(--accent-tint)}
+.type-lab{color:var(--heading);background:var(--surface)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media (forced-colors:active){.flip[aria-expanded="true"],.filter-btn{border:2px solid CanvasText}.sec-num{border:1px solid CanvasText}}
+@media print{.site-header{position:static}.page-nav,.theme-toggle,.skip-link,.roadmap,.tool-actions,.done-check{display:none}.layout{display:block}.flip .def{display:block!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lesson" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">AI-101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">AI-101 </span>Lesson 1: AI Fundamentals for Educators</p>
+      <p class="site-meta">Section <span class="placeholder">[SECTION: insert]</span>. Day 1, Lesson 1 of 8, about 2 hours</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>Dark theme</button>
+  </div>
+</header>
+
+<div class="page-nav">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="index.html">Course home</a></li>
+        <li><a href="index.html#lessons">Lessons</a></li>
+        <li><span aria-current="page">Lesson 1</span></li>
+      </ol>
+    </nav>
+    <nav aria-label="Lesson pages">
+      <ul>
+        <li><a href="index.html">‹ Previous: Course home</a></li>
+        <li><a href="activity01.html">Activity 1<span class="sr-only">: Predictive or generative? Scenario sorter</span></a></li>
+        <li><a href="lab01.html">Lab 1<span class="sr-only">: Map an AI use case for your course</span></a></li>
+        <li><a href="lesson02.html">Next: Lesson 2 ›<span class="sr-only">, Using Large Language Models</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div class="hero-top">
+        <span class="num-badge" aria-hidden="true">1</span>
+        <span class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chip"></use></svg>AI foundations and models</span>
+      </div>
+      <h1 id="page-title"><span class="sr-only">Lesson 1: </span>AI Fundamentals for Educators</h1>
+      <p class="subtitle">What AI is, how it learns, and where your judgment fits</p>
+      <p class="hero-summary">Welcome to AI-101. In this first lesson you sort out what artificial intelligence (AI) is, follow how a model learns from data and then answers your prompts, and practice spotting where your judgment has to step in. Over the next two days, every lesson adds one piece to a pilot-ready mini-unit for a course you teach.</p>
+      <ul class="chips" aria-label="Lesson facts">
+        <li>9 sections</li>
+        <li>7 objectives</li>
+        <li>2 interactive explorers</li>
+        <li>10-question self-check</li>
+        <li>About 2 hours</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <aside class="roadmap" aria-labelledby="roadmap-title">
+      <nav aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Lesson roadmap</h2>
+        <ol id="roadmap-list">
+          <li><a href="#s1"><span class="rm-num">1</span><span>Why this matters</span><span class="rm-done" data-done-for="s1"></span></a></li>
+          <li><a href="#s2"><span class="rm-num">2</span><span>AI defined</span><span class="rm-done" data-done-for="s2"></span></a></li>
+          <li><a href="#s3"><span class="rm-num">3</span><span>How AI works</span><span class="rm-done" data-done-for="s3"></span></a></li>
+          <li><a href="#s4"><span class="rm-num">4</span><span>Examples</span><span class="rm-done" data-done-for="s4"></span></a></li>
+          <li><a href="#s5"><span class="rm-num">5</span><span>How AI is disrupting higher education</span><span class="rm-done" data-done-for="s5"></span></a></li>
+          <li><a href="#s6"><span class="rm-num">6</span><span>Use AI to improve learning, engagement, and assessment</span><span class="rm-done" data-done-for="s6"></span></a></li>
+          <li><a href="#s7"><span class="rm-num">7</span><span>Practice: triage the request queue</span><span class="rm-done" data-done-for="s7"></span></a></li>
+          <li><a href="#s8"><span class="rm-num">8</span><span>Key terms</span><span class="rm-done" data-done-for="s8"></span></a></li>
+          <li><a href="#s9"><span class="rm-num">9</span><span>Check your understanding</span><span class="rm-done" data-done-for="s9"></span></a></li>
+          <li><a href="#next"><span class="rm-num" aria-hidden="true">›</span><span>Next steps</span></a></li>
+        </ol>
+      </nav>
+      <div class="progress-wrap">
+        <label for="progress-bar">Your progress</label>
+        <progress id="progress-bar" max="9" value="0">0 of 9</progress>
+        <p class="progress-text" id="progress-text" aria-live="polite">0 of 9 sections done</p>
+      </div>
+    </aside>
+
+    <div class="content">
+
+<!-- SECTION 1 -->
+<section class="lesson-section" id="s1" aria-labelledby="s1-title">
+  <h2 id="s1-title"><span class="sec-num" aria-hidden="true">1</span><span class="sr-only">Section 1: </span>Why this matters and what you will learn</h2>
+
+  <div class="callout job">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-work"></use></svg>On the job</p>
+    <p>Dr. Amara Reyes teaches a first-year nursing course. On Sunday night she pastes her medication-safety handout into an AI assistant and asks for a ten-question quiz. Thirty seconds later she has a polished quiz with an answer key.</p>
+    <p>Question 7 looks perfect, but it tests a dosing rule that is not in her handout. If she posts the quiz as it is, her students will study a rule she never taught. The tool did the drafting. Checking the quiz, and deciding whether to post it, is still her job.</p>
+  </div>
+
+  <p>AI is already in the tools you and your students use: learning management systems, word processors, search engines, and many workplace systems your graduates will meet. This lesson gives you the core ideas you need to use those tools well and to teach your students to do the same.</p>
+
+  <h3>Warm up: what do you already know?</h3>
+  <p>Think about each question before you open it. There are no wrong answers here.</p>
+  <details class="warm"><summary>Where did you meet AI this week?</summary><p>Common answers include autocomplete in email, photo search on a phone, map routes that avoid traffic, streaming recommendations, and chat assistants. Many of these do not generate anything. They sort, rank, or predict. Keep that in mind for Section 3.</p></details>
+  <details class="warm"><summary>Have you ever trusted a confident answer that turned out to be wrong?</summary><p>Most of us have, from a person or a website. AI chat tools write in a smooth, confident style whether they are right or wrong. In Section 4 you practice checking that kind of answer against a source.</p></details>
+  <details class="warm"><summary>Which teaching task takes most of your time?</summary><p>Hold on to your answer. It might be writing practice questions, giving feedback, or updating examples. In Section 6 and in Lab 1 you map that task to a possible AI use and name the decision that stays with you.</p></details>
+
+  <h3 id="objectives-title">What you will learn</h3>
+  <p>By the end of this lesson, you will be able to:</p>
+  <ol class="objectives" aria-labelledby="objectives-title">
+    <li><strong>Explain</strong> how artificial intelligence (AI), machine learning, and deep learning relate to one another, using classroom examples. <span class="bloom">Bloom’s: Understand</span></li>
+    <li><strong>Classify</strong> an AI task as rule-based automation, classification, numeric prediction, or generation by examining what the system takes in and produces. <span class="bloom">Bloom’s: Understand</span></li>
+    <li><strong>Distinguish</strong> training from inference in a simple model workflow, including why submitting a prompt does not retrain the model. <span class="bloom">Bloom’s: Analyze</span></li>
+    <li><strong>Detect</strong> a hallucination in a fluent AI explanation by comparing its claims with the source. <span class="bloom">Bloom’s: Analyze</span></li>
+    <li><strong>Recommend</strong> an AI use that improves learning, engagement, or assessment in a given course scenario, with one expected benefit and one risk. <span class="bloom">Bloom’s: Evaluate</span></li>
+    <li><strong>Critique</strong> an AI-assisted teaching task by naming a plausible error, bias, or data-handling concern and the human review step that addresses it. <span class="bloom">Bloom’s: Evaluate</span></li>
+    <li><strong>Design</strong> an AI-assisted instructional use case with a measurable learning outcome, appropriate inputs, and a clear standard for release. <span class="bloom">Bloom’s: Create</span></li>
+  </ol>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 1 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 720 150" role="img" aria-labelledby="f1-t f1-d">
+      <title id="f1-t">Your two-day journey</title>
+      <desc id="f1-d">Three boxes connected by arrows: Day 1, Lessons 1 to 4, understand and prompt AI; Day 2, Lessons 5 to 8, build, assess, and release; then your pilot-ready mini-unit.</desc>
+      <rect class="box-p" x="10" y="30" width="200" height="90" rx="10"/>
+      <text class="lbl" x="110" y="68" text-anchor="middle">Day 1</text>
+      <text class="sub" x="110" y="92" text-anchor="middle">Lessons 1 to 4: understand</text>
+      <text class="sub" x="110" y="108" text-anchor="middle">and prompt AI</text>
+      <path class="arrow" d="M214 75h46"/><path class="head" d="M262 75l-10-6v12z"/>
+      <rect class="box-p" x="266" y="30" width="200" height="90" rx="10"/>
+      <text class="lbl" x="366" y="68" text-anchor="middle">Day 2</text>
+      <text class="sub" x="366" y="92" text-anchor="middle">Lessons 5 to 8: build,</text>
+      <text class="sub" x="366" y="108" text-anchor="middle">assess, and release</text>
+      <path class="arrow" d="M470 75h46"/><path class="head" d="M518 75l-10-6v12z"/>
+      <rect class="box-a" x="522" y="30" width="188" height="90" rx="10"/>
+      <text class="lbl" x="616" y="68" text-anchor="middle">Your mini-unit</text>
+      <text class="sub" x="616" y="92" text-anchor="middle">pilot-ready, for a</text>
+      <text class="sub" x="616" y="108" text-anchor="middle">course you teach</text>
+    </svg></div>
+    <figcaption><strong>Figure 1.</strong> Day 1 builds your understanding of AI and prompting. Day 2 turns it into an accessible lesson, an aligned assessment, and a tested release. Each lab adds one piece to your mini-unit.</figcaption>
+  </figure>
+
+  <label class="done-check"><input type="checkbox" data-section="s1">I finished this section<span class="sr-only">: Section 1, Why this matters and what you will learn</span></label>
+</section>
+
+<!-- SECTION 2 -->
+<section class="lesson-section" id="s2" aria-labelledby="s2-title">
+  <h2 id="s2-title"><span class="sec-num" aria-hidden="true">2</span><span class="sr-only">Section 2: </span>AI defined</h2>
+
+  <p class="lead">Start with three tools a college might use. A gradebook formula drops each student’s lowest quiz score. An email filter moves spam out of your inbox. A video platform writes captions as an instructor speaks. Only two of these are AI. Here is why.</p>
+
+  <p>The gradebook follows a rule a person wrote: “find the lowest score and remove it.” That is <strong>rule-based automation</strong>. It never learns, and it does exactly what the rule says. The spam filter is different. Nobody wrote a rule for every spam message. Instead, the filter learned patterns from many examples of spam and normal mail.</p>
+
+  <h3>Three nested ideas</h3>
+  <p><strong>Artificial intelligence (AI)</strong> is the broad field of building computer systems that do tasks we usually link to human thinking, such as recognizing speech, sorting information, making predictions, or writing text. The term dates to a 1955 research proposal for a summer workshop at Dartmouth College. <span class="verify">[VERIFY: 1955 Dartmouth proposal by John McCarthy and colleagues]</span></p>
+  <p><strong>Machine learning</strong> is the part of AI in which a system learns patterns from examples instead of following rules a person wrote. The spam filter is machine learning.</p>
+  <p><strong>Deep learning</strong> is the part of machine learning that uses large <strong>neural networks</strong>, layered math structures loosely inspired by the brain. Deep learning powers speech-to-text captions, image recognition, and chat assistants such as ChatGPT, Claude, and Microsoft Copilot.</p>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 2 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 640 330" role="img" aria-labelledby="f2-t f2-d">
+      <title id="f2-t">AI contains machine learning, which contains deep learning</title>
+      <desc id="f2-d">Three nested ovals. The outer oval is artificial intelligence. Inside it is machine learning, and inside that is deep learning. Example placed in AI but outside machine learning: a hand-built tutoring decision tree. In machine learning: a spam filter. In deep learning: automatic captions and chat assistants. Outside all three: a gradebook formula, which is rule-based automation.</desc>
+      <ellipse class="ring1" cx="330" cy="170" rx="300" ry="150"/>
+      <ellipse class="ring2" cx="380" cy="190" rx="220" ry="115"/>
+      <ellipse class="ring3" cx="430" cy="210" rx="135" ry="75"/>
+      <text class="lbl" x="110" y="95">Artificial intelligence</text>
+      <text class="sub" x="70" y="170">rule-based expert system,</text>
+      <text class="sub" x="70" y="186">such as a hand-built</text>
+      <text class="sub" x="70" y="202">tutoring decision tree</text>
+      <text class="lbl" x="270" y="112">Machine learning</text>
+      <text class="sub" x="230" y="150">spam filter</text>
+      <text class="lbl" x="370" y="190">Deep learning</text>
+      <text class="sub" x="345" y="215">automatic captions,</text>
+      <text class="sub" x="345" y="232">chat assistants</text>
+      <text class="sub" x="470" y="30">Outside AI: gradebook formula</text>
+    </svg></div>
+    <figcaption><strong>Figure 2.</strong> Each circle sits inside the one before it. All deep learning is machine learning, and all machine learning is AI, but not the other way around.</figcaption>
+    <details class="desc"><summary>Text description of Figure 2</summary><p>The largest oval is labeled artificial intelligence. It includes a hand-built tutoring decision tree, an older style of AI that follows expert-written rules. Inside it, a smaller oval labeled machine learning includes a spam filter. Inside that, the smallest oval, deep learning, includes automatic captions and chat assistants. A gradebook formula sits outside all three ovals because it is simple rule-based automation.</p></details>
+  </figure>
+
+  <div class="callout field">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-work"></use></svg>In the field</p>
+    <p>When a vendor says a product “uses AI,” ask what the system actually does. Does it follow fixed rules, learn from data, or generate new content? The answer tells you what kind of mistakes to expect and what you need to check.</p>
+  </div>
+
+  <div class="tool practice" data-practice="s2">
+    <h3>Practice: AI, machine learning, or neither?</h3>
+    <p class="task">Your task: Decide where one campus tool fits, then check your answer.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s2">I finished this section<span class="sr-only">: Section 2, AI defined</span></label>
+</section>
+
+<!-- SECTION 3 -->
+<section class="lesson-section" id="s3" aria-labelledby="s3-title">
+  <h2 id="s3-title"><span class="sec-num" aria-hidden="true">3</span><span class="sr-only">Section 3: </span>How AI works</h2>
+
+  <p class="lead">Imagine a college wants a tool that flags discussion posts that need an instructor’s reply. Nobody writes a rule for every possible post. Instead, the team collects hundreds of past posts and labels each one “needs instructor” or “peers can answer.”</p>
+
+  <h3>Two stages: training, then inference</h3>
+  <p>Those labeled posts are the <strong>training data</strong>: the examples a system learns from. During <strong>training</strong>, the system adjusts millions of internal numbers until its guesses match the labels as closely as it can. The result is a <strong>model</strong>, a saved set of learned patterns.</p>
+  <p>Later, a new post arrives. The model reads it and produces a label. That step is <strong>inference</strong>: using a trained model to produce an output for new input. Inference happens every time you use the tool. Training happens before, usually much less often, and usually by the company that built the model.</p>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 3 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 720 260" role="img" aria-labelledby="f3-t f3-d">
+      <title id="f3-t">Training builds the model; inference uses it</title>
+      <desc id="f3-d">Top row, training: training data, then training, then the model. Bottom row, inference: your prompt or new input goes into the same model, which produces an output. A dashed note says inference does not change the model.</desc>
+      <text class="lbl" x="10" y="30">Training (before you use it)</text>
+      <rect class="box-p" x="10" y="45" width="170" height="70" rx="10"/>
+      <text class="lbl" x="95" y="78" text-anchor="middle">Training data</text>
+      <text class="sub" x="95" y="98" text-anchor="middle">labeled examples</text>
+      <path class="arrow" d="M184 80h56"/><path class="head" d="M242 80l-10-6v12z"/>
+      <rect class="box-p" x="246" y="45" width="170" height="70" rx="10"/>
+      <text class="lbl" x="331" y="78" text-anchor="middle">Training</text>
+      <text class="sub" x="331" y="98" text-anchor="middle">adjusts the numbers</text>
+      <path class="arrow" d="M420 80h56"/><path class="head" d="M478 80l-10-6v12z"/>
+      <rect class="box-a" x="482" y="45" width="220" height="190" rx="10"/>
+      <text class="lbl" x="592" y="140" text-anchor="middle">Model</text>
+      <text class="sub" x="592" y="160" text-anchor="middle">saved learned patterns</text>
+      <text class="lbl" x="10" y="160">Inference (every time you use it)</text>
+      <rect class="box" x="10" y="175" width="170" height="60" rx="10"/>
+      <text class="lbl" x="95" y="203" text-anchor="middle">Your prompt</text>
+      <text class="sub" x="95" y="222" text-anchor="middle">or new input</text>
+      <path class="arrow" d="M184 205h294"/><path class="head" d="M480 205l-10-6v12z"/>
+      <text class="sub" x="300" y="196" text-anchor="middle">reads, but does not change, the model</text>
+      <path class="dash" d="M592 238v8"/>
+    </svg></div>
+    <figcaption><strong>Figure 3.</strong> Training turns examples into a model. Inference sends new input through that finished model to get an output.</figcaption>
+    <details class="desc"><summary>Text description of Figure 3</summary><p>The top row shows training: labeled training data goes into a training step that adjusts the model’s numbers, which produces the model. The bottom row shows inference: your prompt or new input goes into the same model, which reads it and returns an output. The arrow is labeled “reads, but does not change, the model.”</p></details>
+  </figure>
+
+  <div class="callout mistake">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “I trained the AI on my rubric”</p>
+    <p>A <strong>prompt</strong> is the input you give an AI tool at inference time. When you paste a rubric into a chat, the tool reads it as part of that conversation. You have not trained the model, and it does not learn your rubric permanently. Some tools offer memory features or saved instructions, but those feed your text back in as input.</p>
+    <p>A separate question is whether a company may use your conversations to train <em>future</em> versions of its model. That depends on the tool, your account type, and your settings. <span class="verify">[VERIFY: current data-use and training settings for ChatGPT, Claude, and Microsoft Copilot under your college accounts]</span> Treat it as a data-handling question, not as something your prompt does to the model.</p>
+  </div>
+
+  <h3>What a model produces: classify, predict, or generate</h3>
+  <p>Models differ in what they put out. Looking at the output is the fastest way to tell what kind of system you have.</p>
+  <div class="table-wrap" role="region" aria-labelledby="t1-cap" tabindex="0">
+    <table>
+      <caption id="t1-cap">Table 1. Three things a model can do</caption>
+      <thead><tr><th scope="col">Job</th><th scope="col">What it produces</th><th scope="col">Classroom example</th><th scope="col">Typical failure</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Classify</th><td>A label from a fixed set</td><td>Tags discussion posts as “needs instructor” or “peers can answer”</td><td>Wrong label on a post unlike its training data</td></tr>
+        <tr><th scope="row">Predict (numeric)</th><td>A number or a likelihood</td><td>Estimates how many students will enroll next term</td><td>Past patterns that no longer hold</td></tr>
+        <tr><th scope="row">Generate</th><td>New text, images, or audio</td><td>Drafts practice questions from your notes</td><td>Fluent content that is wrong or not in your source</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Predictive vs. generative AI</strong> is a common way to split the field. <strong>Predictive AI</strong> outputs a label, a number, or a likelihood about something. <strong>Generative AI</strong> produces new content. Inside, a chat assistant also predicts: it predicts likely next words, one step at a time. Lesson 2 shows how.</p>
+
+  <div class="tool" id="explorer1" aria-labelledby="ex1-title">
+    <h3 id="ex1-title">Explorer 1: Training and inference lab</h3>
+    <p class="task">Your task: Train a tiny model to flag discussion posts that need an instructor reply, then use it and see what changes and what does not.</p>
+    <p class="hint">This is a toy model built for learning. It scores single words, which real models do not. It shows the idea, not how any product works inside.</p>
+
+    <fieldset>
+      <legend>Training data: posts the model learns from</legend>
+      <p class="hint">Uncheck a post to leave it out. Then press Train model.</p>
+      <ul class="train-list" id="train-list"></ul>
+      <div class="field" style="margin-top:.8rem">
+        <label for="flip-select">Mislabel one post (optional)</label>
+        <select id="flip-select"></select>
+      </div>
+    </fieldset>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="train-btn">Train model</button>
+      <span id="train-note" class="hint"></span>
+    </div>
+
+    <div class="tool-grid">
+      <div class="field">
+        <label for="test-select">New post to check</label>
+        <select id="test-select"></select>
+      </div>
+      <div class="field">
+        <label for="test-own">Or write your own post (optional)</label>
+        <input type="text" id="test-own" autocomplete="off">
+      </div>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="infer-btn">Run inference</button>
+      <button type="button" class="btn btn-plain" id="ex1-reset">Reset explorer</button>
+    </div>
+
+    <div class="readout">
+      <dl>
+        <dt>Model version</dt><dd id="ex1-version">1</dd>
+        <dt>Training posts used</dt><dd id="ex1-count">8</dd>
+        <dt>Inferences run</dt><dd id="ex1-runs">0</dd>
+        <dt>Last prediction</dt><dd id="ex1-pred">None yet</dd>
+      </dl>
+    </div>
+    <p class="feedback" id="ex1-live" aria-live="polite"></p>
+
+    <h4>Missions</h4>
+    <ol class="missions">
+      <li>Run inference on any post five times. Does the model version change? Why not?</li>
+      <li>Uncheck posts 1, 4, and 6, press Train model, and run inference on post A. What happens to the prediction, and what should a person do with it?</li>
+      <li>Reset. Mislabel post 7 as “needs instructor,” train, and run post D. Which wrong answer did one bad label cause?</li>
+      <li>Explain in one sentence why pasting a rubric into a chat is not training.</li>
+    </ol>
+    <details class="desc"><summary>Check your mission answers</summary>
+      <ol>
+        <li>The version stays the same. Inference reads the model but never changes it.</li>
+        <li>The score drops to zero, so the model has no signal and says a person should read the post. Removing training examples removed what the model knew about deadlines.</li>
+        <li>Post D, a study-group question peers can answer, is now flagged for the instructor. One wrong label in the training data changed future outputs.</li>
+        <li>A pasted rubric is input that the model reads during inference; training would change the model itself, and your prompt does not.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="tool practice" data-practice="s3">
+    <h3>Practice: training or inference?</h3>
+    <p class="task">Your task: Judge a colleague’s claim about “teaching” an AI tool.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s3">I finished this section<span class="sr-only">: Section 3, How AI works</span></label>
+</section>
+
+<!-- SECTION 4 -->
+<section class="lesson-section" id="s4" aria-labelledby="s4-title">
+  <h2 id="s4-title"><span class="sec-num" aria-hidden="true">4</span><span class="sr-only">Section 4: </span>Examples</h2>
+
+  <p class="lead">Marcus, a welding student, asks his course’s AI study tool, “What shade of lens do I need for this weld?” In about two seconds the tool does three different jobs.</p>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 4 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 720 200" role="img" aria-labelledby="f4-t f4-d">
+      <title id="f4-t">One app, three jobs</title>
+      <desc id="f4-d">A student question flows through three steps in one app: retrieve a passage from the course reading, classify the question as a safety question, and generate an answer. A final box says check the answer against the source.</desc>
+      <rect class="box" x="5" y="60" width="120" height="80" rx="10"/>
+      <text class="lbl" x="65" y="96" text-anchor="middle">Question</text>
+      <text class="sub" x="65" y="116" text-anchor="middle">from a student</text>
+      <path class="arrow" d="M128 100h18"/><path class="head" d="M148 100l-9-5v10z"/>
+      <rect class="box-p" x="152" y="60" width="130" height="80" rx="10"/>
+      <text class="lbl" x="217" y="96" text-anchor="middle">Retrieve</text>
+      <text class="sub" x="217" y="116" text-anchor="middle">finds a passage</text>
+      <path class="arrow" d="M285 100h18"/><path class="head" d="M305 100l-9-5v10z"/>
+      <rect class="box-p" x="309" y="60" width="130" height="80" rx="10"/>
+      <text class="lbl" x="374" y="96" text-anchor="middle">Classify</text>
+      <text class="sub" x="374" y="116" text-anchor="middle">“safety question”</text>
+      <path class="arrow" d="M442 100h18"/><path class="head" d="M462 100l-9-5v10z"/>
+      <rect class="box-p" x="466" y="60" width="120" height="80" rx="10"/>
+      <text class="lbl" x="526" y="96" text-anchor="middle">Generate</text>
+      <text class="sub" x="526" y="116" text-anchor="middle">writes an answer</text>
+      <path class="arrow" d="M589 100h18"/><path class="head" d="M609 100l-9-5v10z"/>
+      <rect class="box-w" x="613" y="60" width="102" height="80" rx="10"/>
+      <text class="lbl" x="664" y="96" text-anchor="middle">Check</text>
+      <text class="sub" x="664" y="116" text-anchor="middle">vs. source</text>
+    </svg></div>
+    <figcaption><strong>Figure 4.</strong> A single study app can retrieve, classify, and generate in one workflow. Each step can fail in its own way.</figcaption>
+    <details class="desc"><summary>Text description of Figure 4</summary><p>Five boxes in a row. A student’s question goes to a retrieve step that finds a passage in the course reading, then to a classify step that labels it a safety question, then to a generate step that writes an answer. The last box, “check vs. source,” is the human step: compare the answer with the passage it came from.</p></details>
+  </figure>
+
+  <div class="callout mistake">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “It’s a chatbot, so it just generates”</p>
+    <p>One application can classify, retrieve information, and generate text in the same workflow. The retrieval can find the wrong page. The classifier can mislabel the question. The generator can write a fluent answer the page does not support. Ask which job failed when an answer is wrong.</p>
+  </div>
+
+  <div class="tool practice" data-practice="s4a">
+    <h3>Practice: name the jobs</h3>
+    <p class="task">Your task: Identify every job a tool does in one short scenario.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <h3>When fluent is not the same as correct</h3>
+  <p>A <strong>hallucination</strong> is AI output that sounds confident but is false, made up, or not supported by the source it claims to use. Generative models are built to produce likely-sounding text. A smooth sentence can still misstate the source or cite something that does not exist.</p>
+
+  <div class="callout mistake">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “It reads so well, it must be right”</p>
+    <p>A polished explanation can still be wrong. Good grammar, a confident tone, and a specific-looking number are not evidence. The only test is to compare each claim with a source you trust.</p>
+  </div>
+
+  <h3>Worked example: an expert checks an AI summary</h3>
+  <p>Professor Lin asks an AI tool to summarize a short hand-hygiene sheet for a clinical skills course. Both texts below are teaching examples written for this lesson.</p>
+  <div class="source-box">
+    <p><strong>Source (sample hand-hygiene sheet):</strong></p>
+    <ol>
+      <li>Clean hands before and after each patient contact.</li>
+      <li>Use soap and water when hands are visibly soiled.</li>
+      <li>Alcohol-based hand rub may be used when hands are not visibly soiled.</li>
+    </ol>
+    <p><strong>AI summary:</strong> “Clean your hands before and after every patient contact. Alcohol rub works in every situation, so soap is never needed. A 2021 study found that 90 percent of infections are spread by hands.”</p>
+  </div>
+  <p>Here is how Professor Lin reasons, step by step:</p>
+  <ol class="steps">
+    <li><strong>Split the summary into separate claims.</strong> “There are three claims: clean before and after contact; alcohol rub always works; a 2021 study found 90 percent.”</li>
+    <li><strong>Find each claim in the source.</strong> “Claim 1 matches line 1 almost word for word. Supported.”</li>
+    <li><strong>Look for claims that clash with the source.</strong> “Claim 2 says soap is never needed. Line 2 says to use soap when hands are visibly soiled. Contradicted.”</li>
+    <li><strong>Treat specific-looking facts with suspicion.</strong> “Claim 3 names a year and a percentage. The source mentions no study. Not in the source. I will not use it unless I can find and read the study myself.”</li>
+    <li><strong>Decide.</strong> “Keep claim 1, fix claim 2 to match line 2, delete claim 3. Then the summary is ready for students.”</li>
+  </ol>
+
+  <div class="tool practice" id="claims-tool" aria-labelledby="claims-title">
+    <h3 id="claims-title">Your turn: check an AI summary</h3>
+    <p class="task">Your task: Compare each claim in an AI summary with the source and label it.</p>
+    <div class="source-box">
+      <p><strong>Source (sample chemistry lab safety sheet):</strong></p>
+      <ol>
+        <li>Wear splash goggles whenever you pour or mix chemicals.</li>
+        <li>Report every spill to the instructor before you clean it up.</li>
+        <li>Never eat or drink in the lab.</li>
+      </ol>
+    </div>
+    <div id="claims-host"></div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="claims-check">Check my labels</button>
+      <button type="button" class="btn btn-plain" id="claims-reset">Clear and try again</button>
+    </div>
+    <div class="feedback" id="claims-live" aria-live="polite"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s4">I finished this section<span class="sr-only">: Section 4, Examples</span></label>
+</section>
+
+<!-- SECTION 5 -->
+<section class="lesson-section" id="s5" aria-labelledby="s5-title">
+  <h2 id="s5-title"><span class="sec-num" aria-hidden="true">5</span><span class="sr-only">Section 5: </span>How AI is disrupting higher education</h2>
+
+  <p class="lead">Priya teaches introductory accounting. For years her take-home case study showed whether students could prepare a basic income statement. Now a student can paste the case into a free chat tool and get a neat answer in seconds. The assignment has not changed, but what it proves has.</p>
+
+  <p>Generative AI tools became widely available to the public after ChatGPT launched in late 2022. <span class="verify">[VERIFY: ChatGPT public release, November 30, 2022]</span> Since then, colleges have been rethinking several parts of teaching at once. The table below names what changed and what stays a human decision.</p>
+
+  <div class="table-wrap" role="region" aria-labelledby="t2-cap" tabindex="0">
+    <table>
+      <caption id="t2-cap">Table 2. What AI changes in higher education, and what stays with you</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col">What changed</th><th scope="col">What stays a human decision</th><th scope="col">Question to ask</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Assessment</th><td>Take-home writing and problem sets can be completed with AI.</td><td>Deciding what evidence shows that a student learned.</td><td>Does this task still show what students can do?</td></tr>
+        <tr><th scope="row">Course content</th><td>Drafts of quizzes, cases, and summaries take minutes.</td><td>Checking accuracy against your sources.</td><td>Who checks the draft, and against what?</td></tr>
+        <tr><th scope="row">Student support</th><td>Students can ask an AI tool for help at any hour.</td><td>Knowing when a student needs you, not a tool.</td><td>What should students bring to office hours?</td></tr>
+        <tr><th scope="row">Academic integrity</th><td>Rules written before AI may not say what is allowed.</td><td>Setting and explaining clear AI-use rules for each assignment.</td><td>Have I told students which AI use is allowed here?</td></tr>
+        <tr><th scope="row">Workforce</th><td>Many workplace tools your graduates use now include AI.</td><td>Choosing which AI skills your program must teach.</td><td>What will graduates be expected to check on the job?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Disruption is not only a threat. Priya can keep the case study but change what students submit: a short recorded explanation of two numbers in their statement, or an in-class version with the AI-drafted statement as something to critique. Lesson 6 gives you a structured way to make that kind of decision.</p>
+
+  <div class="callout tip">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bulb"></use></svg>Tip</p>
+    <p>Before you redesign an assignment, write one sentence about what it must prove. Then ask whether AI help would hide that evidence or not. That sentence guides every later choice.</p>
+  </div>
+
+  <div class="tool practice" data-practice="s5">
+    <h3>Practice: respond to the disruption</h3>
+    <p class="task">Your task: Choose the best response to an assignment that AI now makes easy.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s5">I finished this section<span class="sr-only">: Section 5, How AI is disrupting higher education</span></label>
+</section>
+
+<!-- SECTION 6 -->
+<section class="lesson-section" id="s6" aria-labelledby="s6-title">
+  <h2 id="s6-title"><span class="sec-num" aria-hidden="true">6</span><span class="sr-only">Section 6: </span>Use AI to improve learning, engagement, and assessment</h2>
+
+  <p class="lead">Three instructors, three uses. Each one starts with a teaching problem, not with a tool.</p>
+  <ul>
+    <li><strong>Learning:</strong> Keisha, a dental hygiene instructor, uses AI to draft 20 extra practice questions from her own lecture notes. She checks each one against the notes and fixes two before posting them for self-study.</li>
+    <li><strong>Engagement:</strong> Tom, a criminal justice instructor, asks AI for five short case scenarios with a decision point. He edits them so the details fit local practice and uses them to start small-group discussion.</li>
+    <li><strong>Assessment:</strong> Sofia, an English as a second language (ESL) instructor, uses AI to draft vocabulary items at three difficulty levels. She reviews them for accuracy and bias, pilots them with a colleague, and then adds them to a practice quiz.</li>
+  </ul>
+
+  <h3>Why use AI in teaching and learning</h3>
+  <p>Used well, AI can give students more practice than you could write alone, faster first drafts of feedback, varied examples for different backgrounds, and accessibility support such as plain-language versions of a reading. The catch is the same every time: the tool drafts, and you decide.</p>
+
+  <p><strong>Human agency</strong> means people stay in charge of the decisions that matter. You choose the task, the input, and the standard, and you make the final call to release or hold. A related idea, <strong>human in the loop</strong>, means a named person reviews AI output before it reaches students. Lesson 4 builds this into a full review workflow.</p>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 5 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 720 170" role="img" aria-labelledby="f6-t f6-d">
+      <title id="f6-t">Where your judgment fits</title>
+      <desc id="f6-d">Five steps in a row: you choose the task, you choose the input, AI drafts, you check the draft, and you decide to release or hold. Every step except the AI draft is yours.</desc>
+      <rect class="box-a" x="5" y="45" width="125" height="80" rx="10"/>
+      <text class="lbl" x="67" y="80" text-anchor="middle">Task</text>
+      <text class="sub" x="67" y="100" text-anchor="middle">you choose</text>
+      <path class="arrow" d="M133 85h16"/><path class="head" d="M151 85l-9-5v10z"/>
+      <rect class="box-a" x="155" y="45" width="125" height="80" rx="10"/>
+      <text class="lbl" x="217" y="80" text-anchor="middle">Input</text>
+      <text class="sub" x="217" y="100" text-anchor="middle">you choose</text>
+      <path class="arrow" d="M283 85h16"/><path class="head" d="M301 85l-9-5v10z"/>
+      <rect class="box-p" x="305" y="45" width="125" height="80" rx="10"/>
+      <text class="lbl" x="367" y="80" text-anchor="middle">AI draft</text>
+      <text class="sub" x="367" y="100" text-anchor="middle">the tool</text>
+      <path class="arrow" d="M433 85h16"/><path class="head" d="M451 85l-9-5v10z"/>
+      <rect class="box-a" x="455" y="45" width="125" height="80" rx="10"/>
+      <text class="lbl" x="517" y="80" text-anchor="middle">Check</text>
+      <text class="sub" x="517" y="100" text-anchor="middle">you review</text>
+      <path class="arrow" d="M583 85h16"/><path class="head" d="M601 85l-9-5v10z"/>
+      <rect class="box-w" x="605" y="45" width="110" height="80" rx="10"/>
+      <text class="lbl" x="660" y="80" text-anchor="middle">Release</text>
+      <text class="sub" x="660" y="100" text-anchor="middle">or hold: you</text>
+    </svg></div>
+    <figcaption><strong>Figure 5.</strong> Four of the five steps are yours. The green boxes mark your decisions; the blue box is the tool’s draft.</figcaption>
+    <details class="desc"><summary>Text description of Figure 5</summary><p>A row of five steps connected by arrows. Step 1, task: you choose. Step 2, input: you choose. Step 3, AI draft: the tool. Step 4, check: you review. Step 5, release or hold: you decide.</p></details>
+  </figure>
+
+  <div class="callout field">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flag"></use></svg>Protect student data</p>
+    <p>Do not paste student names, grades, or other student records into an AI tool your college has not approved for that data. In the United States, the Family Educational Rights and Privacy Act (FERPA) protects student education records. <span class="verify">[VERIFY: Moraine Valley’s approved AI tools and its rules for student information, and how FERPA applies to each tool]</span> When in doubt, remove identifying details or use made-up sample work.</p>
+  </div>
+
+  <div class="tool" id="explorer2" aria-labelledby="ex2-title">
+    <h3 id="ex2-title">Explorer 2: Use-case builder</h3>
+    <p class="task">Your task: Build one AI-assisted teaching use case and see what it needs before you release it.</p>
+    <div class="tool-grid">
+      <div class="field"><label for="uc-task">Teaching task</label><select id="uc-task" data-uc></select></div>
+      <div class="field"><label for="uc-job">Main AI job</label><select id="uc-job" data-uc></select></div>
+      <div class="field"><label for="uc-input">Input you give the tool</label><select id="uc-input" data-uc></select></div>
+      <div class="field"><label for="uc-outcome">Learning outcome it supports</label><select id="uc-outcome" data-uc></select></div>
+      <div class="field"><label for="uc-review">Human review step</label><select id="uc-review" data-uc></select></div>
+    </div>
+    <div class="readout">
+      <p><strong>Status:</strong> <span id="uc-status" class="status-pill"></span></p>
+      <p><strong>Your use case:</strong> <span id="uc-statement" class="statement"></span></p>
+      <div><strong>What to fix or keep:</strong><ul class="flags" id="uc-flags"></ul></div>
+    </div>
+    <p class="feedback" id="uc-live" aria-live="polite"></p>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-secondary" id="uc-copy">Copy my use case</button>
+      <button type="button" class="btn btn-plain" id="uc-reset">Reset explorer</button>
+    </div>
+    <h4>Missions</h4>
+    <ol class="missions">
+      <li>Build a use case with the status “Ready to release with your review” and no ✗ items.</li>
+      <li>Change one choice so the status becomes “Hold.” Then name the single change that fixes it.</li>
+      <li>Pick a vague outcome, read the feedback, and replace it with a measurable one.</li>
+      <li>Choose the early-alert task. What decision stays with a person no matter what you pick?</li>
+    </ol>
+    <p class="hint">Copying puts the text on your clipboard only. Nothing is sent anywhere. Paste it into Lab 1.</p>
+  </div>
+
+  <div class="tool practice" data-practice="s6">
+    <h3>Practice: pick the review step</h3>
+    <p class="task">Your task: Critique an AI-drafted rubric and choose the review step it needs.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s6">I finished this section<span class="sr-only">: Section 6, Use AI to improve learning, engagement, and assessment</span></label>
+</section>
+
+<!-- SECTION 7 -->
+<section class="lesson-section" id="s7" aria-labelledby="s7-title">
+  <h2 id="s7-title"><span class="sec-num" aria-hidden="true">7</span><span class="sr-only">Section 7: </span>Practice: triage the request queue</h2>
+  <p class="lead">You are the AI lead for your department this term. Six requests from colleagues land in your inbox. For each one, choose the best answer and read the feedback. You can change an answer and check again as often as you like.</p>
+  <div class="tool practice" data-practice="s7">
+    <p class="task">Your task: Decide how to handle each of six AI requests from colleagues.</p>
+    <div class="mc-host"></div>
+    <div class="tool-actions"><button type="button" class="btn btn-plain" id="queue-reset">Clear all six and start over</button></div>
+  </div>
+  <label class="done-check"><input type="checkbox" data-section="s7">I finished this section<span class="sr-only">: Section 7, Practice: triage the request queue</span></label>
+</section>
+
+<!-- SECTION 8 -->
+<section class="lesson-section" id="s8" aria-labelledby="s8-title">
+  <h2 id="s8-title"><span class="sec-num" aria-hidden="true">8</span><span class="sr-only">Section 8: </span>Key terms</h2>
+  <p class="task">Your task: For each card, say the definition to yourself first, then press the card to check.</p>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-secondary" id="gloss-all" aria-pressed="false">Show all definitions</button>
+  </div>
+  <p class="sr-only" id="gloss-live" aria-live="polite"></p>
+  <ul class="flip-grid" id="glossary"></ul>
+  <label class="done-check"><input type="checkbox" data-section="s8">I finished this section<span class="sr-only">: Section 8, Key terms</span></label>
+</section>
+
+<!-- SECTION 9 -->
+<section class="lesson-section" id="s9" aria-labelledby="s9-title">
+  <h2 id="s9-title"><span class="sec-num" aria-hidden="true">9</span><span class="sr-only">Section 9: </span>Check your understanding</h2>
+  <p class="task">Your task: Answer ten questions, then check your answers and read why each choice is right or wrong.</p>
+  <p class="not-graded">This self-check does not count toward your grade. It is untimed, and you can retry as often as you like.</p>
+  <form id="quiz" novalidate>
+    <div id="quiz-host" style="display:grid;gap:1rem"></div>
+    <div class="tool-actions" style="margin-top:1rem">
+      <button type="submit" class="btn btn-primary">Check my answers</button>
+      <button type="button" class="btn btn-plain" id="quiz-reset">Clear and try again</button>
+    </div>
+  </form>
+  <p class="score" id="quiz-score" aria-live="polite"></p>
+  <label class="done-check"><input type="checkbox" data-section="s9">I finished this section<span class="sr-only">: Section 9, Check your understanding</span></label>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="lesson-section" id="next" aria-labelledby="next-title">
+  <h2 id="next-title">Next steps</h2>
+  <p>Complete the activity, then the lab. The lab adds the first piece to your mini-unit.</p>
+  <ul class="card-grid">
+    <li><article class="card d1" aria-labelledby="nx-act">
+      <span class="type-label type-activity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg>Activity 1</span>
+      <h3 id="nx-act">Predictive or generative? Scenario sorter</h3>
+      <p>Sort classroom examples by what the system does, classify, predict, or generate, and get an explanation for each choice.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="activity01.html">Open<span class="sr-only"> Activity 1: Predictive or generative? Scenario sorter</span></a></div>
+    </article></li>
+    <li><article class="card d1" aria-labelledby="nx-lab">
+      <span class="type-label type-lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"></use></svg>Lab 1</span>
+      <h3 id="nx-lab">Map an AI use case for your course</h3>
+      <p>Map one course outcome to a teaching task, permitted input, likely benefit, plausible failure, and a named human checkpoint.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lab01.html">Open<span class="sr-only"> Lab 1: Map an AI use case for your course</span></a></div>
+    </article></li>
+    <li><article class="card d1" aria-labelledby="nx-les">
+      <span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 2</span>
+      <h3 id="nx-les">Using Large Language Models</h3>
+      <p>See how a large language model turns text into tokens and predicts the next one, and compare four AI assistants on the same task.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lesson02.html">Open<span class="sr-only"> Lesson 2: Using Large Language Models</span></a></div>
+    </article></li>
+  </ul>
+  <p style="margin-top:1.25rem"><a href="index.html">Return to Course home</a></p>
+</section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>AI-101: AI Fundamentals for Educators, Lesson 1 of 8</strong></p>
+      <p>Moraine Valley Community College</p>
+    </div>
+    <div>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
+
+  /* Theme toggle (same key and behavior as the launch page) */
+  var toggle = $('theme-toggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return !!(mq && mq.matches); }
+  function syncToggle(){ toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+  toggle.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    store('ai101-theme', next);
+    syncToggle();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
+  syncToggle();
+
+  /* Section progress, saved under ai101-lesson01-progress */
+  var PKEY = 'ai101-lesson01-progress';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-section]'));
+  var saved = {};
+  try { saved = JSON.parse(store(PKEY) || '{}') || {}; } catch(e) { saved = {}; }
+  function renderProgress(){
+    var n = 0;
+    boxes.forEach(function(b){
+      var id = b.getAttribute('data-section');
+      var mark = document.querySelector('[data-done-for="' + id + '"]');
+      if (b.checked) n++;
+      if (mark) mark.innerHTML = b.checked ? '<span aria-hidden="true">✓</span><span class="sr-only">(done)</span>' : '';
+    });
+    $('progress-bar').value = n;
+    $('progress-bar').textContent = n + ' of ' + boxes.length;
+    var txt = n + ' of ' + boxes.length + ' sections done';
+    $('progress-text').textContent = txt;
+  }
+  boxes.forEach(function(b){
+    b.checked = !!saved[b.getAttribute('data-section')];
+    b.addEventListener('change', function(){
+      saved[b.getAttribute('data-section')] = b.checked;
+      store(PKEY, JSON.stringify(saved));
+      renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* Multiple-choice practice items, one renderer */
+  var PRACTICE = {
+    s2: [{obj:1, stem:'The learning management system (LMS) sends an email to every student whose course average falls below 70 percent. Where does this tool fit?',
+      options:['Machine learning, because it makes decisions about students','Rule-based automation, not machine learning','Deep learning, because it runs automatically','Generative AI, because it writes an email'],
+      answer:1,
+      why:['It follows one rule a person wrote (“below 70 percent, send email”). It learned nothing from data, so it is not machine learning.',
+           'It applies a fixed rule a person wrote. Nothing was learned from examples, so it is rule-based automation, not machine learning.',
+           'Running automatically does not make a tool AI. Deep learning means a large neural network that learned from data, and this tool has none.',
+           'The email is a fixed template filled in by the rule. Nothing new is generated.']}],
+    s3: [{obj:3, stem:'A colleague says, “I pasted my rubric into the chat yesterday, so now the AI knows it for good and will use it with everyone.” What is the most accurate response?',
+      options:['Right: pasting the rubric trained the model.','Partly right: the model learned the rubric but only for your account.','Not quite: the rubric was input during inference; the model itself did not change, so paste it again or use a saved-instructions feature when you need it.','Wrong: AI tools cannot read rubrics at all.'],
+      answer:2,
+      why:['A prompt is input at inference time. It does not change the model’s learned numbers, so nothing was trained.',
+           'The model did not learn anything, even for one account. A memory or saved-instructions feature, where offered, stores your text and feeds it back in as input.',
+           'A prompt is input that the model reads during inference. Training changes the model itself, and pasting text does not.',
+           'Chat tools can read a pasted rubric during that conversation. The problem is the claim about permanent learning, not reading.']}],
+    s4a: [{obj:2, stem:'A tutoring app takes a student’s math question, pulls the matching page from the open textbook, tags the question “fractions,” and writes a step-by-step hint. Which jobs does the app do?',
+      options:['Only generation','Retrieval, classification, and generation','Only classification','Numeric prediction and generation'],
+      answer:1,
+      why:['Writing the hint is generation, but the app also finds a page (retrieval) and tags the topic (classification).',
+           'It retrieves the textbook page, classifies the question as “fractions,” and generates the hint. One app, three jobs.',
+           'Tagging “fractions” is classification, but the app also retrieves a page and generates a hint.',
+           'Nothing here outputs a number or likelihood about the future, so there is no numeric prediction.']}],
+    s5: [{obj:5, stem:'Priya’s take-home accounting case can now be finished with a free AI tool. Which response best protects what the assignment must show?',
+      options:['Ban all AI and keep the assignment exactly as it is.','Drop the assignment, since AI can do it.','Keep the case, but have students explain two numbers in their statement in a short recorded or in-class check.','Run every submission through an AI detector and grade only the ones that pass.'],
+      answer:2,
+      why:['A ban alone does not change what the take-home submission can prove, and it is hard to enforce.',
+           'Students still need to prepare an income statement, so dropping it loses evidence of a key skill.',
+           'This keeps the practice and adds evidence that the student understands the numbers. Benefit: real evidence of learning. Risk: it takes class or grading time.',
+           'Detector results are not proof, and grading on them can wrongly accuse students. It also leaves the assignment design unchanged.']}],
+    s6: [{obj:6, stem:'Luis, a welding instructor, used AI to draft a scoring rubric for a practical test. The rubric looks complete. What concern and review step fit best?',
+      options:['No concern: rubrics are low risk, so post it as is.','Concern: the criteria may not match the shop’s safety standards and the test’s outcome; review each criterion against the standard and outcome, then try it on one sample weld.','Concern: AI cannot write rubrics; write it from scratch.','Concern: the rubric is too long; ask the AI to shorten it.'],
+      answer:1,
+      why:['A rubric decides grades, so an error is high stakes. A polished rubric can still miss a safety criterion.',
+           'The plausible error is a missing or wrong criterion. Checking each line against the standard and testing it on a sample weld is a concrete human review step.',
+           'AI can draft a usable rubric. The issue is checking it, not refusing to use it.',
+           'Length is not the main risk. Shortening it without a check could remove the very criterion that matters.']}],
+    s7: [
+      {obj:2, stem:'Request 1 (Ana, biology): “Can AI drop each student’s lowest lab score in the gradebook?” What kind of task is this?',
+        options:['Generation','Classification','Rule-based automation; no AI is needed','Numeric prediction'], answer:2,
+        why:['Nothing new is written. The gradebook just applies a rule.','No labels are learned from examples. A fixed rule does the work.','A simple gradebook rule (“drop the lowest”) does this. No learning or AI is needed.','It does not estimate an unknown number. It removes a known score.']},
+      {obj:2, stem:'Request 2 (Devon, geology): “Turn my three pages of notes on soil types into 15 practice questions.” What is the main AI job?',
+        options:['Generation','Classification','Numeric prediction','Rule-based automation'], answer:0,
+        why:['The tool writes new questions from the notes, so the main job is generation.','The output is new questions, not labels from a fixed set.','No number or likelihood is produced.','No fixed rule can write new questions; this needs a generative model.']},
+      {obj:5, stem:'Request 3 (Grace, biology, 150-student lecture): “I want more students to speak up.” Which AI use best fits?',
+        options:['Let AI write all the discussion posts for students.','Use AI to draft five low-stakes scenario prompts that Grace edits and uses for small-group talk.','Use AI to grade participation from class recordings.','Do nothing: AI cannot help engagement.'],
+        answer:1,
+        why:['If AI writes the posts, students do not practice thinking or speaking, so engagement falls.','Benefit: quick, varied prompts that get small groups talking. Risk: scenarios may contain errors, so Grace edits them first.','This raises privacy and accuracy concerns and does not make students more likely to speak.','Drafting prompts is a real, low-risk way AI can help engagement.']},
+      {obj:5, stem:'Request 4 (Jamal, medical assisting): “I want better assessment of my students’ skills.” Which AI use best fits?',
+        options:['Replace the hands-on skills check with an AI-written quiz.','Have AI decide final grades.','Use AI to draft varied practice cases with feedback, checked against the textbook, before the hands-on skills check.','Have AI write the skills checklist and use it without review.'],
+        answer:2,
+        why:['A written quiz cannot show a hands-on skill, so the assessment gets weaker.','Grades are a human decision. AI should not make them.','Benefit: more practice and feedback before the real check. Risk: case errors, so each case is checked against the textbook.','An unchecked checklist may miss a critical step. Review is required.']},
+      {obj:6, stem:'Request 5 (Mei, sociology): “I’ll paste my class roster with grades into a free chatbot to make balanced groups.” What should you advise?',
+        options:['Go ahead; it is just for groups.','Hold: change the input. Remove names and grades, or use a college-approved tool.','Go ahead, but delete the chat afterward.','Hold: AI cannot sort students into groups.'],
+        answer:1,
+        why:['Names with grades are student records. A free tool may not be approved for that data.','The concern is data handling. Removing identifiers, or using an approved tool, fixes it.','Deleting the chat later does not undo sending the records to the tool.','AI can help with grouping. The problem is the input, not the task.']},
+      {obj:6, stem:'Request 6 (Ray, advising): “Let AI predict which students will fail and automatically email them a warning.” What should you advise?',
+        options:['Go ahead; earlier warnings are always good.','Hold: a person must review each prediction, check for unfair patterns, and decide what to send.','Go ahead if the email is friendly.','Hold: predictions about students are always illegal.'],
+        answer:1,
+        why:['A wrong or biased prediction could discourage a student who is doing fine. Automatic action removes human judgment.','Predictions about people can be wrong or biased. A named person should review them and make the decision.','A friendly tone does not fix a wrong or biased prediction.','This overstates it. The issue is unreviewed, automatic action, not that prediction is always banned.']}
+    ]
+  };
+
+  var LETTERS = 'ABCD';
+  function mcHTML(item, id, n, total){
+    var h = '<fieldset><legend>' + (total > 1 ? '<span class="sr-only">Item ' + n + ' of ' + total + ': </span>' : '') + esc(item.stem) + '</legend>';
+    item.options.forEach(function(o, i){
+      h += '<label class="choice"><input type="radio" name="' + id + '" value="' + i + '"><span>' + LETTERS[i] + '. ' + esc(o) + '</span></label>';
+    });
+    h += '</fieldset><div class="tool-actions"><button type="button" class="btn btn-primary" data-check="' + id + '">Check answer</button><button type="button" class="btn btn-plain" data-clear="' + id + '">Try again</button></div><p class="feedback" id="' + id + '-fb" aria-live="polite"></p>';
+    return h;
+  }
+  Object.keys(PRACTICE).forEach(function(key){
+    var wrap = document.querySelector('[data-practice="' + key + '"] .mc-host');
+    if (!wrap) return;
+    var items = PRACTICE[key], html = '';
+    items.forEach(function(item, i){
+      var id = 'p-' + key + '-' + i;
+      html += '<div class="q-block" data-item="' + id + '">' + (items.length > 1 ? '<h3 style="margin:0">Request ' + (i + 1) + '</h3>' : '') + mcHTML(item, id, i + 1, items.length) + '</div>';
+      item._id = id;
+    });
+    wrap.innerHTML = html;
+    items.forEach(function(item){
+      var block = wrap.querySelector('[data-item="' + item._id + '"]');
+      var fb = $(item._id + '-fb');
+      block.querySelector('[data-check]').addEventListener('click', function(){
+        var sel = block.querySelector('input:checked');
+        if (!sel){ fb.className = 'feedback no'; fb.textContent = 'Choose an answer first, then press Check answer.'; return; }
+        var v = +sel.value, ok = v === item.answer;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ Correct. ' : '✗ Not quite. ') + item.why[v] + (ok ? '' : ' Try another choice.');
+      });
+      block.querySelector('[data-clear]').addEventListener('click', function(){
+        Array.prototype.forEach.call(block.querySelectorAll('input'), function(r){ r.checked = false; });
+        fb.className = 'feedback'; fb.textContent = '';
+      });
+    });
+  });
+  $('queue-reset').addEventListener('click', function(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-practice="s7"] [data-clear]'), function(b){ b.click(); });
+  });
+
+  /* Claim checker (objective 4) */
+  var CLAIMS = [
+    {text:'Students must wear splash goggles when they pour or mix chemicals.', answer:'s', why:'It matches line 1 of the source.'},
+    {text:'Federal rules require students to report spills within five minutes.', answer:'n', why:'The source says to report every spill, but it names no federal rule and no time limit. Those details were made up.'},
+    {text:'Eating is allowed in the lab during breaks.', answer:'c', why:'Line 3 says never eat or drink in the lab. The claim says the opposite.'},
+    {text:'Spills are reported to the instructor before cleanup.', answer:'s', why:'It matches line 2 of the source.'}
+  ];
+  var CL_LABEL = {s:'Supported', n:'Not in the source', c:'Contradicted'};
+  var ch = '';
+  CLAIMS.forEach(function(c, i){
+    ch += '<fieldset class="claim"><legend>Claim ' + (i + 1) + ': “' + esc(c.text) + '”</legend>';
+    ['s','n','c'].forEach(function(k){
+      ch += '<label class="choice"><input type="radio" name="claim' + i + '" value="' + k + '"><span>' + CL_LABEL[k] + '</span></label>';
+    });
+    ch += '</fieldset>';
+  });
+  $('claims-host').innerHTML = '<p style="margin:.2rem 0 .6rem"><strong>AI summary, split into claims:</strong></p><div style="display:grid;gap:.6rem">' + ch + '</div>';
+  $('claims-check').addEventListener('click', function(){
+    var right = 0, out = [], missing = 0;
+    CLAIMS.forEach(function(c, i){
+      var sel = document.querySelector('input[name="claim' + i + '"]:checked');
+      if (!sel){ missing++; out.push('<li>Claim ' + (i + 1) + ': not answered yet.</li>'); return; }
+      var ok = sel.value === c.answer; if (ok) right++;
+      out.push('<li>Claim ' + (i + 1) + ': ' + (ok ? '✓ Correct. ' : '✗ Not quite. You chose “' + CL_LABEL[sel.value] + '”; the answer is “' + CL_LABEL[c.answer] + '.” ') + esc(c.why) + '</li>');
+    });
+    var fb = $('claims-live');
+    fb.className = 'feedback ' + (right === CLAIMS.length ? 'ok' : 'no');
+    fb.innerHTML = '<p style="margin:0 0 .4rem"><strong>' + right + ' of ' + CLAIMS.length + ' labels correct.</strong>' + (missing ? ' Label every claim to finish.' : '') + (right === CLAIMS.length ? ' Claim 2 is the hallucination: specific, official-sounding, and not in the source.' : '') + '</p><ul class="q-why">' + out.join('') + '</ul>';
+  });
+  $('claims-reset').addEventListener('click', function(){
+    Array.prototype.forEach.call(document.querySelectorAll('#claims-host input'), function(r){ r.checked = false; });
+    $('claims-live').className = 'feedback'; $('claims-live').innerHTML = '';
+  });
+
+  /* Explorer 1: training and inference lab (objective 3) */
+  var TRAIN = [
+    {t:'When is the lab report due? The date in the syllabus and the LMS don’t match.', l:'I'},
+    {t:'Can I get an extension on the essay? I was in the hospital.', l:'I'},
+    {t:'Does anyone have a good video on cell division?', l:'P'},
+    {t:'My quiz grade shows 0 but I submitted it.', l:'I'},
+    {t:'Which chapter covers the Krebs cycle?', l:'P'},
+    {t:'Is the due date for the project still Friday?', l:'I'},
+    {t:'Anyone want to form a study group for the midterm?', l:'P'},
+    {t:'How do I cite a website in APA format?', l:'P'}
+  ];
+  var TESTS = [
+    {k:'A', t:'The due date in the LMS changed. Is the quiz still on Friday?'},
+    {k:'B', t:'Can anyone share notes on the Krebs cycle?'},
+    {k:'C', t:'My essay grade is wrong. Can you check it?'},
+    {k:'D', t:'Is there a study video for the midterm?'},
+    {k:'E', t:'What time does the lab open on Saturday?'}
+  ];
+  var LBL = {I:'Needs instructor reply', P:'Peers can answer'};
+  var STOP = ' a an the is on in for i my to of and can do does how which when what there it be this that get have any was me you but with at or are am so if by from will just t s don '.split(' ');
+  function words(s){ return s.toLowerCase().replace(/[’']/g, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function(w){ return w.length > 1 && STOP.indexOf(w) < 0; }); }
+  var ex = {version:1, runs:0, weights:{}, used:8, dirty:false};
+  var include = TRAIN.map(function(){ return true; });
+  var tl = '';
+  TRAIN.forEach(function(p, i){
+    tl += '<li><input type="checkbox" id="tr' + i + '" checked><label for="tr' + i + '"><strong>' + (i + 1) + '.</strong> ' + esc(p.t) + '</label><span class="lab-tag ' + (p.l === 'I' ? 'lab-i' : 'lab-p') + '" id="trl' + i + '">' + LBL[p.l] + '</span></li>';
+  });
+  $('train-list').innerHTML = tl;
+  var fsel = '<option value="-1">No mislabeled post</option>';
+  TRAIN.forEach(function(p, i){ fsel += '<option value="' + i + '">Flip the label on post ' + (i + 1) + '</option>'; });
+  $('flip-select').innerHTML = fsel;
+  var tsel = '';
+  TESTS.forEach(function(p){ tsel += '<option value="' + p.k + '">Post ' + p.k + ': ' + esc(p.t) + '</option>'; });
+  $('test-select').innerHTML = tsel;
+  function labelOf(i){ var f = +$('flip-select').value; var l = TRAIN[i].l; return f === i ? (l === 'I' ? 'P' : 'I') : l; }
+  function train(){
+    var w = {}, used = 0;
+    TRAIN.forEach(function(p, i){
+      if (!$('tr' + i).checked) return;
+      used++;
+      var sign = labelOf(i) === 'I' ? 1 : -1;
+      words(p.t).forEach(function(x){ w[x] = (w[x] || 0) + sign; });
+    });
+    ex.weights = w; ex.used = used;
+  }
+  function markDirty(){
+    TRAIN.forEach(function(p, i){
+      var l = labelOf(i), el = $('trl' + i);
+      el.textContent = LBL[l] + (l !== p.l ? ' (mislabeled)' : '');
+      el.className = 'lab-tag ' + (l === 'I' ? 'lab-i' : 'lab-p');
+    });
+    ex.dirty = true;
+    $('train-note').textContent = 'Training data changed. The model is still version ' + ex.version + ' until you press Train model.';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#train-list input'), function(b){ b.addEventListener('change', markDirty); });
+  $('flip-select').addEventListener('change', markDirty);
+  function showState(){ $('ex1-version').textContent = ex.version; $('ex1-count').textContent = ex.used; $('ex1-runs').textContent = ex.runs; }
+  $('train-btn').addEventListener('click', function(){
+    train(); ex.version++; ex.dirty = false;
+    $('train-note').textContent = '';
+    showState();
+    var live = $('ex1-live'); live.className = 'feedback ok';
+    live.textContent = 'Training finished. Model version ' + ex.version + ' learned from ' + ex.used + ' posts. Training is the only step that changes the model.';
+  });
+  $('infer-btn').addEventListener('click', function(){
+    var own = $('test-own').value.trim();
+    var text = own || TESTS.filter(function(p){ return p.k === $('test-select').value; })[0].t;
+    var ws = words(text), score = 0, parts = [];
+    ws.forEach(function(x){ var v = ex.weights[x] || 0; if (v){ score += v; parts.push(x + ' (' + (v > 0 ? '+' : '') + v + ')'); } });
+    ex.runs++; showState();
+    var pred, strength = Math.abs(score) >= 3 ? 'strong' : 'weak';
+    if (score > 0) pred = LBL.I; else if (score < 0) pred = LBL.P; else pred = 'No clear signal: a person should read this post';
+    $('ex1-pred').textContent = pred + (score ? ' (score ' + (score > 0 ? '+' : '') + score + ', ' + strength + ')' : ' (score 0)');
+    var live = $('ex1-live'); live.className = 'feedback';
+    live.textContent = (own ? 'Your post. ' : 'Post ' + $('test-select').value + '. ') + 'Prediction: ' + pred + '. ' +
+      (parts.length ? 'Words that drove it: ' + parts.join(', ') + '. Positive numbers point to the instructor; negative numbers point to peers. ' : 'None of its words appeared in the training data, so the model has nothing to go on. ') +
+      'Inference used model version ' + ex.version + ' and did not change it.' + (ex.dirty ? ' Your training changes are not in this model yet.' : '');
+  });
+  function resetEx1(){
+    TRAIN.forEach(function(p, i){ $('tr' + i).checked = true; });
+    $('flip-select').value = '-1'; $('test-select').value = 'A'; $('test-own').value = '';
+    markDirty(); train(); ex.version = 1; ex.runs = 0; ex.dirty = false;
+    $('train-note').textContent = ''; $('ex1-pred').textContent = 'None yet';
+    showState(); $('ex1-live').className = 'feedback'; $('ex1-live').textContent = 'Explorer reset. Model version 1 is trained on all 8 posts.';
+  }
+  $('ex1-reset').addEventListener('click', resetEx1);
+  train(); showState();
+
+  /* Explorer 2: use-case builder (objective 7) */
+  var UC = {
+    task:[['quiz','Write practice quiz questions','generate','practice questions'],['feedback','Draft feedback comments on student drafts','generate','draft feedback comments'],['sort','Sort discussion posts by topic','classify','topic labels for discussion posts'],['plain','Make a plain-language version of a reading','generate','a plain-language version of a reading'],['alert','Flag students who may be at risk of failing','predict','an early-alert list of students']],
+    job:[['generate','Generate new content'],['classify','Classify into labels'],['predict','Predict a number or likelihood']],
+    input:[['notes','My own notes or slides'],['open','An openly licensed or public source'],['deid','De-identified sample student work'],['records','Identifiable student work or records']],
+    outcome:[['v1','Students will understand the topic.',0],['v2','Students will become familiar with the key terms.',0],['m1','Students will identify the error in a sample procedure.',1],['m2','Students will explain a result in their own words, using two key terms.',1]],
+    review:[['none','None: post it as drafted'],['skim','Quick skim for obvious problems'],['source','Check every item against the source'],['pilot','Check every item against the source, then pilot with a colleague or a few students']]
+  };
+  function fillSel(id, arr){ $(id).innerHTML = arr.map(function(a){ return '<option value="' + a[0] + '">' + esc(a[1]) + '</option>'; }).join(''); }
+  fillSel('uc-task', UC.task); fillSel('uc-job', UC.job); fillSel('uc-input', UC.input); fillSel('uc-outcome', UC.outcome); fillSel('uc-review', UC.review);
+  function find(arr, v){ return arr.filter(function(a){ return a[0] === v; })[0]; }
+  var JOBV = {generate:'generate', classify:'classify', predict:'predict'};
+  var INPUTV = {notes:'my own notes', open:'an openly licensed source', deid:'de-identified sample work', records:'identifiable student records'};
+  var REVV = {none:'no review is planned', skim:'I will skim the output', source:'I will check every item against the source', pilot:'I will check every item against the source and pilot it with a colleague or a few students'};
+  function buildUC(announce){
+    var t = find(UC.task, $('uc-task').value), j = $('uc-job').value, inp = $('uc-input').value, o = find(UC.outcome, $('uc-outcome').value), r = $('uc-review').value;
+    var hold = [], rev = [], good = [];
+    if (j !== t[2]) rev.push('✗ Check the job: “' + t[1].toLowerCase() + '” is mainly a ' + (t[2] === 'generate' ? 'generation' : t[2] === 'classify' ? 'classification' : 'prediction') + ' task, so the tool you pick should ' + t[2] + '.');
+    else good.push('✓ The AI job matches the task.');
+    if (inp === 'records') hold.push('✗ Data concern: identifiable student records should go only into a tool your college has approved for that data. Remove names and identifiers, or use an approved tool.');
+    else good.push('✓ The input avoids identifiable student records.');
+    if (t[0] === 'alert'){
+      if (inp !== 'records') rev.push('✗ An early-alert prediction needs real student records, so it belongs only in a college-approved system, never a general chat tool.');
+      rev.push('✗ Bias and agency: predictions about people can be wrong or unfair. A named person must review each flag and decide what happens; no automatic action.');
+    }
+    if (t[0] === 'feedback' && inp !== 'deid' && inp !== 'records') rev.push('✗ Feedback needs student drafts as input. Use de-identified sample work.');
+    if (!o[2]) rev.push('✗ Vague outcome: “understand” and “become familiar with” cannot be observed. Pick an outcome with an observable verb, such as identify or explain.');
+    else good.push('✓ The outcome uses an observable verb.');
+    if (r === 'none') hold.push('✗ No review: a polished draft can still be wrong. Plan a check against your source before anything reaches students.');
+    else if (r === 'skim') rev.push('✗ A quick skim misses fluent errors. Check every item against the source.');
+    else good.push('✓ The review step checks the output against your source.');
+    var status = hold.length ? ['Hold', 'st-hold', '✗ '] : rev.length ? ['Revise before release', 'st-revise', '↻ '] : ['Ready to release with your review', 'st-ready', '✓ '];
+    $('uc-status').className = 'status-pill ' + status[1];
+    $('uc-status').textContent = status[2] + status[0];
+    var stmt = 'Use AI to ' + JOBV[j] + ' ' + t[3] + ' from ' + INPUTV[inp] + ', supporting this outcome: “' + o[1] + '” Before release, ' + REVV[r] + '. Release standard: every item matches the source, and I make the final decision.';
+    $('uc-statement').textContent = stmt;
+    $('uc-flags').innerHTML = hold.concat(rev).concat(good).map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('');
+    if (announce) $('uc-live').textContent = 'Status: ' + status[0] + '. ' + (hold.length + rev.length ? (hold.length + rev.length) + ' item' + (hold.length + rev.length > 1 ? 's' : '') + ' to fix. First: ' + hold.concat(rev)[0] : 'No items to fix. You still make the final release decision.');
+    return stmt;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-uc]'), function(s){ s.addEventListener('change', function(){ buildUC(true); }); });
+  $('uc-reset').addEventListener('click', function(){
+    ['uc-task','uc-job','uc-input','uc-outcome','uc-review'].forEach(function(id){ $(id).selectedIndex = 0; });
+    buildUC(false); $('uc-live').textContent = 'Explorer reset.';
+  });
+  $('uc-copy').addEventListener('click', function(){
+    var s = buildUC(false);
+    function fail(){ $('uc-live').textContent = 'Copy did not work in this browser. Select the use-case text above and copy it yourself.'; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(s).then(function(){ $('uc-live').textContent = 'Copied. Paste it into Lab 1.'; }, fail);
+      } else fail();
+    } catch(e){ fail(); }
+  });
+  buildUC(false);
+
+  /* Glossary */
+  var GLOSS = [
+    ['Artificial intelligence (AI)','The broad field of building computer systems that do tasks we usually link to human thinking, such as recognizing speech, sorting information, predicting, or writing.'],
+    ['Machine learning','The part of AI in which a system learns patterns from examples instead of following rules a person wrote.'],
+    ['Deep learning','The part of machine learning that uses large, many-layered neural networks. It powers captions, image recognition, and chat assistants.'],
+    ['Predictive vs. generative AI','Predictive AI outputs a label, number, or likelihood. Generative AI produces new content such as text, images, or audio.'],
+    ['Training data','The examples a model learns from during training, such as labeled discussion posts.'],
+    ['Inference','Using a trained model to produce an output for new input. Every prompt you send is inference, and it does not change the model.'],
+    ['Hallucination','AI output that sounds confident but is false, made up, or not supported by its source.'],
+    ['Human agency','People staying in charge of the decisions that matter: the task, the input, the standard, and the final call.'],
+    ['Model','The saved result of training: a set of learned patterns that turns input into output.'],
+    ['Neural network','A layered math structure, loosely inspired by the brain, that learns by adjusting many numbers during training.'],
+    ['Prompt','The input you give an AI tool, such as a question, instructions, or pasted text. It is read during inference.'],
+    ['Classification','An AI job that assigns an input to one label from a fixed set, such as “needs instructor” or “peers can answer.”'],
+    ['Rule-based automation','A system that follows fixed rules a person wrote, such as a gradebook formula. It does not learn.'],
+    ['Human in the loop','A named person reviews AI output and approves it before it reaches students or affects a decision.']
+  ];
+  var gh = '';
+  GLOSS.forEach(function(g, i){
+    gh += '<li><button type="button" class="flip" aria-expanded="false" id="g' + i + '"><span class="term">' + esc(g[0]) + '</span><span class="def" hidden>' + esc(g[1]) + '</span><span class="flip-hint">Show definition</span></button></li>';
+  });
+  $('glossary').innerHTML = gh;
+  function setCard(btn, open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.def').hidden = !open;
+    btn.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.flip'), function(b){
+    b.addEventListener('click', function(){ setCard(b, b.getAttribute('aria-expanded') !== 'true'); });
+  });
+  $('gloss-all').addEventListener('click', function(){
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.textContent = on ? 'Hide all definitions' : 'Show all definitions';
+    Array.prototype.forEach.call(document.querySelectorAll('.flip'), function(b){ setCard(b, on); });
+    $('gloss-live').textContent = on ? 'All 14 definitions shown.' : 'All definitions hidden.';
+  });
+
+  /* Self-check: 10 questions */
+  var QUIZ = [
+    {obj:1, stem:'Which list goes from the broadest idea to the narrowest?', options:['Deep learning, machine learning, AI','AI, machine learning, deep learning','Machine learning, AI, deep learning','AI, deep learning, machine learning'], answer:1,
+      why:['This is reversed. Deep learning is the narrowest.','AI is the broad field, machine learning is one part of it, and deep learning is one part of machine learning.','Machine learning sits inside AI, not around it.','Deep learning sits inside machine learning, not around it.']},
+    {obj:2, stem:'A college tool uses ten years of enrollment data to estimate how many students will sign up for Welding I next fall. What job is it doing?', options:['Classification','Generation','Numeric prediction','Rule-based automation'], answer:2,
+      why:['It does not assign a label from a fixed set.','It does not create new text or images.','It outputs a number estimated from past patterns, which is numeric prediction.','It learns from past data rather than following a fixed rule.']},
+    {obj:2, stem:'An instructor’s inbox tool tags each student email as “grade question,” “absence,” or “other.” What job is it doing?', options:['Classification','Generation','Numeric prediction','Retrieval only'], answer:0,
+      why:['It assigns each email one label from a fixed set, which is classification.','It writes nothing new.','It outputs a label, not a number or likelihood.','It does not look up passages; it labels messages.']},
+    {obj:3, stem:'On Monday, Dana pastes her course policies into a chat assistant. On Friday, in a new chat, the assistant does not know them. Why?', options:['The model forgot its training.','Her policies were input during Monday’s inference; they never changed the model, and a new chat starts without them.','The model was retrained on Tuesday.','Chat assistants delete all training data weekly.'], answer:1,
+      why:['The model’s training did not change. Her policies were never part of it.','Pasted text is input read during inference. It does not alter the model, so a new chat has no record of it unless a memory feature adds it back.','Nothing suggests retraining, and retraining would not explain it.','This is not how models work. Training data is not stored inside a chat.']},
+    {obj:3, stem:'Which change would alter a model’s future outputs for every user?', options:['A longer prompt','Starting a new conversation','Retraining it on new training data','Asking it to “remember this”'], answer:2,
+      why:['A longer prompt changes one response, not the model.','A new conversation uses the same model.','Training on new data changes the model itself, which affects everyone who uses it.','At most this stores your text to feed back to you as input. The model stays the same.']},
+    {obj:4, stem:'An AI summary of your HVAC safety source says, “Per the 2019 national refrigerant rule, technicians must wear gloves.” The source mentions gloves but no rule. What is the best next step?', options:['Keep it; the specific rule makes it sound authoritative.','Treat the rule as unsupported: keep the glove point, remove or verify the rule before use.','Delete the whole summary.','Ask the AI if it is sure, and keep it if it says yes.'], answer:1,
+      why:['Specific, official-sounding details are a common sign of hallucination, not proof.','The glove point is supported; the rule is not in the source. Verify it in a primary source or remove it.','One unsupported detail does not make the whole summary useless.','The tool can confidently repeat a mistake. Only the source can confirm it.']},
+    {obj:4, stem:'Source: “Patients should fast for 8 hours before the test.” Which AI claim is a hallucination?', options:['Patients fast for 8 hours before the test.','Fasting before the test lasts eight hours.','Patients must fast for 12 hours, including water.','Before the test, patients should not eat for 8 hours.'], answer:2,
+      why:['This matches the source.','This restates the source in different words.','The 12 hours and the water rule are not in the source, and 12 contradicts 8.','This is a fair restatement of the source.']},
+    {obj:5, stem:'A biology instructor with a 120-student lecture wants students to practice more between classes. Which recommendation, with its benefit and risk, fits best?', options:['AI-written lecture notes replace the textbook. Benefit: free. Risk: none.','AI drafts extra practice questions from the instructor’s notes, checked before posting. Benefit: more practice. Risk: wrong items, so each is checked.','AI grades all exams. Benefit: speed. Risk: none.','Ban AI. Benefit: integrity. Risk: none.'], answer:1,
+      why:['Replacing the textbook with unchecked notes adds risk, and “no risk” is never accurate.','It targets the goal (more practice), names a real benefit, and names a real risk with its control.','Grades are a human decision, and the risk of unreviewed grading is real.','A ban does not add practice, and every choice carries some risk.']},
+    {obj:6, stem:'An instructor pastes student essays with names into an unapproved AI tool to draft feedback. What is the main concern and the right review step?', options:['Concern: feedback might be too long. Step: ask for shorter feedback.','Concern: student data in an unapproved tool. Step: remove names and identifiers or use an approved tool, then review each comment before sharing.','No concern: feedback is private.','Concern: AI cannot write feedback. Step: stop using AI.'], answer:1,
+      why:['Length is minor compared with the data problem.','Identifiable student work in an unapproved tool is a data-handling concern. De-identify or use an approved tool, and review every comment.','Sending the essays to an outside tool is the problem, whatever happens to the feedback later.','AI can draft feedback. The issue is the input and the review.']},
+    {obj:7, stem:'Which use-case statement is ready for Lab 1?', options:['Use AI to help students understand chemistry better.','Use AI to make my course more engaging.','Use AI to generate ten practice problems from my own notes so students can identify the limiting reactant; I check every item against my notes before posting, and release only when all ten are correct.','Use AI to grade labs automatically.'], answer:2,
+      why:['“Understand” cannot be observed, and there is no input or release standard.','“More engaging” is not measurable, and there is no input or review.','It names the job, the input, a measurable outcome (identify), the review, and a clear release standard.','Grading is a human decision, and the statement has no outcome, input, or review.']}
+  ];
+  var qh = '';
+  QUIZ.forEach(function(q, i){
+    qh += '<div class="q-block"><fieldset><legend><strong>Question ' + (i + 1) + ' of 10.</strong> ' + esc(q.stem) + '</legend>';
+    q.options.forEach(function(o, k){ qh += '<label class="choice"><input type="radio" name="quiz' + i + '" value="' + k + '"><span>' + LETTERS[k] + '. ' + esc(o) + '</span></label>'; });
+    qh += '</fieldset><div class="feedback" id="qfb' + i + '"></div></div>';
+  });
+  $('quiz-host').innerHTML = qh;
+  $('quiz').addEventListener('submit', function(e){
+    e.preventDefault();
+    var right = 0, blank = 0;
+    QUIZ.forEach(function(q, i){
+      var sel = document.querySelector('input[name="quiz' + i + '"]:checked');
+      var fb = $('qfb' + i), v = sel ? +sel.value : -1, ok = v === q.answer;
+      if (ok) right++; if (v < 0) blank++;
+      var list = q.options.map(function(o, k){ return '<li><strong>' + LETTERS[k] + (k === q.answer ? ' (correct)' : '') + ':</strong> ' + esc(q.why[k]) + '</li>'; }).join('');
+      fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = '<p style="margin:0"><strong>' + (v < 0 ? '✗ Not answered.' : ok ? '✓ Correct.' : '✗ Not quite. You chose ' + LETTERS[v] + '.') + '</strong> The answer is ' + LETTERS[q.answer] + '.</p><ul class="q-why">' + list + '</ul>';
+    });
+    $('quiz-score').textContent = 'You answered ' + right + ' of 10 correctly.' + (blank ? ' ' + blank + ' left blank.' : '') + ' Read the explanations under each question, then press Clear and try again if you like.';
+  });
+  $('quiz-reset').addEventListener('click', function(){
+    $('quiz').reset();
+    QUIZ.forEach(function(q, i){ var fb = $('qfb' + i); fb.className = 'feedback'; fb.innerHTML = ''; });
+    $('quiz-score').textContent = 'Answers cleared. The self-check is ready for another try.';
+  });
+})();
+</script>
+</body>
+</html>
