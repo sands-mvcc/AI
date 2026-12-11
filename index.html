@@ -644,7 +644,7 @@ textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
               <legend>Include</legend>
               <div class="choice"><input type="checkbox" id="opt-case" checked><label for="opt-case">Shared worked case (lab specification data)</label></div>
               <div class="choice"><input type="checkbox" id="opt-snap" checked><label for="opt-snap">Saved model responses for learners without tool access</label></div>
-              <div class="choice"><input type="checkbox" id="opt-print"><label for="opt-print">Printable version</label></div>
+              <div class="choice"><input type="checkbox" id="opt-print"><label for="opt-print">Printable handout with all directions and scoring criteria</label></div>
             </fieldset>
           </div>
           <div class="tool-actions">
@@ -773,20 +773,29 @@ var COURSE = {"lessons": [{"n": 1, "day": 1, "title": "AI Fundamentals for Educa
       body.hidden = open;
     });
   });
-  /* Open a collapsed section when an in-page link targets it */
-  function revealTarget(){
-    var id = decodeURIComponent(location.hash.slice(1));
+  /* Open a collapsed section, or clear a filter, when an in-page link targets hidden content */
+  function revealTarget(id){
     var el = id && document.getElementById(id);
     if (!el) return;
-    var body = el.closest && el.closest('.section-body');
+    var changed = false;
+    var body = (el.matches && el.matches('[data-collapsible]')) ? el.querySelector('.section-body') : (el.closest && el.closest('.section-body'));
     if (body && body.hidden){
       body.hidden = false;
       var b = document.querySelector('[aria-controls="' + body.id + '"]');
       if (b) b.setAttribute('aria-expanded', 'true');
-      el.scrollIntoView();
+      changed = true;
     }
+    var item = el.closest && el.closest('.card-item');
+    if (item && item.hidden){ clearFilters(); changed = true; }
+    if (changed) el.scrollIntoView();
   }
-  window.addEventListener('hashchange', revealTarget);
+  window.addEventListener('hashchange', function(){ revealTarget(decodeURIComponent(location.hash.slice(1))); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('skip-link')) return;
+    var id = decodeURIComponent(a.getAttribute('href').slice(1));
+    setTimeout(function(){ revealTarget(id); }, 0);
+  });
 
   /* Search and domain filter */
   var search = document.getElementById('card-search');
@@ -827,13 +836,13 @@ var COURSE = {"lessons": [{"n": 1, "day": 1, "title": "AI Fundamentals for Educa
       apply();
     });
   });
-  document.getElementById('clear-filters').addEventListener('click', function(){
+  function clearFilters(){
     search.value = '';
     domain = 'all';
     Array.prototype.forEach.call(filterBtns, function(o){ o.setAttribute('aria-pressed', o.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
     apply();
-    search.focus();
-  });
+  }
+  document.getElementById('clear-filters').addEventListener('click', function(){ clearFilters(); search.focus(); });
 
   /* Faculty prompt builder */
   var form = document.getElementById('prompt-tool');
@@ -869,7 +878,10 @@ var COURSE = {"lessons": [{"n": 1, "day": 1, "title": "AI Fundamentals for Educa
     }
     p.push('Supply your own sample input and starter data so the page works when opened directly. Include a "Course home" link to index.html.');
     if (document.getElementById('opt-case').checked) p.push('Use this shared synthetic worked case where it fits: in Network Essentials, students compare lab results with a performance specification. A benchmark requires at least 90 Mbps; three trials yield 84, 90, and 96 Mbps. The mean is 90 Mbps and two of three trials meet the per-trial threshold, so whether the system passes depends on the stated pass rule. Offer two versions of the rule.');
-    if (document.getElementById('opt-snap').checked) p.push('Provide saved model responses (clearly labeled examples, with the date and model marked "undisclosed" if unknown) so participants without approved tool access can complete every step.');
+    if (document.getElementById('opt-snap').checked) {
+      if (n === 2 && type !== 'activity') p.push('Provide one saved response from each of the four assistants (ChatGPT, Claude, Gemini, and Microsoft Copilot Chat) to the same prompt and source, each labeled with the assistant, the date captured, and the visible model or "undisclosed", so participants without accounts can score every assistant. Keep the live comparison as an option.');
+      else p.push('Provide saved model responses (clearly labeled examples, each naming the assistant, the date captured, and the visible model or "undisclosed") so participants without approved tool access can complete every step.');
+    }
     if (document.getElementById('opt-print').checked) p.push('Add a print stylesheet that produces a clean printable version with all directions and scoring criteria.');
     p.push('Never ask participants to enter student records or personal information into an AI tool.');
     p.push('</structure>', '', '<design>');
@@ -883,19 +895,31 @@ var COURSE = {"lessons": [{"n": 1, "day": 1, "title": "AI Fundamentals for Educa
     p.push('Return the complete ' + file + ', then a short list of assumptions and [VERIFY] items.');
     p.push('</deliverable>');
     out.value = p.join('\n');
+    lastBuilt = out.value;
+    stale = false;
   }
+  var lastBuilt = '', stale = false;
+  form.addEventListener('change', function(e){
+    if (e.target === out) return;
+    stale = true;
+    toolStatus.textContent = 'Settings changed. Select Build prompt to update the draft.';
+  });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     build();
     toolStatus.textContent = 'Prompt built. Review it, then copy it.';
   });
   document.getElementById('copy-prompt').addEventListener('click', function(){
-    if (!out.value) build();
-    function done(){ toolStatus.textContent = 'Prompt copied to your clipboard.'; }
+    var note = '';
+    if (!out.value || (stale && out.value === lastBuilt)) build();
+    else if (stale) note = ' It was built for your earlier settings and includes your edits.';
+    var manual = 'Copy did not work. The prompt is selected: press Control+C, or Command+C on a Mac.';
+    function done(){ toolStatus.textContent = 'Prompt copied to your clipboard.' + note; }
     function fallback(){
       out.focus(); out.select();
-      try { document.execCommand('copy'); done(); }
-      catch(e){ toolStatus.textContent = 'Copy did not work. The prompt is selected: press Control+C, or Command+C on a Mac.'; }
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+      if (ok) done(); else toolStatus.textContent = manual;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(done, fallback);
     else fallback();
