@@ -582,7 +582,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
         <tr><th scope="row">Web search</th><td>Lets the assistant fetch current web pages and cite them.</td><td>Turn it on for recent facts. Turn it off when you want answers from your own files only.</td></tr>
         <tr><th scope="row">Custom instructions</th><td>Text the assistant reads at the start of every chat, such as “I teach first-year nursing; write at a grade 9 level.”</td><td>Set once to save retyping. Keep student details out of it.</td></tr>
         <tr><th scope="row">Memory</th><td>Saves facts from past chats and feeds them back in later.</td><td>Turn it off, or review what it saved, when you switch between courses or handle sensitive work.</td></tr>
-        <tr><th scope="row">Temporary or incognito chat</th><td>Starts a chat that is not saved to history or memory. <span class="verify">[VERIFY: name and retention rules in each assistant]</span></td><td>Use it for one-time tasks with sensitive content, after you have removed names.</td></tr>
+        <tr><th scope="row">Temporary or incognito chat</th><td>Starts a chat that is not saved to history or memory. <span class="verify">[VERIFY: name and retention rules in each assistant]</span></td><td>Use it for one-time tasks with sensitive content, after you have removed anything that could identify a student.</td></tr>
         <tr><th scope="row">Data or training control</th><td>Decides whether your chats may be used to improve future models.</td><td>Check it on any personal account. College accounts may set it for you. <span class="verify">[VERIFY with your IT]</span></td></tr>
       </tbody>
     </table>
@@ -693,7 +693,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
     </ol>
     <details class="desc"><summary>Check your mission answers</summary>
       <ol>
-        <li>Choose Gemini and the safety quiz job, check all four instruction parts, and upload the textbook chapter or the syllabus, but not the roster.</li>
+        <li>Choose Gemini and the safety quiz job, check all four instruction parts, and upload the textbook chapter or lab manual (the syllabus can go too, but not on its own). Leave the roster out.</li>
         <li>Claude calls it a Project. Perplexity calls it a Space.</li>
         <li>Without a citation rule, you cannot quickly check each answer against your source, so an invented safety rule could reach students.</li>
         <li>Hold. The roster contains student names. Remove it; the workspace does not need it to write quiz items.</li>
@@ -749,7 +749,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
 
   <div class="callout field">
     <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flag"></use></svg>Protect student data when you upload</p>
-    <p>Every file you attach is sent to the company that runs the tool. Upload course materials and public sources freely. Remove names and ID numbers from any student work first, or use a tool your college has approved for student records. In the United States, the Family Educational Rights and Privacy Act (FERPA) protects student education records. For students in the European Union, the General Data Protection Regulation (GDPR) may also apply. <span class="verify">[VERIFY: Moraine Valley’s rules for uploading student information, and how FERPA and GDPR apply to each tool]</span></p>
+    <p>Every file you attach is sent to the company that runs the tool. Upload course materials and public sources freely. Student work is different: removing names and ID numbers is not enough on its own, because personal stories, dates, or small details can still point to one student. Check your college’s policy first. Upload student work to a tool your college has not approved only if nothing in it could identify the student; otherwise, use a college-approved tool. In the United States, the Family Educational Rights and Privacy Act (FERPA) protects student education records. For students in the European Union, the General Data Protection Regulation (GDPR) may also apply. <span class="verify">[VERIFY: Moraine Valley’s rules for uploading student information, and how FERPA and GDPR apply to each tool]</span></p>
   </div>
 
   <div class="tool practice" data-practice="s5">
@@ -960,7 +960,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
            'Real-time social media posts are not authoritative guidance. Tasha needs official sources with links.',
            'This is the “all LLMs are the same” myth. Assistants differ in tools, sources, and design, so they give different answers.',
            'Copilot is strong for Office work, but Tasha’s main need is current, cited sources, and her college does not provide it.']}],
-    s3: [{obj:2, stem:'Ben wants feedback ideas on one student’s essay draft. He has removed the student’s name. He is using a personal account. Which two settings should he check first?',
+    s3: [{obj:2, stem:'Ben wants feedback ideas on one student’s essay draft. He has removed the name and every other detail that could identify the student. He is using a personal account. Which two settings should he check first?',
       options:['Switch to the largest model and turn on web search','Use a temporary or incognito chat, and check the data or training control','Turn on memory so the assistant remembers the student next time','Add the student’s name to custom instructions so feedback is personal'],
       answer:1,
       why:['A bigger model and web search do not protect the student’s work. Web search is not even needed for feedback on a draft.',
@@ -1129,12 +1129,12 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
 
   /* Interface hotspots (objective 2) */
   var HS = [
-    ['New chat','Starts a fresh conversation with an empty context window.','Start a new chat when you switch tasks or courses, so old details do not leak into new answers.'],
+    ['New chat','Starts a new conversation thread. If memory or personalization is on, the assistant may still bring in details from earlier chats.','Start a new chat when you switch tasks. When courses must stay separate, also check memory and personalization settings, or use a temporary chat.'],
     ['Chat history','Lists your past chats so you can reopen or delete them.','Delete chats that held sensitive material, and remember that deleting a chat may not undo what was already sent.'],
     ['Projects or workspaces','Holds your reusable workspaces: Projects, Gems, Spaces, and similar.','Keep one workspace per recurring job, such as weekly practice items for one course (Section 4).'],
     ['Model selector','Chooses which model answers. Some are faster, others stronger on hard tasks.','Pick a faster model for quick drafts and a stronger one for long documents or complex reasoning.'],
     ['Message box','Where you type your prompt.','Say what you want, who it is for, which source to use, and the format you need. Lesson 3 goes deeper.'],
-    ['Attach button','Adds files, images, or links to the conversation.','Attach your own source to ground the answer (Section 5). Remove student names first.'],
+    ['Attach button','Adds files, images, or links to the conversation.','Attach your own source to ground the answer (Section 5). Remove anything that could identify a student first.'],
     ['Tools menu','Turns on extras such as web search, image creation, deep research, or connectors.','Turn on web search for current facts; leave it off when you want answers from your files only.'],
     ['Reasoning mode','Lets the model work through steps before it answers. Often labeled “thinking.”','Use it for math, logic, and multi-step planning. It is slower, so skip it for simple rewrites.'],
     ['Settings','Holds custom instructions, memory, temporary chat, and data or training controls.','Check memory and the training control before any task that touches student work (Table 2).'],
@@ -1170,14 +1170,14 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
     ['copilot','Microsoft Copilot','a notebook or an agent [VERIFY: current name on your college account]']
   ];
   var WB_JOBS = [
-    ['quiz','Weekly practice quiz','Write five multiple-choice practice items on this week’s topic.'],
-    ['feedback','Feedback on drafts','Suggest three strengths and three next steps for a de-identified student draft.'],
-    ['safety','Lab or shop safety review','Write five safety-check questions for this week’s lab or shop task.'],
-    ['vocab','Vocabulary drill','Write a ten-item vocabulary drill from this week’s word list.']
+    ['quiz','Weekly practice quiz','Write five multiple-choice practice items on this week’s topic.','Format: four answer choices, one correct, with a one-sentence reason for each.'],
+    ['feedback','Feedback on drafts','Suggest three strengths and three next steps for a de-identified student draft.','Format: three strengths and three next steps, each tied to a sentence in the draft.'],
+    ['safety','Lab or shop safety review','Write five safety-check questions for this week’s lab or shop task.','Format: four answer choices, one correct, with a one-sentence reason for each.'],
+    ['vocab','Vocabulary drill','Write a ten-item vocabulary drill from this week’s word list.','Format: each item gives the word, a student-friendly definition, and one example sentence.']
   ];
   var WB_INSTR = [
     ['aud','Audience and reading level','Audience: students in my course; write at about a grade 9 to 10 reading level.'],
-    ['fmt','Output format','Format: four answer choices, one correct, with a one-sentence reason for each.'],
+    ['fmt','Output format','JOB_FORMAT'],
     ['cite','Cite the source','Use only the attached files and give the page or section for every answer.'],
     ['idk','Say “not in the source” when unsure','If the files do not cover something, say “not in the source” instead of guessing.']
   ];
@@ -1210,7 +1210,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
     $('wb-status').className = 'status-pill ' + status[1];
     $('wb-status').textContent = status[2] + status[0];
     $('wb-quality').textContent = ins.length + ' of 4 instruction parts';
-    var text = 'Job: ' + job[2] + '\n' + WB_INSTR.filter(function(w){ return ins.indexOf(w[0]) > -1; }).map(function(w){ return w[2]; }).join('\n') +
+    var text = 'Job: ' + job[2] + '\n' + WB_INSTR.filter(function(w){ return ins.indexOf(w[0]) > -1; }).map(function(w){ return w[0] === 'fmt' ? job[3] : w[2]; }).join('\n') +
       '\nReference files: ' + (files.length ? WB_FILES.filter(function(f){ return files.indexOf(f[0]) > -1; }).map(function(f){ return f[1].toLowerCase(); }).join(', ') : 'none');
     $('wb-preview').textContent = text;
     $('wb-flags').innerHTML = hold.concat(fix).concat(good).map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('');
