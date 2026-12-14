@@ -1237,7 +1237,14 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
     btn.querySelector('.def').hidden = !open;
     btn.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
   }
-  each(document.querySelectorAll('.flip'), function(b){ b.addEventListener('click', function(){ setCard(b, b.getAttribute('aria-expanded') !== 'true'); }); });
+  function syncAll(){
+    var cards = document.querySelectorAll('.flip'), open = 0;
+    each(cards, function(b){ if (b.getAttribute('aria-expanded') === 'true') open++; });
+    var all = open === cards.length;
+    $('gloss-all').setAttribute('aria-pressed', all ? 'true' : 'false');
+    $('gloss-all').textContent = all ? 'Hide all definitions' : 'Show all definitions';
+  }
+  each(document.querySelectorAll('.flip'), function(b){ b.addEventListener('click', function(){ setCard(b, b.getAttribute('aria-expanded') !== 'true'); syncAll(); }); });
   $('gloss-all').addEventListener('click', function(){
     var on = this.getAttribute('aria-pressed') !== 'true';
     this.setAttribute('aria-pressed', on ? 'true' : 'false');
