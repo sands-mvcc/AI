@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6: The AI Assessment Scale | AI-101 AI Fundamentals for Educators</title>
+<meta name="description" content="AI-101 Lesson 6: use the AI Assessment Scale (AIAS) and backward design to redesign assignments. Start from what a grade should let you conclude, choose the role AI plays, require process evidence and AI-use disclosure, and align the task with an analytic rubric.">
+<script>(function(){try{var t=localStorage.getItem('ai101-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#7a859b; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab; --primary-tint:#e7eefb;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff; --flag:#b0233a;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb;
+  color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem;margin-top:1.6rem}
+h4{font-size:1.05rem;margin-top:1rem}
+p{margin:0 0 .9em;max-width:70ch}
+ul,ol{max-width:70ch}
+li{margin:.25rem 0}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:.75rem}
+
+/* header (from the launch page) */
+.site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+.theme-toggle .i-sun{display:none}
+.theme-toggle[aria-pressed="true"] .i-sun{display:inline}
+.theme-toggle[aria-pressed="true"] .i-moon{display:none}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav: breadcrumb and lesson links */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.page-nav ol,.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem;max-width:none}
+.page-nav li{margin:0}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs li+li::before{content:"\203A";margin-right:.6rem;color:var(--muted)}
+.crumbs [aria-current="page"]{display:inline-block;padding:.45rem .1rem;font-size:.95rem;color:var(--text)}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{padding-top:clamp(2rem,5vw,3.25rem);padding-bottom:clamp(2rem,5vw,3.25rem)}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.hero .subtitle{font-size:1.2rem;font-style:italic;color:var(--muted);margin-top:-.2rem}
+.hero-summary{font-size:1.1rem}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;max-width:none}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700;margin:0}
+
+/* layout with roadmap */
+.layout > *{min-width:0}
+.layout{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-top:2rem;padding-bottom:2rem}
+.roadmap{position:sticky;top:5.5rem;max-height:calc(100vh - 6.5rem);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem 1.1rem}
+.roadmap h2{font-size:1.15rem;margin-bottom:.6rem}
+.roadmap ol{list-style:none;margin:0;padding:0}
+.roadmap li{margin:.1rem 0}
+.roadmap a{display:flex;gap:.5rem;align-items:flex-start;padding:.35rem .25rem;min-height:2rem;font-size:.95rem;line-height:1.35}
+.roadmap .rm-num{flex:none;min-width:1.4rem;font-weight:700}
+.roadmap .rm-done{flex:none;margin-left:auto;font-weight:700;color:var(--accent)}
+.progress-wrap{margin-top:.9rem;border-top:1px solid var(--border);padding-top:.8rem}
+.progress-wrap label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.3rem}
+progress{width:100%;height:1rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.92rem;font-weight:700}
+@media (max-width:56rem){.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}.roadmap{position:static;max-height:none}}
+@media (max-width:40rem),(max-height:32rem){.roadmap{top:1rem}}
+
+/* lesson sections */
+.lesson-section{padding:0 0 2.25rem;margin-bottom:2.25rem;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section:last-child{border-bottom:0}
+.sec-num{display:inline-grid;place-items:center;min-width:2rem;height:2rem;margin-right:.5rem;border-radius:.35rem;background:var(--primary-tint);color:var(--primary);font-size:1.05rem;border:1.5px solid var(--primary);vertical-align:.15em}
+.done-check{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--border);border-radius:.4rem;max-width:max-content;font-weight:700}
+.done-check input{width:1.5rem;height:1.5rem;accent-color:var(--accent);margin:0;flex:none}
+.lead{font-size:1.08rem}
+
+/* callouts */
+.callout{border:1px solid var(--border-strong);border-left:8px solid var(--primary);background:var(--card);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0;max-width:72ch}
+.callout p:last-child{margin-bottom:0}
+.callout .callout-title{font-weight:700;margin-bottom:.35rem;display:flex;align-items:center;gap:.45rem;color:var(--heading)}
+.callout.mistake{border-left-color:var(--flag)}
+.callout.field{border-left-color:var(--accent);background:var(--accent-tint)}
+.callout.tip{border-left-color:var(--d4)}
+.callout.job{border-left-color:var(--d3);background:var(--surface)}
+
+/* figures */
+figure{margin:1.25rem 0;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem}
+figure svg{width:100%;height:auto;display:block;max-width:44rem;margin:0 auto}
+.fig-scroll{overflow-x:auto}
+.fig-scroll:focus-visible{outline:3px solid var(--focus)}
+@media (max-width:40rem){.fig-scroll svg{min-width:34rem}}
+figcaption{font-size:.95rem;color:var(--muted);margin-top:.6rem}
+figcaption strong{color:var(--text)}
+.dg .box{fill:var(--card);stroke:var(--border-strong);stroke-width:1.5}
+.dg .box-a{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg .box-p{fill:var(--primary-tint);stroke:var(--primary);stroke-width:2}
+.dg .box-w{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.dg .lbl{font-family:Georgia,serif;font-size:16px;font-weight:700;fill:var(--heading)}
+.dg .sub{font-family:Arial,sans-serif;font-size:13px;fill:var(--muted)}
+.dg .arrow{stroke:var(--primary);stroke-width:2.5;fill:none}
+.dg .head{fill:var(--primary)}
+.dg .ring1{fill:var(--surface);stroke:var(--border-strong);stroke-width:2}
+.dg .ring2{fill:var(--primary-tint);stroke:var(--primary);stroke-width:2}
+.dg .ring3{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+details.desc{margin-top:.5rem}
+details.desc summary,details.warm summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center;color:var(--link)}
+details.warm{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.1rem 1rem;margin:.6rem 0;max-width:72ch}
+details.warm[open]{padding-bottom:.8rem}
+details.warm summary{color:var(--heading)}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+.table-wrap:focus-visible{outline:3px solid var(--focus)}
+table{border-collapse:collapse;width:100%;min-width:36rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+tbody th{font-weight:700}
+.placeholder,.verify{font-weight:700;color:var(--flag)}
+
+/* objectives */
+.objectives{padding-left:1.4rem}
+.objectives li{margin:.55rem 0}
+.bloom{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.02rem .45rem;border:1.5px solid var(--primary);color:var(--primary);background:var(--card);margin-left:.3rem;white-space:nowrap}
+
+/* interactive tools */
+.tool{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.5rem;padding:1.25rem;margin:1.5rem 0;display:grid;gap:1rem}
+.tool.practice{border-top-color:var(--accent)}
+.tool > h3,.tool > h4{margin:0}
+.task{font-weight:700;margin:0}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0;min-width:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;min-height:2.5rem}
+.choice input{width:1.5rem;height:1.5rem;accent-color:var(--primary);margin:.15rem 0 0;flex:none}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="text"],select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+.btn-primary:hover,.btn-secondary:hover,.btn-plain:hover{text-decoration:underline}
+.feedback{margin:0;padding:.7rem .9rem;border-radius:.4rem;border:1px solid var(--border);background:var(--surface);max-width:72ch}
+.feedback:empty{display:none}
+.feedback.ok{border-left:6px solid var(--accent)}
+.feedback.no{border-left:6px solid var(--flag)}
+.readout{display:grid;gap:.4rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.9rem 1rem}
+.readout p{margin:0}
+.readout dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}
+.readout dt{font-weight:700}
+.readout dd{margin:0}
+.train-list{list-style:none;padding:0;margin:0;display:grid;gap:.25rem;max-width:none}
+.train-list li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem;padding:.35rem .5rem;border:1px solid var(--border);border-radius:.35rem;margin:0}
+.train-list input{width:1.5rem;height:1.5rem;margin:.15rem 0 0;flex:none;accent-color:var(--primary)}
+.train-list .lab-tag{margin-left:auto;flex:none;font-size:.85rem;font-weight:700;border:1.5px solid currentColor;border-radius:.3rem;padding:0 .4rem}
+.lab-i{color:var(--primary)}
+.lab-p{color:var(--accent)}
+.missions{margin:0;padding-left:1.4rem}
+.status-pill{display:inline-block;font-weight:700;border-radius:.3rem;padding:.1rem .55rem;border:2px solid currentColor}
+.st-hold{color:var(--flag)}
+.st-revise{color:var(--d3)}
+.st-ready{color:var(--accent)}
+.flags{margin:.3rem 0 0;padding-left:1.2rem}
+.statement{font-style:italic}
+.source-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem;max-width:72ch}
+.source-box p:last-child,.source-box ol:last-child{margin-bottom:0}
+.steps{padding-left:1.4rem}
+.steps li{margin:.5rem 0}
+.claim{border:1px solid var(--border);border-radius:.4rem;padding:.7rem .9rem}
+
+/* practice queue and self-check */
+.q-block{border:1px solid var(--border);border-radius:.45rem;padding:1rem;display:grid;gap:.7rem;background:var(--card)}
+.q-block .q-meta{font-size:.85rem;color:var(--muted);margin:0}
+.q-why{margin:.3rem 0 0;padding-left:1.2rem}
+.score{font-size:1.1rem;font-weight:700}
+.not-graded{color:var(--muted)}
+
+/* glossary */
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));max-width:none}
+.flip-grid li{margin:0}
+.flip{width:100%;height:100%;min-height:7.5rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.4rem;text-align:left;font:inherit;color:var(--text);background:var(--card);border:2px solid var(--control-border);border-radius:.5rem;padding:.9rem 1rem;cursor:pointer}
+.flip .term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem;color:var(--heading)}
+.flip .def{font-size:.98rem;line-height:1.5}
+.flip .flip-hint{margin-top:auto;font-size:.88rem;font-weight:700;color:var(--link)}
+.flip[aria-expanded="true"]{background:var(--primary-tint);border-color:var(--primary)}
+
+/* next steps cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));max-width:none}
+.card-grid li{margin:0}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem}
+.card h3{margin:0;font-size:1.15rem}
+.card p{margin:0}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;font-weight:700;font-size:.92rem;border-radius:.3rem;padding:.15rem .55rem;border:1.5px solid currentColor}
+.type-lesson{color:var(--primary);background:var(--primary-tint)}
+.type-activity{color:var(--accent);background:var(--accent-tint)}
+.type-lab{color:var(--heading);background:var(--surface)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media (forced-colors:active){.flip[aria-expanded="true"],.filter-btn{border:2px solid CanvasText}.sec-num{border:1px solid CanvasText}}
+@media print{.site-header{position:static}.page-nav,.theme-toggle,.skip-link,.roadmap,.tool-actions,.done-check{display:none}.layout{display:block}.flip .def{display:block!important}}
+/* Lesson 2 additions */
+.check-list{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.3rem;max-width:none}
+.check-list li{margin:0}
+.check-list label{display:flex;align-items:flex-start;gap:.6rem;min-height:2.5rem;padding:.2rem 0}
+.check-list input{width:1.5rem;height:1.5rem;margin:.15rem 0 0;flex:none;accent-color:var(--primary)}
+.rank-list{margin:0;padding-left:1.4rem}
+.rank-list li{margin:.3rem 0}
+.preview{white-space:pre-wrap;background:var(--card);border:1px solid var(--border);border-radius:.35rem;padding:.6rem .8rem}
+.hot-grid{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr))}
+.hot-grid .btn{justify-content:flex-start;text-align:left}
+.hs-btn[aria-pressed="true"]{background:var(--primary-tint);border-color:var(--primary);color:var(--heading)}
+/* Lesson 3 additions */
+.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}
+.prompt-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem;max-width:72ch;font-family:"Courier New",Courier,monospace;font-size:.98rem;line-height:1.55}
+.prompt-box p{margin:0 0 .5em}
+.prompt-box p:last-child{margin-bottom:0}
+.part{display:block;padding:.35rem .5rem;margin:.3rem 0;border-left:5px solid var(--primary);background:var(--card)}
+.part-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.82rem;font-weight:700;color:var(--heading);background:var(--primary-tint);border:1.5px solid var(--primary);border-radius:.3rem;padding:0 .4rem;margin-right:.45rem}
+.part.p-ctx{border-left-color:var(--accent)}
+.part.p-aud{border-left-color:var(--d4)}
+.part.p-tone{border-left-color:var(--d3)}
+.part.p-fmt{border-left-color:var(--d1)}
+.part.p-crit{border-left-color:var(--flag)}
+.guess-list{margin:0;padding-left:1.2rem}
+.rung-nav{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.rung-num{font-weight:700}
+.sample-label{font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tmpl-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+#tm-words{grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr))}
+/* Lesson 4 additions */
+.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:2rem;align-items:center}
+.hero figure.hero-fig{margin:0;background:none;border:0;padding:0}
+.hero-fig svg{max-width:22rem}
+@media (max-width:52rem){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-fig{max-width:20rem}}
+.obj-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.8rem;font-weight:700;color:var(--muted);border:1.5px solid var(--border-strong);border-radius:.3rem;padding:0 .45rem;margin-left:.4rem;vertical-align:.2em;white-space:nowrap}
+.lbl-pill{display:inline-flex;align-items:center;gap:.3rem;font-weight:700;font-size:.9rem;border:2px solid currentColor;border-radius:999px;padding:.05rem .65rem;background:var(--card);white-space:nowrap}
+.lbl-sup{color:var(--accent)}
+.lbl-con{color:var(--flag)}
+.lbl-unr{color:var(--d3)}
+.label-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;align-items:start}
+.doc{background:var(--card);border:1px solid var(--border-strong);border-radius:.45rem;padding:1rem 1.1rem;box-shadow:0 3px 0 var(--border)}
+.doc-head{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--heading);border-bottom:3px solid var(--primary);padding-bottom:.35rem;margin:0 0 .7rem}
+.doc-head.src{border-bottom-color:var(--accent)}
+.doc-note{font-size:.9rem;color:var(--muted);margin:.6rem 0 0}
+.src-lines{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;max-width:none}
+.src-lines li{display:flex;gap:.6rem;align-items:flex-start;margin:0;padding:.45rem .55rem;border-left:5px solid transparent;border-radius:.25rem}
+.src-lines .ln{flex:none;font-weight:700;color:var(--heading);min-width:3.2rem}
+.src-lines li.hl{border-left-color:var(--primary);background:var(--primary-tint)}
+.claim-list{display:grid;gap:.8rem}
+.claim-card{border:1px solid var(--border);border-left:7px solid var(--border-strong);border-radius:.45rem;padding:.85rem 1rem;display:grid;gap:.6rem;background:var(--card)}
+.claim-card[data-state="sup"]{border-left-color:var(--accent)}
+.claim-card[data-state="con"]{border-left-color:var(--flag)}
+.claim-card[data-state="unr"]{border-left-color:var(--d3)}
+.claim-card h4{margin:0;font-size:1.02rem;font-family:Georgia,"Times New Roman",serif;color:var(--heading)}
+.claim-q{margin:0;font-weight:700}
+.claim-cite{margin:0;font-size:.93rem;color:var(--muted)}
+.inline-choices{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.claim-card fieldset{padding:.3rem .8rem .5rem}
+.mission-list{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;max-width:none}
+.mission-list li{display:flex;gap:.6rem;align-items:flex-start;margin:0}
+.m-stat{flex:none;font-weight:700;font-size:.85rem;border:1.5px solid currentColor;border-radius:.3rem;padding:0 .45rem;color:var(--muted);white-space:nowrap}
+.m-stat.done{color:var(--accent)}
+.seq-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;max-width:none}
+.seq-list li{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;border:1px solid var(--border-strong);border-radius:.45rem;padding:.6rem .8rem;background:var(--card);margin:0}
+.seq-pos{flex:none;display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700}
+.seq-text{flex:1 1 13rem;min-width:0}
+.seq-btns{display:flex;gap:.4rem;flex-wrap:wrap}
+.btn-sm{min-height:2.5rem;padding:.3rem .75rem;font-size:.92rem}
+.seq-decision{flex-basis:100%;margin:0;font-size:.97rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.35rem;padding:.45rem .65rem;max-width:none}
+.bench-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.bench-tab[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.bench{display:grid;gap:1rem}
+.data-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;max-width:none}
+.data-chips li{margin:0;background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.35rem .7rem;font-weight:700}
+.ai-claim{margin:0;background:var(--d3-bg);border:1px solid var(--d3);border-left:7px solid var(--d3);border-radius:.4rem;padding:.6rem .8rem;max-width:72ch}
+.vs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem}
+.vs-card{border:2px solid var(--border-strong);border-radius:.45rem;padding:.65rem .9rem;background:var(--card)}
+.vs-card .k{font-size:.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.vs-card .v{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,1.15rem + 1.2vw,2rem);font-weight:700;color:var(--heading);margin:0;line-height:1.2}
+.vs-card .s{font-size:.9rem;color:var(--muted);margin:0}
+.range-row label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-weight:700;margin-bottom:.2rem}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary);margin:0}
+input[type="date"],textarea.small{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+textarea.small{min-height:5rem;resize:vertical;line-height:1.45}
+.formula{font-family:"Courier New",Courier,monospace;background:var(--surface);border:1px solid var(--border-strong);border-radius:.3rem;padding:.05rem .4rem;font-weight:700}
+.err-grid{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,14.5rem),1fr));max-width:none}
+.err-grid li{margin:0;border:1px solid var(--border);border-top:6px solid var(--flag);border-radius:.45rem;padding:.8rem .95rem;background:var(--card)}
+.err-grid h4{margin:0 0 .35rem;font-family:Georgia,"Times New Roman",serif;color:var(--heading);font-size:1.05rem}
+.err-grid p{margin:0;font-size:.97rem}
+.err-grid .tell{margin-top:.45rem;font-size:.92rem;color:var(--muted)}
+.think{list-style:none;padding:0;margin:0;display:grid;gap:.55rem;max-width:none}
+.think li{border-left:5px solid var(--d4);background:var(--card);border-radius:.25rem;padding:.45rem .85rem;margin:0;max-width:72ch}
+.think .who{font-weight:700;color:var(--heading)}
+.gfsc{margin:0;max-width:72ch}
+.gfsc dt{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--heading);margin-top:.6rem}
+.gfsc dd{margin:0 0 .2rem}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+.tier{border:1px solid var(--border);border-top:7px solid var(--tc);border-radius:.45rem;padding:.8rem .95rem;background:var(--card)}
+.tier h4{margin:0 0 .3rem;font-family:Georgia,"Times New Roman",serif;color:var(--tc)}
+.tier p{margin:0 0 .4rem;font-size:.97rem}
+.t-low{--tc:var(--accent)}.t-med{--tc:var(--d3)}.t-high{--tc:var(--flag)}
+.sort-list{list-style:none;padding:0;margin:0;display:grid;gap:.6rem;max-width:none}
+.sort-list li{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(9rem,13rem);gap:.4rem 1rem;align-items:center;border:1px solid var(--border);border-left:7px solid var(--border-strong);border-radius:.45rem;padding:.6rem .85rem;background:var(--card)}
+.sort-list li[data-state="ok"]{border-left-color:var(--accent)}
+.sort-list li[data-state="no"]{border-left-color:var(--flag)}
+.sort-list .sort-fb{grid-column:1 / -1;margin:0;font-size:.96rem}
+.sort-list .sort-fb:empty{display:none}
+@media (max-width:30rem){.sort-list li{grid-template-columns:minmax(0,1fr)}}
+.log-form{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.log-form .wide{grid-column:1 / -1}
+.log-wrap table{min-width:52rem;font-size:.95rem}
+.prompt-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem;max-width:72ch;font-family:"Courier New",Courier,monospace;font-size:.98rem;line-height:1.55}
+.prompt-box p{margin:0 0 .5em}
+.prompt-box p:last-child{margin-bottom:0}
+.dg .box-r{fill:var(--card);stroke:var(--flag);stroke-width:2}
+.dg .box-u{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.dg .tag-sup{fill:var(--accent);font-family:Arial,sans-serif;font-size:14px;font-weight:700}
+.dg .tag-con{fill:var(--flag);font-family:Arial,sans-serif;font-size:14px;font-weight:700}
+.dg .tag-unr{fill:var(--d3);font-family:Arial,sans-serif;font-size:14px;font-weight:700}
+.dg .you{font-family:Arial,sans-serif;font-size:12.5px;font-weight:700;fill:var(--accent)}
+.dg .bar-a{fill:var(--border-strong)}
+.dg .bar-b{fill:var(--primary)}
+.dg .line{stroke:var(--border-strong);stroke-width:1.5}
+.dg .arrow-r{stroke:var(--flag);stroke-width:2.5;fill:none}
+.dg .head-r{fill:var(--flag)}
+.dg .arrow-a{stroke:var(--accent);stroke-width:2.5;fill:none}
+.dg .head-a{fill:var(--accent)}
+.dg .doc-line{stroke:var(--border-strong);stroke-width:5;stroke-linecap:round}
+.dg .stamp-sup{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg .stamp-con{fill:var(--card);stroke:var(--flag);stroke-width:2}
+.dg .stamp-unr{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.score-line{font-weight:700;margin:0}
+@media (prefers-reduced-motion:no-preference){.claim-card,.src-lines li,.sort-list li,.seq-list li{transition:background-color .2s ease,border-color .2s ease}}
+@media (forced-colors:active){.lbl-pill,.m-stat,.bench-tab[aria-pressed="true"]{border:2px solid CanvasText}.claim-card,.sort-list li{border-left-width:7px}}
+/* Lesson 6 additions */
+.tool-grid > *,.tool > *,.readout dd{min-width:0}
+select{max-width:100%;text-overflow:ellipsis}
+@media (max-width:30rem){.readout dl{grid-template-columns:minmax(0,1fr)}.readout dt{margin-top:.3rem}}
+.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}
+.lv{display:inline-grid;place-items:center;min-width:1.9rem;height:1.9rem;padding:0 .3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1rem;margin-right:.4rem;vertical-align:.05em}
+.level-table td,.level-table th{font-size:.98rem}
+.ex-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.radio-row{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+.verdict{font-weight:700}
+.disclosure{background:var(--surface);border:1px solid var(--border-strong);border-left:6px solid var(--d4);border-radius:.4rem;padding:.8rem 1rem;max-width:72ch}
+.disclosure p:last-child{margin-bottom:0}
+.dg .lvc{fill:var(--primary-tint);stroke:var(--primary);stroke-width:2}
+.dg .lvn{font-family:Georgia,serif;font-size:22px;font-weight:700;fill:var(--primary)}
+.dg .lvt{font-family:Arial,sans-serif;font-size:13px;font-weight:700;fill:var(--heading)}
+.dg .ctr{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg .spoke{stroke:var(--border-strong);stroke-width:1.5;stroke-dasharray:4 4}
+.dg .badge{fill:var(--primary)}
+.dg .badge-t{font-family:Arial,sans-serif;font-size:13px;font-weight:700;fill:var(--on-primary)}
+.dg .grid{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lesson" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-design" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16l9-9 3 3-9 9H6z"/><path d="M13 9l3 3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+  <symbol id="i-field" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">AI-101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">AI-101 </span>Lesson 6: The AI Assessment Scale</p>
+      <p class="site-meta">Section <span class="placeholder">[SECTION: insert]</span>. Day 2, Lesson 6 of 8, about 60 minutes</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>Dark theme</button>
+  </div>
+</header>
+
+<div class="page-nav">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="index.html">Course home</a></li>
+        <li><a href="index.html#lessons">Lessons</a></li>
+        <li><span aria-current="page">Lesson 6</span></li>
+      </ol>
+    </nav>
+    <nav aria-label="Lesson pages">
+      <ul>
+        <li><a href="lesson05.html">‹ Previous: Lesson 5<span class="sr-only">, Content Development</span></a></li>
+        <li><a href="activity06.html">Activity 6<span class="sr-only">: Match the assessment scale level</span></a></li>
+        <li><a href="lab06.html">Lab 6<span class="sr-only">: Redesign an assignment with the AIAS</span></a></li>
+        <li><a href="lesson07.html">Next: Lesson 7 ›<span class="sr-only">, Survey of Other AI Tools</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner hero-grid">
+      <div>
+        <div class="hero-top">
+          <span class="num-badge" aria-hidden="true">6</span>
+          <span class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-design"></use></svg><span class="sr-only">Content domain: </span>Instructional and assessment design</span>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Lesson 6: </span>The AI Assessment Scale</h1>
+        <p class="subtitle">Redesigning assignments for the age of AI</p>
+        <p class="hero-summary">Welcome to Lesson 6. Your students can now hand much of an assignment to an AI tool, so a polished product may no longer show what they learned. In this lesson you use the AI Assessment Scale and backward design to decide what role AI should play in each task, what evidence to collect, and how to grade it. You leave with a redesign plan for one real assignment, the assessment piece of the mini-unit you are building across both days.</p>
+        <ul class="chips" aria-label="Lesson facts">
+          <li>9 sections</li>
+          <li>5 objectives</li>
+          <li>2 interactive explorers</li>
+          <li>10-question self-check</li>
+          <li>About 60 minutes</li>
+        </ul>
+      </div>
+      <figure class="hero-fig">
+        <svg class="dg" viewBox="0 0 320 280" role="img" aria-labelledby="hero-t hero-d">
+          <title id="hero-t">A redesigned assignment sheet</title>
+          <desc id="hero-d">An assignment sheet labeled with its AI Assessment Scale level, Level 3, AI Collaboration. Below the label are two checked requirements, process evidence and AI-use disclosure, and a small analytic rubric grid with three criteria and three performance levels.</desc>
+          <rect class="box" x="20" y="10" width="280" height="260" rx="12"/>
+          <text class="lbl" x="44" y="42">Assignment: case report</text>
+          <rect class="badge" x="44" y="56" width="200" height="30" rx="15"/>
+          <text class="badge-t" x="144" y="76" text-anchor="middle">AIAS Level 3: AI Collaboration</text>
+          <text class="tag-sup" x="44" y="114">✓ Process evidence</text>
+          <text class="tag-sup" x="44" y="138">✓ AI-use disclosure</text>
+          <text class="sub" x="44" y="166">Analytic rubric</text>
+          <rect class="grid" x="44" y="176" width="232" height="78" rx="4"/>
+          <line class="line" x1="44" y1="202" x2="276" y2="202"/><line class="line" x1="44" y1="228" x2="276" y2="228"/>
+          <line class="line" x1="120" y1="176" x2="120" y2="254"/><line class="line" x1="172" y1="176" x2="172" y2="254"/><line class="line" x1="224" y1="176" x2="224" y2="254"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <aside class="roadmap" aria-labelledby="roadmap-title">
+      <nav aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Lesson roadmap</h2>
+        <ol id="roadmap-list">
+          <li><a href="#s1"><span class="rm-num">1</span><span>Why this matters</span><span class="rm-done" data-done-for="s1"></span></a></li>
+          <li><a href="#s2"><span class="rm-num">2</span><span>Why the AIAS: validity</span><span class="rm-done" data-done-for="s2"></span></a></li>
+          <li><a href="#s3"><span class="rm-num">3</span><span>The AIAS and its five levels</span><span class="rm-done" data-done-for="s3"></span></a></li>
+          <li><a href="#s4"><span class="rm-num">4</span><span>Choosing a level</span><span class="rm-done" data-done-for="s4"></span></a></li>
+          <li><a href="#s5"><span class="rm-num">5</span><span>Redesigning an assignment</span><span class="rm-done" data-done-for="s5"></span></a></li>
+          <li><a href="#s6"><span class="rm-num">6</span><span>Using AI to update your course</span><span class="rm-done" data-done-for="s6"></span></a></li>
+          <li><a href="#s7"><span class="rm-num">7</span><span>Practice: redesign review</span><span class="rm-done" data-done-for="s7"></span></a></li>
+          <li><a href="#s8"><span class="rm-num">8</span><span>Key terms</span><span class="rm-done" data-done-for="s8"></span></a></li>
+          <li><a href="#s9"><span class="rm-num">9</span><span>Check your understanding</span><span class="rm-done" data-done-for="s9"></span></a></li>
+          <li><a href="#next"><span class="rm-num" aria-hidden="true">›</span><span>What’s next</span></a></li>
+        </ol>
+      </nav>
+      <div class="progress-wrap">
+        <label for="progress-bar">Your progress</label>
+        <progress id="progress-bar" max="9" value="0">0 of 9</progress>
+        <p class="progress-text" id="progress-text" aria-live="polite">0 of 9 sections done</p>
+      </div>
+    </aside>
+
+    <div class="content">
+
+<!-- SECTION 1 -->
+<section class="lesson-section" id="s1" aria-labelledby="s1-title">
+  <h2 id="s1-title"><span class="sec-num" aria-hidden="true">1</span><span class="sr-only">Section 1: </span>Why this matters and what you will learn</h2>
+
+  <div class="callout job">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-work"></use></svg>On the job</p>
+    <p>Lena Ortiz teaches medical terminology at a community college. Her major assignment is a case report on a patient scenario. Last spring the reports came in clean, well organized, and oddly alike. In class, several students could not explain the conditions they had written about.</p>
+    <p>Her department now asks every instructor to review major assignments, because students use AI tools widely and often without guidance. Lena’s first idea was simple: add “No AI allowed” to the syllabus and change nothing else.</p>
+  </div>
+
+  <p>Lena’s rule would not solve her real problem. She cannot see whether students follow it at home, and the reports still would not show who understands the cases. This lesson starts from a better question: <strong>What should a student’s performance on this assignment allow me to conclude about their learning?</strong> Every decision in this lesson flows from your answer.</p>
+
+  <h3>Warm up: what do you already know?</h3>
+  <p>Think about each question before you open it. There are no wrong answers here.</p>
+  <details class="warm"><summary>Pick an assignment you grade. If a student earns an A, what can you honestly say they can do?</summary><p>Most instructors answer with a skill, such as “write a clear argument” or “interpret a wiring diagram.” Now ask whether an AI tool could produce that A-level work without the student having the skill. If it could, the grade may no longer support your conclusion. That gap is the focus of Section 2.</p></details>
+  <details class="warm"><summary>Where do people in your field already use AI or software that does part of the work?</summary><p>Nurses use charting software with suggestions, technicians use diagnostic scanners, and writers use grammar tools. If graduates will use AI on the job, some of your assignments may need to teach and grade good AI use, not only forbid it.</p></details>
+  <details class="warm"><summary>Have you suspected that a submission was not a student’s own work? What evidence did you wish you had?</summary><p>Most instructors wish they had seen the student’s process: a draft, a decision, or a short explanation. In this lesson you learn to ask for that evidence in advance, so you are not guessing afterward.</p></details>
+
+  <h3 id="objectives-title">What you will learn</h3>
+  <p>By the end of this lesson, you will be able to:</p>
+  <ol class="objectives" aria-labelledby="objectives-title">
+    <li><strong>Distinguish</strong> the five AIAS levels by the role AI plays in each and what students are expected to demonstrate. <span class="bloom">Bloom’s: Understand</span></li>
+    <li><strong>Identify</strong> an assessment validity risk in an existing assignment by explaining how AI assistance could change what the submitted work reveals about the targeted learning outcome. <span class="bloom">Bloom’s: Analyze</span></li>
+    <li><strong>Select</strong> and justify an AIAS level for a real assignment, or for each component of a multi-part assignment. <span class="bloom">Bloom’s: Evaluate</span></li>
+    <li><strong>Specify</strong> process evidence and AI-use disclosure requirements that make student decisions visible and are feasible to submit and grade. <span class="bloom">Bloom’s: Apply</span></li>
+    <li><strong>Redesign</strong> an assignment and its analytic rubric so the instructions, evidence, and observable descriptors align with the learning outcome, then revise it from peer feedback on clarity, tool access, and consistency. <span class="bloom">Bloom’s: Create</span></li>
+  </ol>
+  <p class="hint">The people and courses in this lesson’s examples are invented for practice.</p>
+
+  <label class="done-check"><input type="checkbox" data-section="s1">I finished this section<span class="sr-only">: Section 1, Why this matters and what you will learn</span></label>
+</section>
+
+<!-- SECTION 2 -->
+<section class="lesson-section" id="s2" aria-labelledby="s2-title">
+  <h2 id="s2-title"><span class="sec-num" aria-hidden="true">2</span><span class="sr-only">Section 2: </span>The rationale for the AIAS: start with validity</h2>
+  <p class="lead">Generative AI can now write essays, code, care plans, and reflections that look like competent student work. When AI can make the product, the product alone may not show what the student can do.</p>
+  <p><strong>Assessment validity</strong> is the extent to which the evidence from a task supports the conclusion you want to draw about student learning. A task is valid for a purpose, not in general. Lena’s case report was valid when students wrote it alone. With unplanned AI help, the same report supports a much weaker conclusion.</p>
+  <p><strong>Alignment</strong> is the fit among four things: the learning outcome, what students do, the evidence they submit, and the criteria you use to score it. Validity depends on every link in that chain.</p>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 1 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 760 250" role="img" aria-labelledby="f1-t f1-d">
+      <title id="f1-t">The validity chain and where unplanned AI use breaks it</title>
+      <desc id="f1-d">Four boxes in a row joined by arrows: Learning outcome, Task, Student work as evidence, and Your conclusion. Above the Student work box is a box labeled Unplanned AI use, with a dashed red arrow pointing down into Student work and the note: the work may no longer show the student’s own learning.</desc>
+      <rect class="box-p" x="10" y="120" width="160" height="74" rx="10"/><text class="lbl" x="90" y="152" text-anchor="middle">Learning</text><text class="lbl" x="90" y="174" text-anchor="middle">outcome</text>
+      <path class="arrow" d="M172 157h18"/><path class="head" d="M198 157l-9-5v10z"/>
+      <rect class="box" x="200" y="120" width="160" height="74" rx="10"/><text class="lbl" x="280" y="152" text-anchor="middle">Task</text><text class="sub" x="280" y="174" text-anchor="middle">what students do</text>
+      <path class="arrow" d="M362 157h18"/><path class="head" d="M388 157l-9-5v10z"/>
+      <rect class="box-w" x="390" y="120" width="170" height="74" rx="10"/><text class="lbl" x="475" y="152" text-anchor="middle">Student work</text><text class="sub" x="475" y="174" text-anchor="middle">the evidence</text>
+      <path class="arrow" d="M562 157h18"/><path class="head" d="M588 157l-9-5v10z"/>
+      <rect class="box-a" x="590" y="120" width="160" height="74" rx="10"/><text class="lbl" x="670" y="152" text-anchor="middle">Your</text><text class="lbl" x="670" y="174" text-anchor="middle">conclusion</text>
+      <rect class="box-r" x="400" y="10" width="150" height="44" rx="10"/><text class="tag-con" x="475" y="38" text-anchor="middle">Unplanned AI use</text>
+      <path class="arrow-r" d="M475 56v50" stroke-dasharray="6 5"/><path class="head-r" d="M475 116l-6-11h12z"/>
+      <text class="sub" x="475" y="222" text-anchor="middle">The work may no longer show</text><text class="sub" x="475" y="240" text-anchor="middle">the student’s own learning.</text>
+    </svg></div>
+    <figcaption><strong>Figure 1.</strong> The validity chain. Your conclusion is only as strong as the evidence, and unplanned AI use weakens the link between the student and the work.</figcaption>
+    <details class="desc"><summary>Text description of Figure 1</summary><p>Four steps run left to right: the learning outcome, the task students do, the student work that serves as evidence, and the conclusion you draw. Above the student work, a box labeled “Unplanned AI use” points into it with a dashed red arrow. The note under the student work says that the work may no longer show the student’s own learning.</p></details>
+  </figure>
+
+  <h3>Why a ban alone falls short</h3>
+  <ul>
+    <li><strong>You cannot see take-home work being made.</strong> A rule you cannot observe does not change what the work shows. AI detection tools are not reliable enough to prove that a student used AI <span class="verify">[VERIFY: check your college’s current guidance on AI detectors]</span>.</li>
+    <li><strong>Honest students carry the cost.</strong> Students who follow the rule compete with students who do not, and you cannot tell them apart.</li>
+    <li><strong>Many graduates will use AI at work.</strong> In many fields, using AI well is becoming part of the job. A course that never teaches it may leave graduates unprepared.</li>
+  </ul>
+
+  <div class="callout mistake">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake</p>
+    <p><strong>“I can teach my classes the same as always. I just won’t allow students to use AI.”</strong> A ban changes your syllabus, not your evidence. If a take-home task can be completed by AI, your grade cannot tell you who learned. The fix is design: move independent work to settings where you can see it, and plan the role AI plays everywhere else.</p>
+  </div>
+
+  <h3>What the AIAS adds</h3>
+  <p>The <strong>AI Assessment Scale (AIAS)</strong> gives you and your students a shared language for the role AI plays in each task. Its authors designed it with assessment validity in mind and use it to start honest conversations with students about AI use. It does not tell you which level to choose. Your learning outcome does.</p>
+  <p>Higher education assessment guidance adds a wider view: look across a whole course or program for a balance of tasks. Some tasks confirm what students can do independently. Others build effective AI use. <span class="verify">[VERIFY: TEQSA, Assessment reform for the age of artificial intelligence, 2023, and Enacting assessment reform in a time of artificial intelligence, 2025]</span></p>
+
+  <div class="callout field">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-field"></use></svg>Framework this section covers</p>
+    <p>AI Assessment Scale, version 2.1 (Perkins, Roe, Furze, and MacVaugh) <span class="verify">[VERIFY: confirm author list and version on the AIAS site]</span>. This course has no external exam or licensure standard.</p>
+  </div>
+
+  <div class="tool practice" data-practice="s2">
+    <h3 style="margin:0">Quick check <span class="obj-tag">Objective 2</span></h3>
+    <p class="task">Your task: Choose the main validity risk in Andre’s HVAC assignment.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s2">I finished this section<span class="sr-only">: Section 2, The rationale for the AIAS</span></label>
+</section>
+
+<!-- SECTION 3 -->
+<section class="lesson-section" id="s3" aria-labelledby="s3-title">
+  <h2 id="s3-title"><span class="sec-num" aria-hidden="true">3</span><span class="sr-only">Section 3: </span>The AIAS defined: five levels, five kinds of tasks</h2>
+  <p class="lead">Picture one course with five assignments. In one, students write with no AI. In another, AI is required. Neither is “better.” Each produces evidence of something different.</p>
+  <p>The <strong>AI Assessment Scale (AIAS)</strong> is a five-level framework for designing assessment tasks and communicating the role of generative AI in completing them. Version 2.1 keeps the five levels of version 2 and gives each level one clearer statement <span class="verify">[VERIFY]</span>. The table below describes each level in plain terms. Read the official wording on the AIAS site before you quote it to students.</p>
+
+  <div class="table-wrap" role="region" tabindex="0" aria-labelledby="t-lv">
+    <table class="level-table">
+      <caption id="t-lv">The five AIAS levels: the role AI plays and what students demonstrate</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col">Role AI plays</th><th scope="col">What students demonstrate</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="lv" aria-hidden="true">1</span>No AI</th><td>None. The task happens in a controlled setting, such as class, lab, or a supervised exam.</td><td><strong>Independent performance</strong>: their own knowledge and skill</td><td>A supervised blood pressure skills check</td></tr>
+        <tr><th scope="row"><span class="lv" aria-hidden="true">2</span>AI Planning</th><td>Before the work: exploring topics, brainstorming, outlining, early research</td><td>How they develop and refine their own plan</td><td>Brainstorm lab topics with AI, then submit a plan showing what you kept and changed</td></tr>
+        <tr><th scope="row"><span class="lv" aria-hidden="true">3</span>AI Collaboration</th><td>During the work: help with drafting, feedback, and refinement</td><td>How they evaluate, correct, and integrate AI output; AI alone will not meet the standard</td><td>Get AI feedback on a business email, then explain which suggestions you accepted and why</td></tr>
+        <tr><th scope="row"><span class="lv" aria-hidden="true">4</span>Full AI</th><td>Throughout the task; AI use is expected</td><td>How well they direct AI, using subject knowledge and judgment to reach a goal</td><td>Direct AI to build a marketing campaign prototype, then defend each decision</td></tr>
+        <tr><th scope="row"><span class="lv" aria-hidden="true">5</span>AI Exploration</th><td>Creative or new uses of AI, sometimes designed with the instructor</td><td>New problem-solving or insight that uses AI</td><td>Build and test a custom AI study helper for a course topic</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 2 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 760 350" role="img" aria-labelledby="f2-t f2-d">
+      <title id="f2-t">The five AIAS levels arranged around your learning outcome</title>
+      <desc id="f2-d">A circle in the center reads “Your learning outcome.” Five circles of equal size and the same color surround it, joined to the center by dashed lines: 1 No AI, 2 AI Planning, 3 AI Collaboration, 4 Full AI, and 5 AI Exploration. None is above the others.</desc>
+      <path class="spoke" d="M380 185L380 104M380 185L457 160M380 185L428 251M380 185L332 251M380 185L303 160"/>
+      <circle class="ctr" cx="380" cy="185" r="66"/>
+      <text class="lbl" x="380" y="170" text-anchor="middle">Your</text><text class="lbl" x="380" y="192" text-anchor="middle">learning</text><text class="lbl" x="380" y="214" text-anchor="middle">outcome</text>
+      <g><circle class="lvc" cx="380" cy="54" r="52"/><text class="lvn" x="380" y="50" text-anchor="middle">1</text><text class="lvt" x="380" y="72" text-anchor="middle">No AI</text></g>
+      <g><circle class="lvc" cx="508" cy="143" r="52"/><text class="lvn" x="508" y="139" text-anchor="middle">2</text><text class="lvt" x="508" y="161" text-anchor="middle">AI Planning</text></g>
+      <g><circle class="lvc" cx="459" cy="292" r="52"/><text class="lvn" x="459" y="280" text-anchor="middle">3</text><text class="lvt" x="459" y="300" text-anchor="middle">AI</text><text class="lvt" x="459" y="316" text-anchor="middle">Collaboration</text></g>
+      <g><circle class="lvc" cx="301" cy="292" r="52"/><text class="lvn" x="301" y="288" text-anchor="middle">4</text><text class="lvt" x="301" y="310" text-anchor="middle">Full AI</text></g>
+      <g><circle class="lvc" cx="252" cy="143" r="52"/><text class="lvn" x="252" y="131" text-anchor="middle">5</text><text class="lvt" x="252" y="151" text-anchor="middle">AI</text><text class="lvt" x="252" y="167" text-anchor="middle">Exploration</text></g>
+    </svg></div>
+    <figcaption><strong>Figure 2.</strong> The levels are kinds of tasks, not steps on a ladder. Your outcome sits in the center because it decides which level fits.</figcaption>
+    <details class="desc"><summary>Text description of Figure 2</summary><p>Your learning outcome is in the center. Around it, at equal distance and in the same color, are the five levels: 1 No AI, 2 AI Planning, 3 AI Collaboration, 4 Full AI, and 5 AI Exploration. Each joins the center with a dashed line. The equal sizes and single color show that no level ranks above another. The official AIAS diagram also uses neutral colors for this reason.</p></details>
+  </figure>
+
+  <div class="callout mistake">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistakes</p>
+    <p><strong>“Higher levels are more advanced.”</strong> The AIAS authors describe the levels as different kinds of tasks. Any level can be right, depending on the outcome.</p>
+    <p><strong>“Level 1 means I write ‘No AI’ on a take-home task.”</strong> Level 1 depends on a controlled setting. Without one, you have a rule, not a Level 1 task.</p>
+  </div>
+
+  <div class="tool" id="lx-tool">
+    <h3 style="margin:0">Explorer 1: AIAS level explorer <span class="obj-tag">Objective 1</span></h3>
+    <p class="task">Your task: Move through the five levels in different courses and watch how the role of AI, the evidence, and the disclosure change.</p>
+    <div class="tool-grid">
+      <div class="range-row">
+        <label for="lx-level"><span>AIAS level</span><span id="lx-level-out">1: No AI</span></label>
+        <input type="range" id="lx-level" min="1" max="5" step="1" value="1" aria-describedby="lx-level-hint">
+        <p class="hint" id="lx-level-hint">Slide or use the arrow keys. 1 is No AI and 5 is AI Exploration.</p>
+      </div>
+      <div class="field">
+        <label for="lx-ctx">Course</label>
+        <select id="lx-ctx">
+          <option value="nurs">Nursing: patient teaching handout</option>
+          <option value="weld">Welding: safety procedure</option>
+          <option value="eng">English composition: argument essay</option>
+          <option value="bus">Business: market analysis</option>
+        </select>
+      </div>
+    </div>
+    <div class="readout" id="lx-readout">
+      <dl>
+        <dt>Level</dt><dd id="lx-name"></dd>
+        <dt>AI’s role</dt><dd id="lx-role"></dd>
+        <dt>Students show</dt><dd id="lx-show"></dd>
+        <dt>Sample instruction</dt><dd id="lx-ins"></dd>
+        <dt>Process evidence</dt><dd id="lx-ev"></dd>
+        <dt>Disclosure</dt><dd id="lx-dis"></dd>
+      </dl>
+    </div>
+    <p class="feedback" id="lx-explain" aria-live="polite"></p>
+    <div>
+      <p class="field-label" id="lx-m-title">Missions</p>
+      <ul class="mission-list" aria-labelledby="lx-m-title">
+        <li><span class="m-stat" id="lx-m1">Not yet</span><span>Find the level where AI use is expected and the grade rests on how well students direct and judge it.</span></li>
+        <li><span class="m-stat" id="lx-m2">Not yet</span><span>Find the level where AI helps only before students produce the work.</span></li>
+        <li><span class="m-stat" id="lx-m3">Not yet</span><span>Choose the welding course and find the level that keeps a safety-critical demonstration fully independent.</span></li>
+      </ul>
+    </div>
+    <div class="tool-actions"><button type="button" class="btn btn-plain" id="lx-reset">Reset explorer</button></div>
+    <p class="sr-only" id="lx-live" aria-live="polite"></p>
+  </div>
+
+  <div class="tool practice" data-practice="s3">
+    <h3 style="margin:0">Quick check <span class="obj-tag">Objective 1</span></h3>
+    <p class="task">Your task: Name the AIAS level that matches these lab report instructions.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s3">I finished this section<span class="sr-only">: Section 3, The AIAS defined</span></label>
+</section>
+
+<!-- SECTION 4 -->
+<section class="lesson-section" id="s4" aria-labelledby="s4-title">
+  <h2 id="s4-title"><span class="sec-num" aria-hidden="true">4</span><span class="sr-only">Section 4: </span>Methods for selecting the right AIAS level</h2>
+  <p class="lead">Instructors often pick a level by feel: “This one seems like a 2.” Backward design gives you a method you can explain to students and colleagues.</p>
+  <p><strong>Backward design</strong> means you start from the result you want and work back to the task. For the AIAS, that becomes four questions, always in this order.</p>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 3 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 55 760 180" role="img" aria-labelledby="f3-t f3-d">
+      <title id="f3-t">Four backward-design questions for choosing an AIAS level</title>
+      <desc id="f3-d">Four boxes joined by arrows: 1 Conclusion, what should the grade let me conclude; 2 Evidence, what would show it; 3 AI role, which level keeps that evidence; 4 Task and rubric, do the instructions and criteria match. A curved arrow returns from box 4 to box 1, labeled check alignment.</desc>
+      <rect class="box-p" x="10" y="70" width="165" height="90" rx="10"/><text class="lbl" x="92" y="100" text-anchor="middle">1. Conclusion</text><text class="sub" x="92" y="124" text-anchor="middle">What should the</text><text class="sub" x="92" y="142" text-anchor="middle">grade let me conclude?</text>
+      <path class="arrow" d="M177 115h12"/><path class="head" d="M197 115l-9-5v10z"/>
+      <rect class="box" x="198" y="70" width="165" height="90" rx="10"/><text class="lbl" x="280" y="100" text-anchor="middle">2. Evidence</text><text class="sub" x="280" y="124" text-anchor="middle">What work or behavior</text><text class="sub" x="280" y="142" text-anchor="middle">would show it?</text>
+      <path class="arrow" d="M365 115h12"/><path class="head" d="M385 115l-9-5v10z"/>
+      <rect class="box-w" x="386" y="70" width="165" height="90" rx="10"/><text class="lbl" x="468" y="100" text-anchor="middle">3. AI role</text><text class="sub" x="468" y="124" text-anchor="middle">Which level keeps</text><text class="sub" x="468" y="142" text-anchor="middle">that evidence?</text>
+      <path class="arrow" d="M553 115h12"/><path class="head" d="M573 115l-9-5v10z"/>
+      <rect class="box-a" x="574" y="70" width="176" height="90" rx="10"/><text class="lbl" x="662" y="100" text-anchor="middle">4. Task and rubric</text><text class="sub" x="662" y="124" text-anchor="middle">Do instructions and</text><text class="sub" x="662" y="142" text-anchor="middle">criteria match?</text>
+      <path class="arrow" d="M662 162 C 640 222, 120 222, 92 166"/><path class="head" d="M92 162l-4 11 10-3z"/>
+      <text class="sub" x="380" y="222" text-anchor="middle">check alignment</text>
+    </svg></div>
+    <figcaption><strong>Figure 3.</strong> Choose the level third, after the conclusion and the evidence. Then check that the task and rubric match it.</figcaption>
+    <details class="desc"><summary>Text description of Figure 3</summary><p>Step 1, Conclusion: decide what the grade should let you conclude about the student. Step 2, Evidence: name the work or behavior that would show it. Step 3, AI role: pick the AIAS level that keeps that evidence trustworthy. Step 4, Task and rubric: make sure the instructions, submission, and scoring criteria match the level. An arrow loops from step 4 back to step 1 to check the whole chain.</p></details>
+  </figure>
+
+  <h3>Three more things to weigh</h3>
+  <ul>
+    <li><strong>Conditions.</strong> Can you supervise the work? If not, Level 1 is not available for that part.</li>
+    <li><strong>Workplace practice.</strong> If graduates will do this task with AI, a level that teaches good AI use may fit the outcome better.</li>
+    <li><strong>The whole assignment and the whole course.</strong> One multi-part assignment can use a different level for each part. Across a course, balance secure checks of independent work with tasks that build AI skill.</li>
+  </ul>
+
+  <h3>Worked example: an expert chooses levels</h3>
+  <p>Jamal Wright teaches introductory programming. His assignment asks students to write a program that calculates shipping costs. Follow his reasoning step by step.</p>
+  <ol class="think">
+    <li><span class="who">Conclusion.</span> “I want to conclude that students can read, trace, and fix code. That is the skill my next course assumes.”</li>
+    <li><span class="who">Evidence.</span> “A working program does not show that. An AI tool can write it in seconds. I need to see students explain and change code they did not just copy.”</li>
+    <li><span class="who">Conditions.</span> “The program is built at home, so I cannot make that part Level 1. Programmers use AI coding assistants at work, so building with AI is fair practice.”</li>
+    <li><span class="who">AI role.</span> “Part A, building the program, is Level 3, AI Collaboration. Students keep a short log of AI suggestions they accepted or rejected. Part B is Level 1, No AI: a 10-minute walkthrough in lab, where each student explains one function and changes it on request.”</li>
+    <li><span class="who">Alignment.</span> “Most of the grade goes to Part B, the walkthrough, because that is where my conclusion lives. The rubric scores the log on how students judged the AI’s code, not on how much they used it.”</li>
+  </ol>
+  <div class="callout tip">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bulb"></use></svg>Tip</p>
+    <p>A short supervised checkpoint, such as an explanation, a walkthrough, or a quick in-class application, often rescues a take-home assignment. It costs little time and gives direct evidence of independent performance.</p>
+  </div>
+
+  <div class="tool practice" data-practice="s4">
+    <h3 style="margin:0">Your turn: a similar case <span class="obj-tag">Objective 3</span></h3>
+    <p class="task">Your task: Choose the design that best supports Rosa’s conclusion, reasoning the way Jamal did.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <div class="tool" id="sel-tool">
+    <h3 style="margin:0">Explorer 2: Level selector and validity check <span class="obj-tag">Objective 3</span></h3>
+    <p class="task">Your task: Describe an assignment, choose the level you plan to use, and see whether the design gives valid evidence you can afford to grade.</p>
+    <div class="tool-grid">
+      <div class="field" style="grid-column:1 / -1">
+        <label for="sel-concl">The grade should let me conclude that the student can…</label>
+        <select id="sel-concl">
+          <option value="1">perform or explain a core skill on their own</option>
+          <option value="2">develop and refine their own plan or ideas</option>
+          <option value="3">evaluate, correct, and integrate AI output</option>
+          <option value="4">direct AI to reach a complex goal using subject knowledge</option>
+          <option value="5">use AI in new ways to solve a problem</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Where is the graded work done?</legend>
+        <div class="radio-row">
+          <label class="choice"><input type="radio" name="sel-where" value="sup" checked><span>Supervised (class, lab, or proctored)</span></label>
+          <label class="choice"><input type="radio" name="sel-where" value="uns"><span>Unsupervised (take-home or online)</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="sel-plan">Level I plan to assign</label>
+        <select id="sel-plan">
+          <option value="1">Level 1: No AI</option>
+          <option value="2">Level 2: AI Planning</option>
+          <option value="3">Level 3: AI Collaboration</option>
+          <option value="4">Level 4: Full AI</option>
+          <option value="5">Level 5: AI Exploration</option>
+        </select>
+      </div>
+      <div class="range-row">
+        <label for="sel-min"><span>Extra grading time per student for process evidence</span><span id="sel-min-out">5 minutes</span></label>
+        <input type="range" id="sel-min" min="0" max="20" step="5" value="5">
+      </div>
+      <div class="range-row">
+        <label for="sel-n"><span>Number of students</span><span id="sel-n-out">28</span></label>
+        <input type="range" id="sel-n" min="10" max="60" step="1" value="28">
+      </div>
+    </div>
+    <div class="readout" id="sel-readout">
+      <dl>
+        <dt>Fit</dt><dd id="sel-fit" class="verdict"></dd>
+        <dt>Validity risk</dt><dd id="sel-risk"></dd>
+        <dt>Process evidence</dt><dd id="sel-ev"></dd>
+        <dt>Grading load</dt><dd id="sel-load"></dd>
+        <dt>Disclosure</dt><dd id="sel-dis"></dd>
+      </dl>
+    </div>
+    <p class="feedback" id="sel-explain" aria-live="polite"></p>
+    <div>
+      <p class="field-label" id="sel-m-title">Missions</p>
+      <ul class="mission-list" aria-labelledby="sel-m-title">
+        <li><span class="m-stat" id="sel-m1">Not yet</span><span>Reveal a high validity risk: plan Level 1 for unsupervised work.</span></li>
+        <li><span class="m-stat" id="sel-m2">Not yet</span><span>Build an aligned design for “evaluate, correct, and integrate AI output.”</span></li>
+        <li><span class="m-stat" id="sel-m3">Not yet</span><span>Make an aligned design with at least 5 minutes of process evidence per student and under 3 hours of extra grading in total.</span></li>
+      </ul>
+    </div>
+    <div class="tool-actions"><button type="button" class="btn btn-plain" id="sel-reset">Reset selector</button></div>
+    <p class="sr-only" id="sel-live" aria-live="polite"></p>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s4">I finished this section<span class="sr-only">: Section 4, Methods for selecting the right AIAS level</span></label>
+</section>
+
+<!-- SECTION 5 -->
+<section class="lesson-section" id="s5" aria-labelledby="s5-title">
+  <h2 id="s5-title"><span class="sec-num" aria-hidden="true">5</span><span class="sr-only">Section 5: </span>Practical applications: redesign one assignment</h2>
+  <p class="lead">Back to Lena. She used the four questions and split her case report into three parts, each with its own level and its own evidence.</p>
+
+  <figure>
+    <div class="fig-scroll" role="region" tabindex="0" aria-label="Figure 4 diagram, scrolls sideways on small screens"><svg class="dg" viewBox="0 0 760 230" role="img" aria-labelledby="f4-t f4-d">
+      <title id="f4-t">Lena’s redesigned case report in three parts</title>
+      <desc id="f4-d">Three boxes in sequence. Part 1, Plan the report, Level 2 AI Planning; evidence: an outline marked with what she kept and changed. Part 2, Draft and refine, Level 3 AI Collaboration; evidence: an annotated draft and a disclosure note. Part 3, Explain in class, Level 1 No AI; evidence: a 5-minute case explanation.</desc>
+      <rect class="box" x="10" y="20" width="230" height="190" rx="10"/><text class="lbl" x="125" y="52" text-anchor="middle">Part 1: Plan</text>
+      <rect class="badge" x="35" y="66" width="180" height="28" rx="14"/><text class="badge-t" x="125" y="85" text-anchor="middle">Level 2: AI Planning</text>
+      <text class="sub" x="125" y="126" text-anchor="middle">Evidence: outline marked</text><text class="sub" x="125" y="144" text-anchor="middle">with what she kept</text><text class="sub" x="125" y="162" text-anchor="middle">and what she changed</text>
+      <path class="arrow" d="M242 115h12"/><path class="head" d="M262 115l-9-5v10z"/>
+      <rect class="box" x="265" y="20" width="230" height="190" rx="10"/><text class="lbl" x="380" y="52" text-anchor="middle">Part 2: Draft and refine</text>
+      <rect class="badge" x="280" y="66" width="200" height="28" rx="14"/><text class="badge-t" x="380" y="85" text-anchor="middle">Level 3: AI Collaboration</text>
+      <text class="sub" x="380" y="126" text-anchor="middle">Evidence: draft with three</text><text class="sub" x="380" y="144" text-anchor="middle">annotated AI suggestions</text><text class="sub" x="380" y="162" text-anchor="middle">and a disclosure note</text>
+      <path class="arrow" d="M497 115h12"/><path class="head" d="M517 115l-9-5v10z"/>
+      <rect class="box-a" x="520" y="20" width="230" height="190" rx="10"/><text class="lbl" x="635" y="52" text-anchor="middle">Part 3: Explain in class</text>
+      <rect class="badge" x="545" y="66" width="180" height="28" rx="14"/><text class="badge-t" x="635" y="85" text-anchor="middle">Level 1: No AI</text>
+      <text class="sub" x="635" y="126" text-anchor="middle">Evidence: a 5-minute</text><text class="sub" x="635" y="144" text-anchor="middle">explanation of the case</text><text class="sub" x="635" y="162" text-anchor="middle">to the instructor</text>
+    </svg></div>
+    <figcaption><strong>Figure 4.</strong> One assignment, three levels. Each part produces evidence for a different conclusion.</figcaption>
+    <details class="desc"><summary>Text description of Figure 4</summary><p>Part 1, Plan, is Level 2, AI Planning. Students may use AI to explore the case and outline. They submit the outline marked with what they kept and changed. Part 2, Draft and refine, is Level 3, AI Collaboration. Students may get AI help with drafting and feedback. They submit the draft with three annotated AI suggestions and a disclosure note. Part 3, Explain in class, is Level 1, No AI. Each student explains the case to the instructor for about five minutes.</p></details>
+  </figure>
+
+  <h3>Process evidence: make decisions visible</h3>
+  <p><strong>Process evidence</strong> is a set of selected artifacts or observations that reveal how a student reached, checked, or revised a decision. Examples include an annotated draft, a test result, or a brief explanation of a design choice. Choose one or two pieces you can actually grade. A full chat history is long, hard to read, and shows the AI’s words more than the student’s choices.</p>
+
+  <h3>AI-use disclosure: say what was used and where</h3>
+  <p>An <strong>AI-use disclosure</strong> is a student’s brief account of which AI tool they used, what they used it for, and where it influenced their work. Your instructions set the detail you need and say whether a “no use” statement is expected. Here is a model you can adapt:</p>
+  <div class="disclosure">
+    <p><strong>AI-use disclosure (Part 2).</strong> Tool: <em>name the tool</em>. What I used it for: <em>for example, feedback on clarity in my draft</em>. Where it shaped my work: <em>sections or paragraphs</em>. What I changed or rejected, and why: <em>one or two sentences</em>. If you used no AI, write “No AI used.”</p>
+  </div>
+
+  <h3>The analytic rubric: score what the level says matters</h3>
+  <p>An <strong>analytic rubric</strong> is a scoring tool that assesses separate criteria. Each criterion has observable descriptions of performance at different levels. Carnegie Mellon’s teaching center describes a rubric as three parts: criteria, performance levels, and a descriptor for each cell <span class="verify">[VERIFY: Carnegie Mellon Eberly Center, rubric guidance]</span>. A <strong>performance descriptor</strong> is observable when two graders reading the same work would agree on it.</p>
+
+  <div class="table-wrap" role="region" tabindex="0" aria-labelledby="t-rub">
+    <table>
+      <caption id="t-rub">Lena’s analytic rubric (excerpt), aligned to her three parts</caption>
+      <thead><tr><th scope="col">Criterion</th><th scope="col">Proficient</th><th scope="col">Developing</th><th scope="col">Beginning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Accurate use of medical terms (Part 2)</th><td>Uses every required term correctly for the case’s body systems</td><td>Uses most required terms correctly; one or two errors</td><td>Three or more terms are missing or misused</td></tr>
+        <tr><th scope="row">Judgment of AI suggestions (Part 2)</th><td>Annotates three AI suggestions, accepts or rejects each, and cites the textbook for the reason</td><td>Annotates three suggestions; reasons are general</td><td>Fewer than three annotations, or no reasons given</td></tr>
+        <tr><th scope="row">Independent explanation (Part 3, No AI)</th><td>Explains the condition and two key terms correctly without notes</td><td>Explains the condition with one prompt from the instructor</td><td>Cannot explain the condition without the written report</td></tr>
+        <tr><th scope="row">Disclosure (Part 2)</th><td>Names the tool, its use, where it shaped the work, and what changed</td><td>Names the tool and its use only</td><td>Missing or unclear</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tool" id="ds-tool">
+    <h3 style="margin:0">Sort the rubric descriptors <span class="obj-tag">Objective 5</span></h3>
+    <p class="task">Your task: Decide whether each descriptor is observable or too vague to score reliably, then check your sort.</p>
+    <ul class="sort-list" id="ds-list"></ul>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="ds-check">Check my sort</button>
+      <button type="button" class="btn btn-plain" id="ds-reset">Clear and try again</button>
+    </div>
+    <p class="score-line" id="ds-score" aria-live="polite"></p>
+  </div>
+
+  <div class="tool practice" data-practice="s5">
+    <h3 style="margin:0">Quick check <span class="obj-tag">Objective 4</span></h3>
+    <p class="task">Your task: Choose the process evidence requirement that shows decisions and is feasible to grade.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s5">I finished this section<span class="sr-only">: Section 5, Practical applications</span></label>
+</section>
+
+<!-- SECTION 6 -->
+<section class="lesson-section" id="s6" aria-labelledby="s6-title">
+  <h2 id="s6-title"><span class="sec-num" aria-hidden="true">6</span><span class="sr-only">Section 6: </span>Leveraging AI to update your content and curriculum</h2>
+  <p class="lead">Redesigning every assignment by hand takes time. AI can speed up the drafting, as long as you keep the decisions.</p>
+  <p>Use Claude, ChatGPT, or Microsoft Copilot as a design assistant in five steps. Never paste student names, grades, or other student records. Check what your college licenses and allows <span class="verify">[VERIFY: your institution’s approved AI tools and data rules]</span>.</p>
+  <ol class="steps">
+    <li><strong>Scan for risk.</strong> Ask which parts of the assignment an AI tool could complete, and what that would do to what the grade shows.</li>
+    <li><strong>Propose levels.</strong> Ask for a suggested level for each part, with reasons. Then decide yourself.</li>
+    <li><strong>Draft instructions.</strong> Ask for student-facing directions that name the level, the process evidence, and the disclosure.</li>
+    <li><strong>Draft the rubric.</strong> Ask for observable descriptors at three performance levels, and test each one with the “two graders” question.</li>
+    <li><strong>Check and pilot.</strong> Compare the AI’s level descriptions with the official AIAS wording, because AI tools can misstate frameworks. Then ask a peer to review.</li>
+  </ol>
+  <p>Here is a starter prompt. Replace the bracketed parts.</p>
+  <div class="prompt-box">
+    <p>Act as an instructional designer who knows the AI Assessment Scale (AIAS).</p>
+    <p>My course outcome: [paste outcome]. My assignment and rubric: [paste, with no student information].</p>
+    <p>1. List the parts of this assignment an AI tool could complete for a student, and explain what that would do to what my grade shows.</p>
+    <p>2. Suggest one AIAS level for each part, with your reasoning, and the process evidence each part should collect.</p>
+    <p>3. Draft revised student instructions and an analytic rubric with observable descriptors at three performance levels.</p>
+    <p>Mark anything you are unsure of. I will make the final decisions.</p>
+  </div>
+
+  <h3>Look across the whole course</h3>
+  <p>One redesigned assignment is a start. The stronger move is to map every major assessment and check the balance.</p>
+  <div class="table-wrap" role="region" tabindex="0" aria-labelledby="t-map">
+    <table>
+      <caption id="t-map">Lena’s course map: complementary levels across Medical Terminology</caption>
+      <thead><tr><th scope="col">Assessment</th><th scope="col">AIAS level</th><th scope="col">What it lets her conclude</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Weekly in-class term quizzes</th><td>1: No AI</td><td>Students recall and apply terms independently</td></tr>
+        <tr><th scope="row">Case report (three parts)</th><td>2, 3, and 1</td><td>Students plan, judge AI suggestions, and explain a case on their own</td></tr>
+        <tr><th scope="row">Patient handout project</th><td>4: Full AI</td><td>Students direct AI toward plain-language materials and catch its errors</td></tr>
+        <tr><th scope="row">Final skills check</th><td>1: No AI</td><td>Students perform the core outcomes independently</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Peer feedback: test the redesign before students do</h3>
+  <p>Before you publish, ask a colleague to read the assignment as a student would. Ask them to check three things:</p>
+  <ul>
+    <li><strong>Clarity.</strong> Can they state the level, what is allowed, and what to submit, in their own words?</li>
+    <li><strong>Tool access.</strong> Can every student reach the required tool for free or through a college license? Does it work with assistive technology?</li>
+    <li><strong>Consistency.</strong> Does every rubric criterion match the level and the instructions?</li>
+  </ul>
+
+  <div class="callout mistake">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake</p>
+    <p><strong>“The AI suggested Level 4, so that is my level.”</strong> The AI does not know your students, your outcome, or your conditions. Treat its suggestion as a draft, and run the four questions yourself.</p>
+  </div>
+
+  <div class="tool practice" data-practice="s6">
+    <h3 style="margin:0">Quick check <span class="obj-tag">Objective 5</span></h3>
+    <p class="task">Your task: Choose the best revision after a peer finds a mismatch.</p>
+    <div class="mc-host"></div>
+  </div>
+
+  <label class="done-check"><input type="checkbox" data-section="s6">I finished this section<span class="sr-only">: Section 6, Leveraging AI to update your content and curriculum</span></label>
+</section>
+
+<!-- SECTION 7 -->
+<section class="lesson-section" id="s7" aria-labelledby="s7-title">
+  <h2 id="s7-title"><span class="sec-num" aria-hidden="true">7</span><span class="sr-only">Section 7: </span>Practice: the redesign review</h2>
+  <p class="lead">Six colleagues bring you assignments they are redesigning. For each one, choose the best answer and read the feedback. You can change an answer and check again as often as you like.</p>
+  <div class="tool practice" data-practice="s7">
+    <p class="task">Your task: Give the best advice on each of six assignment redesigns.</p>
+    <p class="score-line" id="desk-score" aria-live="polite">0 of 6 answered correctly so far.</p>
+    <div class="mc-host"></div>
+    <div class="tool-actions"><button type="button" class="btn btn-plain" id="desk-reset">Clear all six and start over</button></div>
+  </div>
+  <label class="done-check"><input type="checkbox" data-section="s7">I finished this section<span class="sr-only">: Section 7, Practice: the redesign review</span></label>
+</section>
+
+<!-- SECTION 8 -->
+<section class="lesson-section" id="s8" aria-labelledby="s8-title">
+  <h2 id="s8-title"><span class="sec-num" aria-hidden="true">8</span><span class="sr-only">Section 8: </span>Key terms</h2>
+  <p class="task">Your task: For each card, say the definition to yourself first, then press the card to check.</p>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-secondary" id="gloss-all" aria-pressed="false">Show all definitions</button>
+  </div>
+  <p class="sr-only" id="gloss-live" aria-live="polite"></p>
+  <ul class="flip-grid" id="glossary"></ul>
+  <label class="done-check"><input type="checkbox" data-section="s8">I finished this section<span class="sr-only">: Section 8, Key terms</span></label>
+</section>
+
+<!-- SECTION 9 -->
+<section class="lesson-section" id="s9" aria-labelledby="s9-title">
+  <h2 id="s9-title"><span class="sec-num" aria-hidden="true">9</span><span class="sr-only">Section 9: </span>Check your understanding</h2>
+  <p class="task">Your task: Answer ten questions, then check your answers and read why each choice is right or wrong.</p>
+  <p class="not-graded">This self-check does not count toward your grade. It is untimed, and you can retry as often as you like.</p>
+  <form id="quiz" novalidate>
+    <div id="quiz-host" style="display:grid;gap:1rem"></div>
+    <div class="tool-actions" style="margin-top:1rem">
+      <button type="submit" class="btn btn-primary">Check my answers</button>
+      <button type="button" class="btn btn-plain" id="quiz-reset">Clear and try again</button>
+    </div>
+  </form>
+  <p class="score" id="quiz-score" aria-live="polite"></p>
+  <label class="done-check"><input type="checkbox" data-section="s9">I finished this section<span class="sr-only">: Section 9, Check your understanding</span></label>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="lesson-section" id="next" aria-labelledby="next-title">
+  <h2 id="next-title">What’s next</h2>
+  <p>Complete the activity, then the lab. The lab gives your mini-unit its assessment: one of your own assignments, redesigned at a justified level, with a rubric a peer has tested.</p>
+  <ul class="card-grid">
+    <li><article class="card d3" aria-labelledby="nx-act">
+      <span class="type-label type-activity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg>Activity 6</span>
+      <h3 id="nx-act">Match the assessment scale level</h3>
+      <p>Read short assignment scenarios, choose the AIAS level that fits, and see how your choice changes the evidence students submit.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="activity06.html">Open<span class="sr-only"> Activity 6: Match the assessment scale level</span></a></div>
+    </article></li>
+    <li><article class="card d3" aria-labelledby="nx-lab">
+      <span class="type-label type-lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"></use></svg>Lab 6</span>
+      <h3 id="nx-lab">Redesign an assignment with the AIAS</h3>
+      <p>Redesign one of your assignments at a justified AIAS level, add scoring criteria, and have a peer test the student directions.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lab06.html">Open<span class="sr-only"> Lab 6: Redesign an assignment with the AIAS</span></a></div>
+    </article></li>
+    <li><article class="card d4" aria-labelledby="nx-les">
+      <span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 7</span>
+      <h3 id="nx-les">Survey of Other AI Tools</h3>
+      <p>Test specialist AI tools for diagrams, slides, audio, and web pages, then deliver one asset to students with a direct-link fallback.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lesson07.html">Open<span class="sr-only"> Lesson 7: Survey of Other AI Tools</span></a></div>
+    </article></li>
+  </ul>
+  <h3>Sources to check</h3>
+  <ul>
+    <li>Perkins, M., Roe, J., and Furze, L. The AI Assessment Scale revisited: a framework for educational assessment (2024), and the AIAS website’s version 2.1 materials. <span class="verify">[VERIFY: full citation, journal, and DOI]</span></li>
+    <li>Lodge, J. M., Howard, S., Bearman, M., Dawson, P., and Associates. Assessment reform for the age of artificial intelligence. TEQSA (2023). TEQSA, Enacting assessment reform in a time of artificial intelligence (2025). <span class="verify">[VERIFY]</span></li>
+    <li>Carnegie Mellon University, Eberly Center for Teaching Excellence and Educational Innovation. Guidance on grading and performance rubrics. <span class="verify">[VERIFY]</span></li>
+  </ul>
+  <p style="margin-top:1.25rem"><a href="index.html">Return to Course home</a></p>
+</section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>AI-101: AI Fundamentals for Educators, Lesson 6 of 8</strong></p>
+      <p>Moraine Valley Community College</p>
+    </div>
+    <div>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
+  function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+  var LETTERS = 'ABCD';
+
+  /* Theme toggle (same key and behavior as the launch page) */
+  var toggle = $('theme-toggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return !!(mq && mq.matches); }
+  function syncToggle(){ toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+  toggle.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    store('ai101-theme', next);
+    syncToggle();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
+  syncToggle();
+
+  /* Section progress, saved under ai101-lesson06-progress */
+  var PKEY = 'ai101-lesson06-progress';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-section]'));
+  var saved = {};
+  try { saved = JSON.parse(store(PKEY) || '{}') || {}; } catch(e) { saved = {}; }
+  function renderProgress(){
+    var n = 0;
+    boxes.forEach(function(b){
+      var id = b.getAttribute('data-section');
+      var mark = document.querySelector('[data-done-for="' + id + '"]');
+      if (b.checked) n++;
+      if (mark) mark.innerHTML = b.checked ? '<span aria-hidden="true">✓</span><span class="sr-only">(done)</span>' : '';
+    });
+    $('progress-bar').value = n;
+    $('progress-bar').textContent = n + ' of ' + boxes.length;
+    $('progress-text').textContent = n + ' of ' + boxes.length + ' sections done';
+  }
+  boxes.forEach(function(b){
+    b.checked = !!saved[b.getAttribute('data-section')];
+    b.addEventListener('change', function(){
+      saved[b.getAttribute('data-section')] = b.checked;
+      store(PKEY, JSON.stringify(saved));
+      renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* Multiple-choice practice items, one renderer */
+  var LV = ['Level 1: No AI','Level 2: AI Planning','Level 3: AI Collaboration','Level 4: Full AI'];
+  var PRACTICE = {
+    s2: [{obj:2, stem:'Andre teaches HVAC. His take-home reflection asks students to explain, in 300 words, how they diagnosed a refrigerant leak in last week’s lab. The outcome is “explain your own diagnostic reasoning.” What is the main validity risk?',
+      options:['Students might write more than 300 words.','An AI tool can write a fluent, plausible diagnosis without the student’s reasoning, so a strong reflection may not show the student’s own thinking.','Reflections are not real assessments.','There is no risk, because students did the lab in person.'], answer:1,
+      why:['Length is a format issue, not a validity risk. It does not change what the work shows.','The graded evidence is take-home text, and AI can produce that text. The reflection may no longer support a conclusion about the student’s own reasoning.','Reflections can be strong evidence of reasoning when you can trust who wrote them.','The lab was supervised, but the graded reflection was not. The risk lives in the evidence you grade.']}],
+    s3: [{obj:1, stem:'Instructions: “You may use AI to explore topics and build an outline. Write the lab report yourself, and submit your outline marked with what you kept and changed.” Which level is this?',
+      options:LV, answer:1,
+      why:['Students may use AI, so this is not Level 1.','AI helps only before the work, and students show how they developed and refined their own plan.','At Level 3, AI helps during drafting too. Here students write the report themselves.','At Level 4, AI use is expected throughout. Here AI is limited to planning.']}],
+    s4: [{obj:3, stem:'Rosa teaches early childhood education. Outcome: “Design a developmentally appropriate activity for 4-year-olds and justify it with child development principles.” Students write the plan at home. Which design best supports that conclusion?',
+      options:['Level 1, No AI, on the take-home plan, with a syllabus rule.','Level 3, AI Collaboration, for drafting the activity, plus a short supervised No AI step where students justify two design choices with course principles.','Level 4, Full AI: students submit the AI-generated plan as it is.','Level 5, AI Exploration: students build an AI chatbot for parents.'], answer:1,
+      why:['Level 1 needs a controlled setting. A take-home plan with a rule cannot show independent work.','Like Jamal’s walkthrough, the supervised step gives direct evidence that students can justify the design themselves, and the take-home part allows realistic AI help.','The grade would show what the AI can do, not what the student can justify.','A chatbot may be interesting, but it produces evidence for a different outcome.']}],
+    s5: [{obj:4, stem:'Lena has 32 students. She wants process evidence for the Level 3 draft of the case report. Which requirement best shows students’ decisions and is feasible to grade?',
+      options:['Submit the full AI chat history for every session.','Submit the draft with three annotations, each marking an AI suggestion accepted, rejected, or changed, with one sentence on why, plus a disclosure note.','No process evidence; trust the final report.','Record a 15-minute video explaining the whole process.'], answer:1,
+      why:['Chat histories are long and hard to grade, and they show the AI’s words more than the student’s choices.','Three short annotations reveal real decisions and take a few minutes each to score with one rubric row.','The final report alone cannot show how the student judged the AI’s help.','32 videos of 15 minutes each is 8 hours of viewing. That is not feasible for most instructors.']}],
+    s6: [{obj:5, stem:'A peer reviews your redesign. The instructions say Level 2 (AI Planning), but the rubric gives 25 points for “polish of AI-assisted final prose.” What is the best revision?',
+      options:['Leave it; students will figure it out.','Make the rubric and the level agree: score how students developed and refined their own plan, or, if you want AI-assisted prose, change the task to Level 3 and say so in the instructions.','Remove the level from the instructions.','Ask an AI tool which one is correct.'], answer:1,
+      why:['Students will get mixed messages, and some will be penalized for following the instructions.','Alignment means the level, the instructions, and the criteria all describe the same task. Either change works, as long as they match.','Removing the level hides the problem. Students still need to know what AI role is allowed.','The AI does not know your outcome. This is your design decision.']}],
+    s7: [
+      {obj:2, stem:'Item 1 (Kofi, accounting): His unproctored online quiz on journal entries counts as the evidence that students can record transactions on their own. What do you tell him?',
+        options:['Keep it; the quiz is open-book anyway.','Label it Level 1 and add an honor statement.','The quiz has a validity risk because AI can answer it. Move the independent check to a supervised setting, and keep the online quiz as practice.','Make the questions harder so AI gets them wrong.'], answer:2,
+        why:['Open-book is not the same as AI-assisted. An AI tool can answer for the student, so the score may not show their skill.','A statement does not create a controlled setting. Without supervision, this is a rule, not a Level 1 task.','A supervised check gives evidence of independent skill, and the online quiz still gives useful practice.','AI tools improve quickly, and harder questions can make the quiz less fair. This does not fix what the evidence shows.']},
+      {obj:1, stem:'Item 2 (Mei, English as a second language): Students may get AI feedback on grammar in their drafts. They submit the draft with tracked changes and explain which corrections they accepted. Which level is this?',
+        options:LV, answer:2,
+        why:['Students use AI, so this is not Level 1.','AI is used during drafting, not only before it, so this goes beyond planning.','AI helps during the work, and students are graded on how they judge and integrate its feedback.','AI is optional here and students do the writing. At Full AI, AI use is expected throughout.']},
+      {obj:3, stem:'Item 3 (Jordan, criminal justice): Her case memo has two outcomes: “analyze a case using legal standards” and “use AI research tools the way investigators do.” Which plan fits both?',
+        options:['Make the whole memo Level 1, No AI.','Make the whole memo Level 4, Full AI.','Part A: AI Planning for research and an outline. Part B: a supervised No AI analysis of a new set of facts. Part C: direct AI to summarize a case, then critique its accuracy.','Let students choose any level they like.'], answer:2,
+        why:['Level 1 throughout leaves no evidence for the AI research outcome.','Full AI throughout leaves no evidence that students can analyze a case on their own.','Each part gives evidence for one outcome: independent analysis in Part B, and directing and judging AI in Part C.','Students cannot choose the evidence your conclusion needs. You can offer choices inside a level.']},
+      {obj:4, stem:'Item 4 (Priya, graphic design): Which disclosure instruction is clearest for her Level 3 poster project?',
+        options:['“Be honest about AI.”','“List each AI tool you used, what you used it for, and which parts of the poster it influenced. If you used none, write ‘No AI used.’”','“Attach every prompt and every image the AI produced.”','“Disclose AI use only if you used it a lot.”'], answer:1,
+        why:['Students cannot tell what to write. Name the details you need.','It asks for the tool, the purpose, and the location, and it says what to write if no AI was used.','This is far more than you can grade, and it shows the AI’s output more than the student’s decisions.','“A lot” is undefined, so students will judge it differently.']},
+      {obj:5, stem:'Item 5 (Sam, automotive): Which Proficient descriptor for “Diagnose a no-start condition” is observable?',
+        options:['“Demonstrates strong diagnostic skills.”','“Tests battery voltage, starter draw, and fuel pressure in a logical order, and names the failed part with the test result that shows it.”','“Uses AI tools appropriately during diagnosis.”','“Works hard and stays on task.”'], answer:1,
+        why:['“Strong” means different things to different graders.','Two graders could watch the same student and agree on every part: the tests, the order, and the evidence for the failed part.','“Appropriately” is not defined, and this criterion does not match the outcome.','Effort is not the outcome, and it is hard to observe consistently.']},
+      {obj:5, stem:'Item 6 (Dana, marketing): A peer reviewing her Level 4 project notes that it requires a paid AI image tool, and some students cannot pay for it. What is the best revision?',
+        options:['Keep it; students can share accounts.','Name a free or college-licensed tool, confirm it works with assistive technology, and offer an alternative path.','Drop the project.','Make AI use optional, without changing anything else.'], answer:1,
+        why:['Shared accounts raise privacy and fairness problems, and some students may not find a partner.','Every student can now complete the task, which answers the peer’s access concern.','The outcome still matters. Fix access, not the outcome.','At Level 4 the grade rests on directing AI. Making it optional without changing the rubric breaks alignment.']}
+    ]
+  };
+
+  var deskSolved = {};
+  function deskScore(){
+    var n = Object.keys(deskSolved).filter(function(k){ return deskSolved[k]; }).length;
+    $('desk-score').textContent = n + ' of 6 answered correctly so far.' + (n === 6 ? ' ✓ All six redesigns reviewed.' : '');
+  }
+  function mcHTML(item, id, n, total){
+    var h = '<fieldset><legend>' + (total > 1 ? '<span class="sr-only">Item ' + n + ' of ' + total + ': </span>' : '') + esc(item.stem) + '</legend>';
+    item.options.forEach(function(o, i){
+      h += '<label class="choice"><input type="radio" name="' + id + '" value="' + i + '"><span>' + LETTERS[i] + '. ' + esc(o) + '</span></label>';
+    });
+    h += '</fieldset><div class="tool-actions"><button type="button" class="btn btn-primary" data-check="' + id + '">Check answer</button><button type="button" class="btn btn-plain" data-clear="' + id + '">Try again</button></div><p class="feedback" id="' + id + '-fb" aria-live="polite"></p>';
+    return h;
+  }
+  Object.keys(PRACTICE).forEach(function(key){
+    var wrap = document.querySelector('[data-practice="' + key + '"] .mc-host');
+    if (!wrap) return;
+    var items = PRACTICE[key], html = '';
+    items.forEach(function(item, i){
+      var id = 'p-' + key + '-' + i;
+      html += '<div class="q-block" data-item="' + id + '">' + (items.length > 1 ? '<p class="q-meta">Objective ' + item.obj + '</p>' : '') + mcHTML(item, id, i + 1, items.length) + '</div>';
+      item._id = id;
+    });
+    wrap.innerHTML = html;
+    items.forEach(function(item){
+      var block = wrap.querySelector('[data-item="' + item._id + '"]');
+      var fb = $(item._id + '-fb');
+      block.querySelector('[data-check]').addEventListener('click', function(){
+        var sel = block.querySelector('input:checked');
+        if (!sel){ fb.className = 'feedback no'; fb.textContent = 'Choose an answer first, then press Check answer.'; return; }
+        var v = +sel.value, ok = v === item.answer;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+        fb.textContent = (ok ? '✓ Correct. ' : '✗ Not quite. ') + item.why[v] + (ok ? '' : ' Try another choice.');
+        if (key === 's7'){ deskSolved[item._id] = ok; deskScore(); }
+      });
+      block.querySelector('[data-clear]').addEventListener('click', function(){
+        each(block.querySelectorAll('input'), function(r){ r.checked = false; });
+        fb.className = 'feedback'; fb.textContent = '';
+        if (key === 's7'){ deskSolved[item._id] = false; deskScore(); }
+      });
+    });
+  });
+  $('desk-reset').addEventListener('click', function(){ each(document.querySelectorAll('[data-practice="s7"] [data-clear]'), function(b){ b.click(); }); });
+
+  /* Shared level data */
+  var LEVELS = [
+    {name:'No AI', role:'None. Students work in a controlled setting, such as class, lab, or a supervised exam.', show:'independent performance of the target knowledge or skill.', ev:'The supervised performance itself is the evidence. No extra artifacts are needed.', dis:'Not needed in a supervised setting, because you can see the work being done.'},
+    {name:'AI Planning', role:'Before the work only: exploring the topic, brainstorming, outlining, and early research.', show:'how they develop and refine their own plan. The final product is their own work.', ev:'Their plan or outline, marked with what they kept, changed, or dropped from the AI’s ideas.', dis:'Name the tool and what it helped plan, and state that the final work is their own.'},
+    {name:'AI Collaboration', role:'During the work: help with drafting, feedback, and refinement.', show:'how they evaluate, correct, and integrate AI output. AI output alone will not meet the standard.', ev:'An annotated draft showing AI suggestions accepted, rejected, or changed, with a reason for each.', dis:'Name the tool, what it did, which parts it shaped, and what they changed.'},
+    {name:'Full AI', role:'Throughout the task. AI use is expected.', show:'how well they direct AI, using subject knowledge and judgment to reach a goal.', ev:'A short decision log: key prompts, problems they caught in the AI output, and why they made each final choice.', dis:'Name the tools, summarize how they directed them, and flag any AI output they could not verify.'},
+    {name:'AI Exploration', role:'Creative or new uses of AI, sometimes designed with the instructor.', show:'new problem-solving or insight that uses AI.', ev:'A design and test record: what they tried, how they tested it, and what they learned.', dis:'Describe the AI setup in enough detail that someone else could repeat it.'}
+  ];
+
+  /* Explorer 1: AIAS level explorer (objective 1) */
+  var CTX = {
+    nurs:{name:'nursing', ins:[
+      'Teach back the key points of a medication handout to the instructor in a supervised skills lab, without notes or devices.',
+      'You may use AI to explore what patients ask about this medication and to outline your handout. Write the handout yourself.',
+      'You may use AI to help draft and improve your handout. Check every fact against the drug reference and annotate three AI suggestions.',
+      'Direct an AI tool to produce a plain-language handout. You are graded on your direction, the errors you catch, and your final checks.',
+      'Design and test an AI helper that answers patient questions about one medication, and report where it gives unsafe answers.']},
+    weld:{name:'welding', ins:[
+      'Walk the instructor through the pre-weld safety check at your booth, without notes or devices.',
+      'You may use AI to brainstorm hazards for a new shop task and outline your procedure. Write the procedure yourself.',
+      'You may use AI to draft and refine your written procedure. Verify every step against the manufacturer’s manual and mark what you changed.',
+      'Direct AI to produce a visual safety guide for new students. You are graded on your accuracy checks against the manual and your design decisions.',
+      'Explore whether an AI image tool can spot missing protective equipment in staged shop photos, and report where it fails.']},
+    eng:{name:'English composition', ins:[
+      'Write an argument in class from a provided prompt and sources, without devices.',
+      'You may use AI to explore the issue and outline arguments. Draft and revise the essay yourself.',
+      'You may use AI for feedback on your draft. Submit the draft with three annotated AI suggestions you accepted or rejected.',
+      'Use AI to generate three opposing arguments, then build your essay by testing each one. You are graded on how you direct and evaluate the AI.',
+      'Design an AI debate partner for your topic, test it, and write about where it helped and where it misled you.']},
+    bus:{name:'business', ins:[
+      'Analyze a short market data set in a supervised class session, without devices.',
+      'You may use AI to brainstorm market segments and research questions. Write the analysis yourself.',
+      'You may use AI to help draft and refine your analysis. Verify every figure against the source data and note what you changed.',
+      'Direct AI to build a full market analysis for a local business. You are graded on your direction, the errors you catch, and your recommendation.',
+      'Build and test an AI workflow that tracks competitor prices, and evaluate how reliable it is.']}
+  };
+  var lxDone = {};
+  function lxMission(id, done){ lxDone[id] = lxDone[id] || done; $(id).textContent = lxDone[id] ? '✓ Done' : 'Not yet'; $(id).classList.toggle('done', !!lxDone[id]); }
+  function renderLx(announce){
+    var lv = +$('lx-level').value, c = $('lx-ctx').value, L = LEVELS[lv - 1], C = CTX[c];
+    $('lx-level-out').textContent = lv + ': ' + L.name;
+    $('lx-level').setAttribute('aria-valuetext', 'Level ' + lv + ', ' + L.name);
+    $('lx-name').textContent = 'Level ' + lv + ': ' + L.name;
+    $('lx-role').textContent = L.role;
+    $('lx-show').textContent = L.show.charAt(0).toUpperCase() + L.show.slice(1);
+    $('lx-ins').textContent = '“' + C.ins[lv - 1] + '”';
+    $('lx-ev').textContent = L.ev;
+    $('lx-dis').textContent = L.dis;
+    if (!announce) return;
+    $('lx-explain').textContent = 'At Level ' + lv + ', ' + L.name + ', in ' + C.name + ', the grade can show ' + L.show;
+    var before = [lxDone['lx-m1'], lxDone['lx-m2'], lxDone['lx-m3']];
+    lxMission('lx-m1', lv === 4); lxMission('lx-m2', lv === 2); lxMission('lx-m3', lv === 1 && c === 'weld');
+    var msg = [];
+    if (!before[0] && lxDone['lx-m1']) msg.push('Mission 1 complete: at Full AI, AI use is expected and students are graded on directing it.');
+    if (!before[1] && lxDone['lx-m2']) msg.push('Mission 2 complete: at AI Planning, AI helps only before students produce the work.');
+    if (!before[2] && lxDone['lx-m3']) msg.push('Mission 3 complete: a supervised No AI check shows a safety-critical skill independently.');
+    if (msg.length) $('lx-live').textContent = msg.join(' ');
+  }
+  $('lx-level').addEventListener('input', function(){ renderLx(false); });
+  $('lx-level').addEventListener('change', function(){ renderLx(true); });
+  $('lx-ctx').addEventListener('change', function(){ renderLx(true); });
+  $('lx-reset').addEventListener('click', function(){
+    $('lx-level').value = '1'; $('lx-ctx').value = 'nurs'; lxDone = {};
+    ['lx-m1','lx-m2','lx-m3'].forEach(function(id){ lxMission(id, false); });
+    renderLx(false); $('lx-explain').textContent = 'Explorer reset. Move the slider to begin.';
+  });
+  renderLx(false);
+  $('lx-explain').textContent = 'Move the slider or change the course to see how each part changes.';
+
+  /* Explorer 2: Level selector and validity check (objective 3) */
+  var VERB = ['perform the skill on their own','develop their own plan','evaluate and integrate AI output','direct AI toward a goal','use AI in new ways'];
+  var selDone = {};
+  function selMission(id, done){ selDone[id] = selDone[id] || done; $(id).textContent = selDone[id] ? '✓ Done' : 'Not yet'; $(id).classList.toggle('done', !!selDone[id]); }
+  function pill(level){ var c = {Low:'st-ready', Medium:'st-revise', High:'st-hold'}[level]; return '<span class="status-pill ' + c + '">' + level + '</span> '; }
+  function renderSel(announce){
+    var t = +$('sel-concl').value, p = +$('sel-plan').value;
+    var w = document.querySelector('input[name="sel-where"]:checked').value;
+    var min = +$('sel-min').value, n = +$('sel-n').value, total = min * n;
+    $('sel-min-out').textContent = min + ' minutes'; $('sel-n-out').textContent = String(n);
+    $('sel-min').setAttribute('aria-valuetext', min + ' minutes'); $('sel-n').setAttribute('aria-valuetext', n + ' students');
+    var fit, risk, riskWhy, aligned = false;
+    if (p === 1 && w === 'uns'){
+      fit = '✗ Mismatch: Level 1 needs a controlled setting.'; risk = 'High';
+      riskWhy = 'On unsupervised work you cannot confirm that no AI was used, so the grade cannot support a conclusion about independent performance. Move the independent part to a supervised checkpoint, or choose another level and grade something else.';
+    } else if (p === t){
+      aligned = true;
+      if (p === 1){ fit = '✓ Aligned. A supervised No AI task gives direct evidence of independent performance.'; risk = 'Low'; riskWhy = 'You can see the work being done.'; }
+      else {
+        fit = '✓ Aligned. Level ' + p + ' lets students use AI the way your conclusion needs.';
+        if (min === 0){ risk = 'Medium'; riskWhy = 'The level fits, but with no process evidence you see only the product. Add at least one short artifact.'; }
+        else { risk = 'Low'; riskWhy = 'The level fits, as long as you grade the process evidence and not only the product.'; }
+      }
+    } else if (p > t){
+      fit = '✗ Mismatch: this level lets AI do part of what you want to conclude the student can do.';
+      risk = t <= 2 ? 'High' : 'Medium';
+      riskWhy = 'AI may supply the very thing you plan to grade. Lower the level for this part, or split the assignment so one part shows the student’s own work.';
+    } else {
+      fit = '✗ Mismatch: this level blocks the AI use your conclusion depends on.'; risk = 'Medium';
+      riskWhy = 'Students cannot show that they ' + VERB[t - 1] + ' if they may not use AI that way. Raise the level, or change the conclusion.';
+    }
+    if (t === 1 && w === 'uns' && p !== 1) riskWhy += ' Also, your conclusion is about independent performance but the work is unsupervised. Add a short supervised checkpoint.';
+    var L = LEVELS[p - 1], ev;
+    if (p === 1 && w === 'sup') ev = L.ev;
+    else if (min === 0) ev = 'Only the product. You cannot see students’ decisions. Add at least a disclosure and spot-check a sample.';
+    else if (min === 5) ev = 'One short artifact. ' + L.ev;
+    else if (min === 10) ev = 'Two short artifacts. ' + L.ev + ' Add a one-paragraph reflection on one decision.';
+    else ev = L.ev + ' Add a brief conversation or recorded explanation with each student.';
+    var load;
+    if (min === 0) load = 'No extra grading time.';
+    else load = min + ' minutes × ' + n + ' students = ' + total + ' minutes, about ' + (Math.round(total / 6) / 10) + ' hours. ' + (total > 180 ? '✗ Over 3 hours. Consider sampling, peer review, or an in-class checkpoint.' : '✓ Within 3 hours.');
+    $('sel-fit').textContent = fit;
+    $('sel-risk').innerHTML = pill(risk) + esc(riskWhy);
+    $('sel-ev').textContent = ev;
+    $('sel-load').textContent = load;
+    $('sel-dis').textContent = (p === 1 && w === 'uns') ? 'A “No AI used” statement, which you cannot verify.' : L.dis;
+    if (!announce) return;
+    $('sel-explain').textContent = fit + ' Validity risk: ' + risk + '. ' + riskWhy;
+    var before = [selDone['sel-m1'], selDone['sel-m2'], selDone['sel-m3']];
+    selMission('sel-m1', p === 1 && w === 'uns');
+    selMission('sel-m2', aligned && t === 3);
+    selMission('sel-m3', aligned && min >= 5 && total <= 180);
+    var msg = [];
+    if (!before[0] && selDone['sel-m1']) msg.push('Mission 1 complete.');
+    if (!before[1] && selDone['sel-m2']) msg.push('Mission 2 complete.');
+    if (!before[2] && selDone['sel-m3']) msg.push('Mission 3 complete.');
+    if (msg.length) $('sel-live').textContent = msg.join(' ');
+  }
+  ['sel-concl','sel-plan'].forEach(function(id){ $(id).addEventListener('change', function(){ renderSel(true); }); });
+  each(document.querySelectorAll('input[name="sel-where"]'), function(r){ r.addEventListener('change', function(){ renderSel(true); }); });
+  ['sel-min','sel-n'].forEach(function(id){
+    $(id).addEventListener('input', function(){ renderSel(false); });
+    $(id).addEventListener('change', function(){ renderSel(true); });
+  });
+  $('sel-reset').addEventListener('click', function(){
+    $('sel-concl').value = '1'; $('sel-plan').value = '1'; document.querySelector('input[name="sel-where"][value="sup"]').checked = true;
+    $('sel-min').value = '5'; $('sel-n').value = '28'; selDone = {};
+    ['sel-m1','sel-m2','sel-m3'].forEach(function(id){ selMission(id, false); });
+    renderSel(false); $('sel-explain').textContent = 'Selector reset.';
+  });
+  renderSel(false);
+  $('sel-explain').textContent = 'Change any control to test a design. The starting design, a supervised No AI skills check, is aligned.';
+
+  /* Descriptor sorter (objective 5) */
+  var DS = [
+    ['Uses correct medical terms for every body system in the case.','obs','Two graders could check each term against the required list and agree.'],
+    ['Shows a good understanding of the topic.','vague','“Good understanding” means different things to different graders. Name what the student does that shows it.'],
+    ['Identifies at least two errors in the AI draft and explains why each is wrong, citing the textbook.','obs','You can count the errors and check each citation.'],
+    ['Uses AI appropriately.','vague','“Appropriately” is not observable. Say what appropriate use looks like at this level, such as annotating three suggestions.'],
+    ['Excellent effort.','vague','Effort is not visible in the work and is not tied to the outcome.'],
+    ['The disclosure names the tool, the task it helped with, and the sections it influenced.','obs','Each part is either present or missing, so graders will agree.']
+  ];
+  var DOPT = [['','Choose'],['obs','Observable'],['vague','Too vague']];
+  $('ds-list').innerHTML = DS.map(function(d, i){
+    return '<li id="ds-' + i + '"><span>“' + esc(d[0]) + '”</span><span class="field"><label class="sr-only" for="ds-sel-' + i + '">Rating for descriptor ' + (i + 1) + ': ' + esc(d[0]) + '</label><select id="ds-sel-' + i + '">' +
+      DOPT.map(function(o){ return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></span><p class="sort-fb" id="ds-fb-' + i + '"></p></li>';
+  }).join('');
+  $('ds-check').addEventListener('click', function(){
+    var right = 0, blank = 0;
+    DS.forEach(function(d, i){
+      var v = $('ds-sel-' + i).value, li = $('ds-' + i), fb = $('ds-fb-' + i);
+      if (!v){ blank++; li.removeAttribute('data-state'); fb.textContent = 'Not rated yet.'; return; }
+      var ok = v === d[1]; if (ok) right++;
+      li.setAttribute('data-state', ok ? 'ok' : 'no');
+      fb.textContent = (ok ? '✓ Correct. ' : '✗ Not quite. ') + d[2];
+    });
+    $('ds-score').textContent = right + ' of 6 rated correctly.' + (blank ? ' ' + blank + ' not rated yet.' : '') + (right === 6 ? ' ✓ You can spot descriptors two graders would agree on.' : '');
+  });
+  $('ds-reset').addEventListener('click', function(){
+    DS.forEach(function(d, i){ $('ds-sel-' + i).value = ''; $('ds-' + i).removeAttribute('data-state'); $('ds-fb-' + i).textContent = ''; });
+    $('ds-score').textContent = 'Sort cleared.';
+  });
+
+  /* Glossary */
+  var GLOSS = [
+    ['AI Assessment Scale (AIAS)','A five-level framework for designing assessment tasks and communicating the role of generative AI in completing them.'],
+    ['Assessment validity','The extent to which the evidence from a task supports the conclusion an instructor wants to draw about student learning.'],
+    ['Independent performance','A student’s demonstration of the target knowledge or skill under conditions that preserve the intended degree of independence.'],
+    ['Process evidence','Selected artifacts or observations that reveal how a student reached, checked, or revised a decision, such as an annotated draft, a test result, or a brief explanation of a design choice.'],
+    ['AI-use disclosure','A student’s brief account of which AI tool they used, what they used it for, and where it influenced their work. Instructions set the detail needed and whether a no-use statement is expected.'],
+    ['Analytic rubric','A scoring tool that assesses separate criteria, each with observable descriptions of performance at different levels.'],
+    ['Alignment','The fit among the learning outcome, what students do, the evidence they submit, and the criteria used to score it.'],
+    ['Backward design','Planning that starts from the result you want, then the evidence that would show it, and only then the task.'],
+    ['Level 1: No AI','A task done in a controlled setting without AI, so the work shows independent performance.'],
+    ['Level 2: AI Planning','AI may help before the work, with ideas, outlines, and early research. Students develop and refine their own plan.'],
+    ['Level 3: AI Collaboration','AI may help during the work. Students are graded on how they evaluate, correct, and integrate its output.'],
+    ['Level 4: Full AI','AI use is expected throughout. Students are graded on how well they direct it with subject knowledge and judgment.'],
+    ['Level 5: AI Exploration','Creative or new uses of AI to solve problems or create insight, sometimes designed with the instructor.'],
+    ['Performance descriptor','The words in one rubric cell. It is observable when two graders reading the same work would agree.'],
+    ['Supervised checkpoint','A short task done where you can see it, such as a walkthrough or in-class explanation, that confirms independent performance.'],
+    ['Multi-part assignment','An assignment split into parts, each with its own AIAS level and its own evidence.'],
+    ['Course-level assessment map','A view of all major assessments in a course or program, used to balance secure checks with tasks that build AI skill.']
+  ];
+  $('glossary').innerHTML = GLOSS.map(function(g, i){
+    return '<li><button type="button" class="flip" aria-expanded="false" id="g' + i + '"><span class="term">' + esc(g[0]) + '</span><span class="def" hidden>' + esc(g[1]) + '</span><span class="flip-hint">Show definition</span></button></li>';
+  }).join('');
+  function setCard(btn, open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.def').hidden = !open;
+    btn.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
+  }
+  function syncAll(){
+    var cardsEl = document.querySelectorAll('.flip'), open = 0;
+    each(cardsEl, function(b){ if (b.getAttribute('aria-expanded') === 'true') open++; });
+    var all = open === cardsEl.length;
+    $('gloss-all').setAttribute('aria-pressed', all ? 'true' : 'false');
+    $('gloss-all').textContent = all ? 'Hide all definitions' : 'Show all definitions';
+  }
+  each(document.querySelectorAll('.flip'), function(b){ b.addEventListener('click', function(){ setCard(b, b.getAttribute('aria-expanded') !== 'true'); syncAll(); }); });
+  $('gloss-all').addEventListener('click', function(){
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.textContent = on ? 'Hide all definitions' : 'Show all definitions';
+    each(document.querySelectorAll('.flip'), function(b){ setCard(b, on); });
+    $('gloss-live').textContent = on ? 'All ' + GLOSS.length + ' definitions shown.' : 'All definitions hidden.';
+  });
+
+  /* Self-check: 10 questions */
+  var QUIZ = [
+    {obj:1, stem:'A colleague says, “Level 5 tasks are the most rigorous, so the best courses use them most.” What do the AIAS authors say?',
+      options:['That is right; higher levels are more advanced.','The levels describe different kinds of tasks. Any level can fit, depending on the outcome.','Level 1 is the right default for every course.','The levels measure how likely students are to cheat.'], answer:1,
+      why:['The authors reject a ladder view. The official diagram uses neutral colors so no level looks higher.','Each level produces evidence of something different, so the outcome decides the level.','Level 1 fits outcomes about independent performance, not every outcome.','The levels describe the role of AI in a task, not student honesty.']},
+    {obj:1, stem:'Students must use AI to build a prototype website for a client. They are graded on how they direct the AI, critique its output, and justify their design decisions. Which level is this?',
+      options:['Level 2: AI Planning','Level 3: AI Collaboration','Level 4: Full AI','Level 5: AI Exploration'], answer:2,
+      why:['At Level 2, AI helps only before the work. Here it is used throughout.','At Level 3, AI assists students who do the core work. Here AI use is expected throughout, and the grade rests on directing it.','AI use is expected throughout, and the grade rests on how well students direct it with subject knowledge and judgment.','Level 5 is for creative or new uses of AI, often designed with the instructor. Building a prototype by directing AI is Full AI.']},
+    {obj:2, stem:'Ms. Delgado’s take-home essay is meant to show that students can build an argument on their own. Which change most directly fixes the validity problem?',
+      options:['Run every essay through an AI detector.','Make the essay longer.','Add a supervised in-class writing task that shows independent argument-building, and keep the take-home essay as AI Collaboration practice.','Add a stronger warning to the syllabus.'], answer:2,
+      why:['Detectors are not reliable enough to prove AI use, and they do not create new evidence of skill.','A longer essay is just as easy for AI to write.','The supervised task gives direct evidence for her conclusion, and the take-home essay still builds skill with AI.','A warning changes the rules, not the evidence.']},
+    {obj:2, stem:'A nursing student’s medication teaching handout earns an A. In clinical, she cannot explain the drug’s side effects. What does this most likely show?',
+      options:['The rubric was too easy.','The handout task did not give valid evidence of her own knowledge, perhaps because AI produced much of it.','The clinical instructor asked the wrong questions.','Handouts can never be valid assessments.'], answer:1,
+      why:['The rubric may be fine. The problem is what the handout shows about who knows the content.','The grade supported a conclusion her performance did not. That gap is a validity problem.','Explaining side effects is exactly what the handout was meant to show.','Handouts can be valid when the design keeps the evidence trustworthy, for example with a teach-back checkpoint.']},
+    {obj:3, stem:'Outcome: “Write a professional reply to an upset customer, using AI tools as the workplace does, and judge whether the AI’s tone fits.” Which level fits best?',
+      options:['Level 1: No AI','Level 2: AI Planning','Level 3: AI Collaboration','Level 5: AI Exploration'], answer:2,
+      why:['The outcome requires using and judging AI, so No AI cannot show it.','The outcome involves AI in the drafting itself, not only in planning.','AI helps draft, and the grade rests on how students judge and revise its tone. That is collaboration.','Nothing here calls for new or creative uses of AI.']},
+    {obj:3, stem:'Why might one assignment use a different level for each part?',
+      options:['To make grading easier.','Each part produces evidence for a different conclusion, so each part’s AI role should match what that part must show.','To confuse students who use AI.','Because the AIAS requires at least three levels in every assignment.'], answer:1,
+      why:['Multiple parts often add grading work. The reason is evidence, not ease.','Matching each part’s level to its conclusion keeps every piece of evidence valid.','Clear levels are meant to reduce confusion, not create it.','The AIAS sets no such rule. One level is fine when one conclusion is enough.']},
+    {obj:4, stem:'You teach 120 students in four sections. Which process evidence requirement for a Level 3 lab report is most feasible and revealing?',
+      options:['Every student submits their full AI chat history.','A one-paragraph decision log naming two AI suggestions they changed and why, scored with one rubric row.','A 15-minute recorded interview with every student.','No process evidence; grade the report only.'], answer:1,
+      why:['Chat histories are long and show the AI’s words more than the student’s choices.','It shows real decisions and takes a few minutes each to score.','120 × 15 minutes is 1,800 minutes, or 30 hours, before you grade anything else.','Without process evidence, you cannot see how students judged the AI’s help.']},
+    {obj:4, stem:'Which disclosure requirement fits a take-home Level 2 (AI Planning) task?',
+      options:['No disclosure is needed at Level 2.','Name the tool, what it helped you plan, and what you changed, and state that the final writing is your own.','Paste every prompt you wrote.','Disclose only if the instructor asks.'], answer:1,
+      why:['AI was used, so students should say how.','It names the tool, the purpose, and the change, and it confirms the level’s boundary.','Every prompt is more than you can grade and shows little about the student’s decisions.','A disclosure set in advance is clearer and fairer than one requested after a suspicion.']},
+    {obj:5, stem:'Which rubric descriptor is observable?',
+      options:['“Shows critical thinking about AI.”','“Rejects at least one AI suggestion and explains, with a source, why it is wrong.”','“Uses AI thoughtfully.”','“Strong overall quality.”'], answer:1,
+      why:['“Critical thinking” is not defined, so graders will disagree.','You can see the rejection, the reason, and the source, so two graders would agree.','“Thoughtfully” cannot be observed directly.','“Strong” means different things to different graders.']},
+    {obj:5, stem:'Which redesign is fully aligned?',
+      options:['“Level 2: AI Planning.” The rubric gives 30 points for “quality of AI-polished final prose.”','“Level 3: AI Collaboration.” Students submit an annotated draft. The rubric scores how they judged and integrated AI suggestions, and the accuracy of the content.','“Level 1: No AI,” assigned as an unsupervised take-home essay.','“Level 4: Full AI.” The rubric gives most points for writing without AI.'], answer:1,
+      why:['At Level 2 the final prose should be the student’s own, so this criterion contradicts the level.','The level, the evidence, and the criteria all describe the same task.','Level 1 needs a controlled setting. A take-home essay cannot provide it.','At Level 4 AI use is expected, so grading writing without AI contradicts the level.']}
+  ];
+  var qh = '';
+  QUIZ.forEach(function(q, i){
+    qh += '<div class="q-block"><p class="q-meta">Objective ' + q.obj + '</p><fieldset><legend><strong>Question ' + (i + 1) + ' of 10.</strong> ' + esc(q.stem) + '</legend>';
+    q.options.forEach(function(o, k){ qh += '<label class="choice"><input type="radio" name="quiz' + i + '" value="' + k + '"><span>' + LETTERS[k] + '. ' + esc(o) + '</span></label>'; });
+    qh += '</fieldset><div class="feedback" id="qfb' + i + '"></div></div>';
+  });
+  $('quiz-host').innerHTML = qh;
+  $('quiz').addEventListener('submit', function(e){
+    e.preventDefault();
+    var right = 0, blank = 0;
+    QUIZ.forEach(function(q, i){
+      var sel = document.querySelector('input[name="quiz' + i + '"]:checked');
+      var fb = $('qfb' + i), v = sel ? +sel.value : -1, ok = v === q.answer;
+      if (ok) right++; if (v < 0) blank++;
+      var list = q.options.map(function(o, k){ return '<li><strong>' + LETTERS[k] + (k === q.answer ? ' (correct)' : '') + ':</strong> ' + esc(q.why[k]) + '</li>'; }).join('');
+      fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = '<p style="margin:0"><strong>' + (v < 0 ? '✗ Not answered.' : ok ? '✓ Correct.' : '✗ Not quite. You chose ' + LETTERS[v] + '.') + '</strong> The answer is ' + LETTERS[q.answer] + '.</p><ul class="q-why">' + list + '</ul>';
+    });
+    $('quiz-score').textContent = 'You answered ' + right + ' of 10 correctly.' + (blank ? ' ' + blank + ' left blank.' : '') + ' Read the explanations under each question, then press Clear and try again if you like.';
+  });
+  $('quiz-reset').addEventListener('click', function(){
+    $('quiz').reset();
+    QUIZ.forEach(function(q, i){ var fb = $('qfb' + i); fb.className = 'feedback'; fb.innerHTML = ''; });
+    $('quiz-score').textContent = 'Answers cleared. The self-check is ready for another try.';
+  });
+})();
+</script>
+</body>
+</html>
