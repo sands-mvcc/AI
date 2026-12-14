@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: Content Development Designing | AI-101 AI Fundamentals for Educators</title>
+<meta name="claude:search" content="An interactive lesson page for faculty on designing AI-generated course content: backward design, source-grounded prompting, an AI development team, open licensing, accessibility, and interactive feedback. Learners use two explorers, a design review triage activity, flip-card glossary, and a 10-question self-check with saved progress. Navy and green course styling with a light and dark theme.">
+<meta name="description" content="Lesson 5 of AI-101: AI Fundamentals for Educators at Moraine Valley Community College. Learn to design high-quality, open, accessible, interactive course content with an AI development team.">
+<script>(function(){try{var t=localStorage.getItem('ai101-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#7a859b; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab; --primary-tint:#e7eefb;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff; --flag:#b0233a;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb;
+  color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem;margin-top:1.6rem}
+h4{font-size:1.05rem;margin-top:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+li{max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:.75rem}
+
+/* header (from launch page) */
+.site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+.theme-toggle .i-sun{display:none}
+.theme-toggle[aria-pressed="true"] .i-sun{display:inline}
+.theme-toggle[aria-pressed="true"] .i-moon{display:none}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}.roadmap{position:static!important}}
+
+/* page nav: breadcrumb and lesson pager */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.page-nav ul,.page-nav ol{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a,.page-nav [aria-current]{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs{gap:.15rem .5rem!important}
+.crumbs li+li::before{content:"\203A";content:"\203A" / "";margin-right:.5rem;color:var(--muted)}
+.crumbs [aria-current]{color:var(--text)}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.2rem}
+.hero-summary{font-size:1.1rem}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+.hero-fig{margin:0}
+.hero-art{width:100%;height:auto;display:block}
+.hero-art .box{fill:var(--card);stroke:var(--border-strong);stroke-width:1.5}
+.hero-art .box-hi{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.hero-art .lbl{font-family:Georgia,serif;font-size:17px;font-weight:700;fill:var(--heading)}
+.hero-art .sub{font-family:Arial,sans-serif;font-size:12.5px;fill:var(--muted)}
+.hero-art .arrow{stroke:var(--primary);stroke-width:2.5;fill:none}
+.hero-fig figcaption{font-size:.92rem;color:var(--muted);margin-top:.4rem;text-align:center}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-fig{max-width:24rem}}
+@media (max-width:30rem){.hero-art .sub{display:none}}
+.comp-wrap{margin-top:1.1rem}
+.comp-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.comp-tag{display:inline-flex;align-items:center;font-size:.88rem;font-weight:700;color:var(--primary);background:var(--primary-tint);border:1px solid var(--primary);border-radius:999px;padding:.15rem .65rem}
+
+/* card parts (from launch page) */
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem}
+.card-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;border-radius:.3rem;padding:.15rem .55rem;border:1.5px solid currentColor}
+.type-lesson{color:var(--primary);background:var(--primary-tint)}
+.type-activity{color:var(--accent);background:var(--accent-tint)}
+.type-lab{color:var(--heading);background:var(--surface)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem;margin:0}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+.btn-primary:hover,.btn-secondary:hover,.btn-plain:hover{text-decoration:underline}
+
+/* layout */
+.lesson-layout{display:grid;gap:2rem;padding-top:2rem;padding-bottom:1rem}
+@media (min-width:64rem){
+  .lesson-layout{grid-template-columns:16.5rem minmax(0,1fr)}
+  .roadmap{position:sticky;top:6.5rem;align-self:start;max-height:calc(100vh - 7.5rem);overflow:auto}
+}
+.roadmap{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem 1rem 1.1rem}
+.roadmap h2{font-size:1.2rem;margin:0 0 .6rem}
+.roadmap ol{list-style:none;margin:.75rem 0 0;padding:0}
+.roadmap li{margin:0}
+.roadmap a{display:flex;align-items:flex-start;gap:.4rem;padding:.35rem .25rem;min-height:2rem;font-weight:700;font-size:.95rem;line-height:1.35}
+.rm-num{flex:none;min-width:1.4rem}
+.rm-state{margin-left:auto;flex:none;color:var(--accent);font-weight:700}
+.progress-text{margin:.4rem 0 0;font-weight:700;font-size:.95rem}
+.progress-track{height:.8rem;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--primary)}
+@media (prefers-reduced-motion:no-preference){.progress-fill{transition:width .3s ease}}
+
+/* sections */
+main section.block{padding:clamp(1.5rem,3vw,2.5rem) 0;border-bottom:1px solid var(--border)}
+.content > section.block:first-child{padding-top:0}
+.covers{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0 0 1.1rem;font-size:.9rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.85rem;font-weight:700;color:var(--text);border:1px solid var(--border-strong);border-radius:999px;padding:.05rem .6rem;background:var(--surface)}
+.task{font-weight:400}
+.callout{border:1px solid var(--border-strong);border-left:8px solid var(--c,var(--primary));background:var(--card);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.callout > :last-child{margin-bottom:0}
+.callout h3{margin-top:0}
+.callout-title{font-weight:700;color:var(--heading);margin-bottom:.35rem}
+.callout.tip{--c:var(--primary)}
+.callout.mistake{--c:var(--flag)}
+.callout.job{--c:var(--accent);background:var(--accent-tint)}
+.worked{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.worked ol{padding-left:1.3rem}
+.worked li{margin:.4rem 0}
+.gfsc{margin:0}
+.gfsc dt{font-weight:700;font-family:Georgia,serif;color:var(--heading);margin-top:.6rem}
+.gfsc dd{margin:0 0 .3rem}
+details{border:1px solid var(--border-strong);border-radius:.4rem;padding:.55rem .9rem;margin:.6rem 0;background:var(--card)}
+summary{cursor:pointer;font-weight:700;min-height:1.75rem;padding:.1rem 0}
+details[open] summary{margin-bottom:.4rem}
+details > :last-child{margin-bottom:.2rem}
+.obj-list{padding-left:1.4rem}
+.obj-list li{margin:.7rem 0}
+.obj-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}
+.verify{font-weight:700;color:var(--flag)}
+.placeholder{font-weight:700;color:var(--flag)}
+pre.prompt-sample{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);color:var(--text);border:1px solid var(--border-strong);padding:1rem;border-radius:.4rem;font-family:Consolas,"Courier New",monospace;font-size:.92rem;line-height:1.5;margin:.8rem 0}
+
+/* diagrams */
+figure.diagram{margin:1.5rem 0;background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem}
+.diagram svg{width:100%;height:auto;max-width:30rem;display:block;margin:0 auto}
+.diagram figcaption{font-size:.95rem;color:var(--muted);margin-top:.6rem;text-align:center}
+.dg-box{fill:var(--card);stroke:var(--border-strong);stroke-width:1.5}
+.dg-hi{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg-lbl{font-family:Georgia,serif;font-size:16px;font-weight:700;fill:var(--heading)}
+.dg-sub{font-family:Arial,sans-serif;font-size:13px;fill:var(--text)}
+.dg-arrow{stroke:var(--primary);stroke-width:2.5;fill:none}
+.dg-head{fill:var(--primary)}
+.dg-bar{fill:var(--primary)}
+.dg-axis{stroke:var(--border-strong);stroke-width:1.5}
+.dg-c1{fill:var(--d1)}.dg-c2{fill:var(--d2)}.dg-c3{fill:var(--d3)}
+
+/* tables (from launch page) */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+.table-wrap:focus-visible{outline:3px solid var(--focus)}
+table{border-collapse:collapse;width:100%;min-width:20rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+tbody th{font-weight:700}
+
+/* tools and controls (from launch page, targets enlarged to 24px) */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem;margin:1.5rem 0}
+.tool > h3,.tool > h4{margin:0}
+.tool fieldset,.practice fieldset,.q{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend,.practice legend,.q legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:flex-start;gap:.6rem;min-height:2.5rem;padding:.3rem 0}
+.choice input{width:1.5rem;height:1.5rem;accent-color:var(--primary);margin:.05rem 0 0;flex:none}
+.choice label{flex:1;cursor:pointer}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="text"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+textarea{min-height:14rem;line-height:1.5;font-size:.95rem;resize:vertical;font-family:Consolas,"Courier New",monospace}
+.readout{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.9rem 1rem}
+.readout p{margin:0 0 .5rem}
+.readout-main{font-family:Georgia,serif;font-size:1.1rem;color:var(--heading)}
+.checks{list-style:none;margin:.5rem 0 0;padding:0}
+.checks li{margin:.35rem 0}
+.missions{padding-left:1.3rem;margin:.3rem 0 0}
+.missions li{margin:.35rem 0}
+.mstate{font-weight:700}
+.status{margin:0;font-weight:700}
+.fb{margin:.6rem 0 0}
+.ok{color:var(--accent);font-weight:700}
+.no{color:var(--flag);font-weight:700}
+.practice{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem;margin:1.5rem 0;display:grid;gap:.8rem}
+.practice h3{margin:0}
+.practice p{margin:0}
+
+/* section completion */
+.done-check{margin-top:1.5rem;padding:.6rem 1rem;background:var(--primary-tint);border:1px solid var(--primary);border-radius:.4rem}
+.done-check label{display:flex;align-items:center;gap:.6rem;font-weight:700;min-height:2.75rem;cursor:pointer}
+.done-check input{width:1.5rem;height:1.5rem;accent-color:var(--primary);margin:0;flex:none}
+
+/* triage */
+.triage{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.triage li{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem}
+.triage label{display:block;font-weight:700;margin-bottom:.4rem}
+
+/* glossary */
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.flip{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.6rem;display:flex;flex-direction:column;gap:.5rem}
+.term-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:.5rem;text-align:left;min-height:3rem;background:var(--primary-tint);color:var(--heading);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .8rem;font:inherit;font-weight:700;cursor:pointer}
+.term-btn[aria-expanded="true"]{border-color:var(--primary)}
+.term-state{font-size:.85rem;font-weight:400;color:var(--text);flex:none}
+.term-def{margin:0;padding:0 .3rem .3rem}
+
+/* self-check */
+.quiz{display:grid;gap:1rem}
+.q-meta{font-size:.9rem;color:var(--muted);margin:.2rem 0 .3rem}
+.q-result{margin-top:.6rem;border-top:1px solid var(--border-strong);padding-top:.6rem}
+.q-result ul{padding-left:1.2rem;margin:.4rem 0 0}
+.q-result li{margin:.3rem 0}
+.score{font-size:1.1rem}
+
+/* footer (from launch page) */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media (forced-colors:active){.card{border-left-width:6px}.progress-fill{background:Highlight;forced-color-adjust:none}}
+@media print{.site-header{position:static}.page-nav,.theme-toggle,.skip-link,.roadmap,.tool-actions,.done-check{display:none}.lesson-layout{display:block}details{border:0}details > *{display:block}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lesson" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">AI-101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">AI-101 </span>Lesson 5: Content Development Designing</p>
+      <p class="site-meta">Section <span class="placeholder">[SECTION: insert]</span>. Hybrid, 16 contact hours over two days</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>Dark theme</button>
+  </div>
+</header>
+
+<div class="page-nav">
+  <div class="wrap nav-row">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="index.html">Course home</a></li>
+        <li><a href="index.html#lessons">Lessons</a></li>
+        <li><span aria-current="page">Lesson 5</span></li>
+      </ol>
+    </nav>
+    <nav aria-label="Lesson pages">
+      <ul>
+        <li><a href="index.html"><span aria-hidden="true">← </span>Previous: Course home</a></li>
+        <li><a href="lesson02.html">Next: Lesson 2<span class="sr-only">, Using Large Language Models</span><span aria-hidden="true"> →</span></a></li>
+        <li><a href="activity01.html">Activity 1<span class="sr-only">: Predictive or generative? Scenario sorter</span></a></li>
+        <li><a href="lab01.html">Lab 1<span class="sr-only">: Map an AI use case for your course</span></a></li>
+        <li><a href="index.html#accessibility">Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-top">
+          <span class="num-badge" aria-hidden="true">1</span>
+          <span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 5 of 8</span>
+          <p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chip"></use></svg><span class="sr-only">Content domain: </span>AI foundations and models</p>
+        </div>
+        <h1 id="page-title">Content Development Designing</h1>
+        <p class="hero-sub">Building AI-generated, high-quality content and curriculum</p>
+        <p class="hero-summary">Welcome to AI-101. This first lesson teaches the design process every later lesson builds on: start with outcomes, ground AI in your own sources, and direct a team of AI roles to build open, accessible, interactive materials. Over the two days, you use this process to build a pilot-ready mini-unit for a course you teach.</p>
+        <h2 class="sr-only">Quick facts</h2>
+        <ul class="chips">
+          <li>9 sections</li>
+          <li>5 objectives</li>
+          <li>2 interactive explorers and 1 practice activity</li>
+          <li>10-question self-check</li>
+          <li>About 60 minutes</li>
+        </ul>
+        <div class="comp-wrap">
+          <p class="mini-label" id="comp-label">Competencies this lesson supports</p>
+          <ul class="comp-list" aria-labelledby="comp-label">
+            <li class="comp-tag"><span class="sr-only">Course competency: </span>Design an instructional unit</li>
+            <li class="comp-tag"><span class="sr-only">Course competency: </span>Specify and iterate</li>
+            <li class="comp-tag"><span class="sr-only">Course competency: </span>Validate and approve</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="hero-fig">
+        <svg class="hero-art" viewBox="0 0 360 290" role="img" aria-labelledby="hero-art-title hero-art-desc">
+          <title id="hero-art-title">Your AI development team</title>
+          <desc id="hero-art-desc">You, the instructor, sit at the center and lead. Five AI roles surround you, each checking one kind of quality: the subject matter expert checks accuracy, the instructional designer checks alignment, the accessibility specialist checks WCAG 2.2 AA conformance, the web developer checks that the page works, and the editor checks plain language.</desc>
+          <line class="arrow" x1="180" y1="150" x2="180" y2="33"/>
+          <line class="arrow" x1="180" y1="150" x2="295" y2="113"/>
+          <line class="arrow" x1="180" y1="150" x2="259" y2="253"/>
+          <line class="arrow" x1="180" y1="150" x2="101" y2="253"/>
+          <line class="arrow" x1="180" y1="150" x2="65" y2="113"/>
+          <circle class="box-hi" cx="180" cy="150" r="50"/>
+          <text class="lbl" x="180" y="147" text-anchor="middle">You</text>
+          <text class="sub" x="180" y="166" text-anchor="middle">lead and decide</text>
+          <rect class="box" x="121" y="6" width="118" height="54" rx="10"/>
+          <text class="lbl" x="180" y="30" text-anchor="middle">Expert</text>
+          <text class="sub" x="180" y="48" text-anchor="middle">accuracy</text>
+          <rect class="box" x="236" y="86" width="118" height="54" rx="10"/>
+          <text class="lbl" x="295" y="110" text-anchor="middle">Designer</text>
+          <text class="sub" x="295" y="128" text-anchor="middle">alignment</text>
+          <rect class="box" x="200" y="226" width="118" height="54" rx="10"/>
+          <text class="lbl" x="259" y="250" text-anchor="middle">Developer</text>
+          <text class="sub" x="259" y="268" text-anchor="middle">working page</text>
+          <rect class="box" x="42" y="226" width="118" height="54" rx="10"/>
+          <text class="lbl" x="101" y="250" text-anchor="middle">Editor</text>
+          <text class="sub" x="101" y="268" text-anchor="middle">plain language</text>
+          <rect class="box" x="6" y="86" width="118" height="54" rx="10"/>
+          <text class="lbl" x="65" y="110" text-anchor="middle">Access</text>
+          <text class="sub" x="65" y="128" text-anchor="middle">WCAG 2.2 AA</text>
+        </svg>
+        <figcaption>You lead. Five AI roles each check one kind of quality.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap lesson-layout">
+    <nav class="roadmap" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">Lesson roadmap</h2>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 9 sections done</p>
+      <ol>
+        <li><a href="#s1"><span class="rm-num">1.</span><span>Why this matters</span><span class="rm-state" data-for="s1"></span></a></li>
+        <li><a href="#s2"><span class="rm-num">2.</span><span>Start with outcomes</span><span class="rm-state" data-for="s2"></span></a></li>
+        <li><a href="#s3"><span class="rm-num">3.</span><span>Build from your course resources</span><span class="rm-state" data-for="s3"></span></a></li>
+        <li><a href="#s4"><span class="rm-num">4.</span><span>Build your AI development team</span><span class="rm-state" data-for="s4"></span></a></li>
+        <li><a href="#s5"><span class="rm-num">5.</span><span>Make it open and accessible</span><span class="rm-state" data-for="s5"></span></a></li>
+        <li><a href="#s6"><span class="rm-num">6.</span><span>Make it interactive and trackable</span><span class="rm-state" data-for="s6"></span></a></li>
+        <li><a href="#s7"><span class="rm-num">7.</span><span>Practice: design review triage</span><span class="rm-state" data-for="s7"></span></a></li>
+        <li><a href="#s8"><span class="rm-num">8.</span><span>Key terms</span><span class="rm-state" data-for="s8"></span></a></li>
+        <li><a href="#s9"><span class="rm-num">9.</span><span>Check your understanding</span><span class="rm-state" data-for="s9"></span></a></li>
+        <li><a href="#next-steps"><span class="rm-num"></span><span>Next steps</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="content">
+
+<!-- ===================== SECTION 1 ===================== -->
+<section class="block" id="s1" aria-labelledby="s1-title">
+  <h2 id="s1-title">1. Why this matters and what you will learn</h2>
+  <p class="covers"><span>Covers:</span> <span class="pill">All five objectives</span></p>
+
+  <div class="callout job">
+    <h3>On the job</h3>
+    <p>Dana Okafor teaches pharmacology in a nursing program. Her department needs a new module on safe medication math in three weeks, and she teaches four sections this term. In the past, a project like this meant late nights writing pages, quizzes, and handouts alone.</p>
+    <p>This term she works differently. She asks an AI tool to act as a small development team: a subject matter expert, an instructional designer, an accessibility specialist, a web developer, and an editor. She gives that team her outcomes and her approved sources. The team drafts, and Dana decides. She spends her time where her expertise matters most: checking accuracy and shaping the learning.</p>
+  </div>
+
+  <p>AI tools now let instructors in every discipline design, generate, and improve course content and whole new curricula. Used well, AI is a <strong>force multiplier</strong>, a tool that multiplies what one person can do. One faculty member can direct a team of AI “experts” that would once have taken a whole department. This lesson teaches the process that keeps that work high quality.</p>
+
+  <h3>Warm up: what do you already know?</h3>
+  <p>Answer each question in your head or on paper, then open it to compare.</p>
+  <details>
+    <summary>When you last built or rebuilt a lesson, which part took the longest?</summary>
+    <p>Most instructors name writing the content, making practice questions, or formatting. Those are the parts an AI team can draft fastest. What AI cannot do for you is decide what students must learn or judge whether the result is correct. Keep your answer in mind; Section 2 starts there.</p>
+  </details>
+  <details>
+    <summary>Have you asked an AI tool for teaching material? What went wrong, if anything?</summary>
+    <p>Common answers: it was too generic, it made up a fact or source, or it ignored your course. Each problem has a fix in this lesson: outcomes (Section 2), your own sources (Section 3), and clear roles with review criteria (Section 4).</p>
+  </details>
+  <details>
+    <summary>How do you know a handout or web page works for every student?</summary>
+    <p>Many instructors are not sure, and that is normal. Section 5 gives you a short way to check open licenses and accessibility. Section 6 covers practice and feedback that help every learner.</p>
+  </details>
+
+  <h3>What you will learn</h3>
+  <p>By the end of this lesson, you will be able to:</p>
+  <ol class="obj-list">
+    <li><strong>Apply</strong> backward design by writing a measurable learning objective, defining acceptable evidence of learning, and mapping both to guided practice and an assessment.
+      <span class="obj-meta"><span class="pill">Bloom’s: Apply</span><span class="pill"><span class="sr-only">Course competency: </span>Design an instructional unit</span></span></li>
+    <li><strong>Trace</strong> an AI-generated claim to its supporting passage in a small collection of approved course materials, recording each source’s purpose and version.
+      <span class="obj-meta"><span class="pill">Bloom’s: Analyze</span><span class="pill"><span class="sr-only">Course competency: </span>Validate and approve</span></span></li>
+    <li><strong>Construct</strong> and test a reusable team prompt that assigns AI roles and specifies the learning objective, audience, permitted sources, deliverable, and review criteria.
+      <span class="obj-meta"><span class="pill">Bloom’s: Create</span><span class="pill"><span class="sr-only">Course competency: </span>Specify and iterate</span></span></li>
+    <li><strong>Evaluate</strong> a resource for open-license permission, attribution, and accessibility, including whether a graphic has clear labels, usable contrast, and a text equivalent.
+      <span class="obj-meta"><span class="pill">Bloom’s: Evaluate</span><span class="pill"><span class="sr-only">Course competency: </span>Design an instructional unit</span></span></li>
+    <li><strong>Design</strong> scaffolded practice that moves from a worked example to an independent task, uses a diagnostic question to surface a misconception, and gives explanatory feedback.
+      <span class="obj-meta"><span class="pill">Bloom’s: Create</span><span class="pill"><span class="sr-only">Course competency: </span>Design an instructional unit</span></span></li>
+  </ol>
+
+  <div class="callout mistake">
+    <p class="callout-title">Common mistake: “AI is too complicated for an average teacher to build curriculum with.”</p>
+    <p>You do not need to write code or know how a model works inside to use it well. The skills that matter most are ones you already have: knowing your subject, knowing your students, and judging quality. In this lesson you give AI directions in plain language and then check its work. Lesson 2 explains how the models work.</p>
+  </div>
+
+  <div class="callout tip">
+    <p class="callout-title">Tip: bring your own course</p>
+    <p>Every lesson adds one piece to your mini-unit. Bring one course outcome, one assignment, and one source you are allowed to share. Never enter student names, grades, or other records into an AI tool.</p>
+  </div>
+
+  <div class="done-check"><label><input type="checkbox" data-section="s1"> I finished this section<span class="sr-only"> (Section 1)</span></label></div>
+</section>
+
+<!-- ===================== SECTION 2 ===================== -->
+<section class="block" id="s2" aria-labelledby="s2-title">
+  <h2 id="s2-title">2. Start with outcomes and learning objectives</h2>
+  <p class="covers"><span>Covers:</span> <span class="pill">Objective 1</span><span class="pill"><span class="sr-only">Course competency: </span>Design an instructional unit</span></p>
+
+  <p>Marcus Bell teaches heating, ventilation, and air conditioning (HVAC). His old lesson plan opened with a slide deck on refrigerants, and its goal read: “Students will understand refrigerant safety.” When he asked an AI tool to write a quiz for it, every question was vocabulary. The tool had no way to know what “understand” should look like.</p>
+
+  <h3>Backward design: plan from the end</h3>
+  <p><strong>Backward design</strong> means you identify what students should learn, decide what evidence would show that learning, and only then plan instruction and practice. It reverses the habit of starting with the content you want to cover. The approach is widely credited to Grant Wiggins and Jay McTighe’s book <cite>Understanding by Design</cite> <span class="verify">[VERIFY edition and year]</span>.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 360 300" role="img" aria-labelledby="bd-title bd-desc">
+      <title id="bd-title">The three stages of backward design</title>
+      <desc id="bd-desc">Three stages in order from top to bottom. Stage 1, desired results: what should students be able to do? Stage 2, evidence: what would prove they can do it? Stage 3, learning plan: what practice gets them there? Stage 3 is highlighted as the stage where AI drafts fastest.</desc>
+      <defs><marker id="ah1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+      <rect class="dg-box" x="30" y="8" width="300" height="70" rx="10"/>
+      <text class="dg-lbl" x="180" y="38" text-anchor="middle">1. Desired results</text>
+      <text class="dg-sub" x="180" y="60" text-anchor="middle">What should students be able to do?</text>
+      <line class="dg-arrow" x1="180" y1="80" x2="180" y2="104" marker-end="url(#ah1)"/>
+      <rect class="dg-box" x="30" y="114" width="300" height="70" rx="10"/>
+      <text class="dg-lbl" x="180" y="144" text-anchor="middle">2. Evidence</text>
+      <text class="dg-sub" x="180" y="166" text-anchor="middle">What would prove they can do it?</text>
+      <line class="dg-arrow" x1="180" y1="186" x2="180" y2="210" marker-end="url(#ah1)"/>
+      <rect class="dg-hi" x="30" y="220" width="300" height="70" rx="10"/>
+      <text class="dg-lbl" x="180" y="250" text-anchor="middle">3. Learning plan</text>
+      <text class="dg-sub" x="180" y="272" text-anchor="middle">What practice gets them there? (AI drafts here)</text>
+    </svg>
+    <figcaption>Backward design: decide the result and the evidence before you plan, or ask AI to draft, the lessons.</figcaption>
+    <details><summary>Text description of the diagram</summary><p>Three boxes are stacked with arrows pointing down. Stage 1, desired results, asks what students should be able to do. Stage 2, evidence, asks what would prove they can do it. Stage 3, learning plan, asks what practice gets them there. Stage 3 is highlighted and labeled as the stage where AI drafts fastest.</p></details>
+  </figure>
+
+  <p>AI tools are fastest at stage 3: drafting readings, examples, and practice. That is why you set stages 1 and 2 first. If you give an AI tool only a topic, it guesses at the goal. If you give it an objective and the evidence you expect, it builds toward them.</p>
+
+  <h3>Write objectives you can observe</h3>
+  <p>A <strong>measurable learning objective</strong> names something a student does that you can see or hear. It begins with one observable verb, such as calculate, diagnose, or design. Verbs like understand, know, and appreciate describe what happens inside a student’s head, so you cannot check them directly.</p>
+  <p><strong>Bloom’s taxonomy</strong> sorts thinking into six levels, from remembering facts to creating something new. Use it to match the verb to the evidence. A multiple-choice quiz can show that students remember a term. It cannot show that they can design a maintenance plan.</p>
+
+  <div class="table-wrap" role="region" aria-labelledby="bloom-cap" tabindex="0">
+    <table>
+      <caption id="bloom-cap">Bloom’s levels, sample verbs, and evidence that can show each level</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col">Sample verbs</th><th scope="col">Evidence that can show it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Remember</th><td>identify, list, define</td><td>Quiz on terms, matching</td></tr>
+        <tr><th scope="row">Understand</th><td>explain, summarize, classify</td><td>Short written explanation</td></tr>
+        <tr><th scope="row">Apply</th><td>calculate, demonstrate, use</td><td>Worked problem, hands-on skills check</td></tr>
+        <tr><th scope="row">Analyze</th><td>troubleshoot, compare, diagnose</td><td>Case analysis with written reasoning</td></tr>
+        <tr><th scope="row">Evaluate</th><td>justify, critique, judge</td><td>Critique scored with a rubric</td></tr>
+        <tr><th scope="row">Create</th><td>design, build, compose</td><td>Original plan or product</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Curriculum mapping: make the connections visible</h3>
+  <p><strong>Curriculum mapping</strong> makes the connections among outcomes, instruction, practice, and assessment visible. Across a course, a map can show where a competency is introduced (I), reinforced (R), and assessed independently (A). A skill that is taught but never assessed is easy to spot in a table and easy to miss in a syllabus.</p>
+
+  <div class="table-wrap" role="region" aria-labelledby="map-cap" tabindex="0">
+    <table>
+      <caption id="map-cap">Sample curriculum map for part of an HVAC course (I = introduced, R = reinforced, A = assessed)</caption>
+      <thead><tr><th scope="col">Competency</th><th scope="col">Week 2</th><th scope="col">Week 4</th><th scope="col">Week 6</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Recover refrigerant safely</th><td>I</td><td>R</td><td>A</td></tr>
+        <tr><th scope="row">Calculate superheat</th><td>I</td><td>R</td><td>Not assessed (gap)</td></tr>
+        <tr><th scope="row">Diagnose a low-charge system</th><td>Not yet</td><td>I</td><td>A</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The second row shows a gap: students practice the calculation but are never assessed on it alone.</p>
+
+  <div class="worked">
+    <h3>Worked example: think like an instructional designer</h3>
+    <p>Watch how Marcus rewrites his goal, one decision at a time.</p>
+    <ol>
+      <li><strong>Find the real goal.</strong> Marcus asks what a safe technician actually does. The answer: recover refrigerant from a system without venting it, while wearing the right protective equipment.</li>
+      <li><strong>Pick one observable verb at the right level.</strong> Carrying out a procedure correctly is Apply level, so he chooses <em>demonstrate</em>.</li>
+      <li><strong>Add the condition and the standard.</strong> His objective becomes: “Given a recovery machine and a charged training unit, demonstrate refrigerant recovery that follows every step on the safety checklist.”</li>
+      <li><strong>Define the evidence, then the activity.</strong> The evidence is a hands-on skills check scored with the checklist. The activity that prepares students is a demonstration followed by guided practice. Now an AI tool has something specific to build.</li>
+    </ol>
+    <details>
+      <summary>Your turn: a welding instructor wrote “Students will know welding safety.” Rewrite it, then open this to compare.</summary>
+      <p>One strong version: “Before striking an arc, inspect a welding station and correct every hazard on the shop safety checklist.” The verbs <em>inspect</em> and <em>correct</em> are observable, the condition is clear, and the checklist sets the standard. The evidence is an instructor-observed station check.</p>
+    </details>
+  </div>
+
+  <div class="tool" id="explorer1">
+    <h3 id="e1-title">Explorer 1: Objective and alignment builder</h3>
+    <p class="task"><strong>Your task:</strong> build one objective, choose its evidence and activity, and make all three line up.</p>
+    <div class="tool-grid">
+      <div class="field">
+        <label for="e1-verb">Action verb</label>
+        <select id="e1-verb">
+          <option value="understand">understand (not observable)</option>
+          <option value="identify">identify (Remember)</option>
+          <option value="explain">explain (Understand)</option>
+          <option value="calculate">calculate (Apply)</option>
+          <option value="demonstrate">demonstrate (Apply)</option>
+          <option value="troubleshoot">troubleshoot (Analyze)</option>
+          <option value="justify">justify (Evaluate)</option>
+          <option value="design">design (Create)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="e1-topic">What students act on</label>
+        <input type="text" id="e1-topic" value="a refrigerant recovery procedure" aria-describedby="e1-topic-hint">
+        <p class="hint" id="e1-topic-hint">Type something from your own course.</p>
+      </div>
+      <div class="field">
+        <label for="e1-evidence">Evidence of learning</label>
+        <select id="e1-evidence">
+          <option value="mcq">Multiple-choice quiz</option>
+          <option value="expl">Short written explanation</option>
+          <option value="skills">Hands-on skills check</option>
+          <option value="case">Case analysis with written reasoning</option>
+          <option value="critique">Critique scored with a rubric</option>
+          <option value="project">Original plan or product</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="e1-activity">Learning activity</label>
+        <select id="e1-activity">
+          <option value="lecture">Lecture and reading</option>
+          <option value="worked">Worked example, then guided practice</option>
+          <option value="casedisc">Case discussion</option>
+          <option value="peer">Peer review with criteria</option>
+          <option value="studio">Design project with feedback checkpoints</option>
+        </select>
+      </div>
+    </div>
+    <div class="readout">
+      <p class="mini-label">Your objective</p>
+      <p class="readout-main" id="e1-obj"></p>
+      <p><strong>Bloom’s level:</strong> <span id="e1-level"></span></p>
+      <ul class="checks" id="e1-checks"></ul>
+    </div>
+    <p class="status" id="e1-status" role="status" aria-live="polite"></p>
+    <div>
+      <h4>Missions</h4>
+      <ol class="missions">
+        <li>Replace “understand” with a verb you can observe. <span class="mstate" id="e1-m1">Not done yet</span></li>
+        <li>Build a fully aligned Apply-level objective (all three checks pass). <span class="mstate" id="e1-m2">Not done yet</span></li>
+        <li>Build a fully aligned Create-level objective. <span class="mstate" id="e1-m3">Not done yet</span></li>
+      </ol>
+    </div>
+    <div class="tool-actions"><button type="button" class="btn btn-plain" id="e1-reset">Reset explorer</button></div>
+  </div>
+
+  <div class="practice" data-practice="p2"></div>
+
+  <div class="done-check"><label><input type="checkbox" data-section="s2"> I finished this section<span class="sr-only"> (Section 2)</span></label></div>
+</section>
+
+<!-- ===================== SECTION 3 ===================== -->
+<section class="block" id="s3" aria-labelledby="s3-title">
+  <h2 id="s3-title">3. Build from your course resources (RAG)</h2>
+  <p class="covers"><span>Covers:</span> <span class="pill">Objective 2</span><span class="pill"><span class="sr-only">Course competency: </span>Validate and approve</span></p>
+
+  <p>Priya Raman teaches introductory biology. She asked a general AI chatbot for a study guide on cell division, and it stated that mitosis produces four cells. Her textbook says mitosis produces two identical daughter cells; meiosis is the process that produces four. The chatbot wrote fluently, but it was not working from her course materials.</p>
+
+  <h3>What retrieval-augmented generation means</h3>
+  <p><strong>Retrieval-augmented generation (RAG)</strong> is a workflow in which a system retrieves relevant passages from a source collection and supplies them to a model as context for generating an answer. In plain terms, the tool looks up your documents first, then writes from what it found. Claude, ChatGPT, and Microsoft Copilot each let you add files to a project or chat so the tool can draw on them <span class="verify">[VERIFY current feature names and which versions your college licenses]</span>.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 360 380" role="img" aria-labelledby="rag-title rag-desc">
+      <title id="rag-title">A source-grounded workflow in five steps</title>
+      <desc id="rag-desc">Five steps from top to bottom. One, your approved sources. Two, the tool retrieves matching passages. Three, the model writes a draft. Four, the draft cites the passages it used. Five, you check each claim against its passage. Step five is highlighted.</desc>
+      <defs><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+      <rect class="dg-box" x="30" y="6" width="300" height="54" rx="10"/>
+      <text class="dg-lbl" x="180" y="39" text-anchor="middle">1. Your approved sources</text>
+      <line class="dg-arrow" x1="180" y1="62" x2="180" y2="80" marker-end="url(#ah2)"/>
+      <rect class="dg-box" x="30" y="88" width="300" height="54" rx="10"/>
+      <text class="dg-lbl" x="180" y="121" text-anchor="middle">2. Retrieve matching passages</text>
+      <line class="dg-arrow" x1="180" y1="144" x2="180" y2="162" marker-end="url(#ah2)"/>
+      <rect class="dg-box" x="30" y="170" width="300" height="54" rx="10"/>
+      <text class="dg-lbl" x="180" y="203" text-anchor="middle">3. Model writes a draft</text>
+      <line class="dg-arrow" x1="180" y1="226" x2="180" y2="244" marker-end="url(#ah2)"/>
+      <rect class="dg-box" x="30" y="252" width="300" height="54" rx="10"/>
+      <text class="dg-lbl" x="180" y="285" text-anchor="middle">4. Draft cites the passages</text>
+      <line class="dg-arrow" x1="180" y1="308" x2="180" y2="316" marker-end="url(#ah2)"/>
+      <rect class="dg-hi" x="30" y="322" width="300" height="54" rx="10"/>
+      <text class="dg-lbl" x="180" y="355" text-anchor="middle">5. You check each claim</text>
+    </svg>
+    <figcaption>Retrieval helps the tool find your sources. You still check the result.</figcaption>
+    <details><summary>Text description of the diagram</summary><p>Five boxes are stacked with arrows pointing down. Step 1 is your approved sources. Step 2 is retrieving the passages that match the request. Step 3 is the model writing a draft. Step 4 is the draft citing the passages it used. Step 5, highlighted, is you checking each claim against its passage.</p></details>
+  </figure>
+
+  <p><strong>Source grounding</strong> means connecting a generated claim to evidence in an approved source. RAG helps, but it does not do the checking for you. A tool can retrieve the right page and still misread it. Check that the cited passage actually supports the claim, and flag any gaps or conflicting evidence.</p>
+
+  <h3>Start with a source log</h3>
+  <p>Before you upload anything, build a small approved collection and record what each item is for. A source log takes a few minutes and saves hours later. It tells the AI team what it may use, and it tells you which version a claim came from.</p>
+  <div class="table-wrap" role="region" aria-labelledby="log-cap" tabindex="0">
+    <table>
+      <caption id="log-cap">Sample source log for an introductory biology unit (example entries)</caption>
+      <thead><tr><th scope="col">Source</th><th scope="col">Purpose</th><th scope="col">Version</th><th scope="col">Permission</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Open textbook, Chapter 10</th><td>Main explanation of mitosis and meiosis</td><td>2nd edition</td><td>CC BY 4.0</td></tr>
+        <tr><th scope="row">Lab 4 handout</th><td>Microscope procedure</td><td>Version 3, August 2026</td><td>Instructor’s own work</td></tr>
+        <tr><th scope="row">Department glossary</th><td>Required term definitions</td><td>Fall 2026</td><td>Shared within the department</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <p class="callout-title">Tip: no file retrieval? Paste the passage.</p>
+    <p>If your tool cannot search your files, paste the passage into your prompt and tell the tool to use only that text. This is called source-grounded prompting, and it works in any chat tool. Check which tools your college approves before you upload course files, and never upload student records.</p>
+  </div>
+
+  <div class="worked">
+    <h3>Worked example: trace one claim</h3>
+    <dl class="gfsc">
+      <dt>Given</dt><dd>An AI-drafted study guide says: “Mitosis produces two genetically identical daughter cells.” It cites “Textbook, Chapter 10.”</dd>
+      <dt>Find</dt><dd>Whether the approved source supports the claim.</dd>
+      <dt>Solution</dt>
+      <dd>
+        <ol>
+          <li>Open the cited source from your log, not a copy found online.</li>
+          <li>Find the passage. Section 10.2 (example passage) states that mitosis results in two daughter cells with the same chromosomes as the parent cell.</li>
+          <li>Compare the claim to the passage piece by piece. The number of cells (two) matches, and “genetically identical” matches “the same chromosomes.”</li>
+          <li>Record the result in your log: supported, Section 10.2.</li>
+        </ol>
+      </dd>
+      <dt>Check</dt><dd>Ask: does the passage say this, or only something close to it? Here it says it directly, so the claim is supported. If the passage described only meiosis, you would flag the claim even though a citation exists.</dd>
+    </dl>
+  </div>
+
+  <div class="callout mistake">
+    <p class="callout-title">Common mistake: “It has a citation, so it must be right.”</p>
+    <p>AI tools can attach a real source to a claim that the source does not make. Always read the passage. Lesson 4 turns this check into a full review workflow.</p>
+  </div>
+
+  <div class="practice" data-practice="p3"></div>
+
+  <div class="done-check"><label><input type="checkbox" data-section="s3"> I finished this section<span class="sr-only"> (Section 3)</span></label></div>
+</section>
+
+<!-- ===================== SECTION 4 ===================== -->
+<section class="block" id="s4" aria-labelledby="s4-title">
+  <h2 id="s4-title">4. Build your AI development team</h2>
+  <p class="covers"><span>Covers:</span> <span class="pill">Objective 3</span><span class="pill"><span class="sr-only">Course competency: </span>Specify and iterate</span></p>
+
+  <p>Luis Ortega teaches business writing. His first prompt was one line: “Make a quiz about memos.” He got ten generic questions, two with no correct answer, and no feedback. His second prompt asked the AI to work as a team, with each role responsible for one kind of quality. The second quiz matched his objective, used his textbook’s memo format, and explained every answer.</p>
+
+  <h3>Five roles, five kinds of quality</h3>
+  <p>Real course development teams split the work because no one person catches everything. You can ask an AI tool to take on the same roles in one prompt. Naming each role, and what it owns, tells the tool what to check before it hands you a draft.</p>
+
+  <div class="table-wrap" role="region" aria-labelledby="team-cap" tabindex="0">
+    <table>
+      <caption id="team-cap">The AI development team: what each role owns and checks</caption>
+      <thead><tr><th scope="col">Role</th><th scope="col">Owns</th><th scope="col">Checks before handing off</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Subject matter expert (SME)</th><td>Accuracy and real-world relevance</td><td>Facts match approved sources; examples fit the field</td></tr>
+        <tr><th scope="row">Instructional designer</th><td>Objectives, alignment, practice, and feedback</td><td>Every objective has practice and an assessment item</td></tr>
+        <tr><th scope="row">Accessibility specialist</th><td>Conformance with WCAG 2.2 Level AA</td><td>Headings, alternative text, contrast, keyboard use</td></tr>
+        <tr><th scope="row">Web developer</th><td>Clean, self-contained HTML, CSS, and JavaScript</td><td>The page works, uses standard controls, and shows no errors</td></tr>
+        <tr><th scope="row">Editor</th><td>Plain language, consistency, and links</td><td>Reading level, defined terms, working links</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>WCAG stands for the Web Content Accessibility Guidelines. HTML, CSS, and JavaScript are the languages that build web pages. You do not need to write them; that is the web developer role’s job.</p>
+
+  <h3>Meta-prompting: let a tool help write the prompt</h3>
+  <p>A <strong>meta-prompting tool</strong> is a guided conversation or form that asks you for design requirements and uses your answers to generate a reusable prompt for creating or reviewing instructional materials. Instead of writing a long prompt from scratch, you answer questions such as “Who is the audience?” and “Which sources are allowed?” The <a href="index.html">Course home page</a> includes one: the content development prompt builder. Lesson 3 goes deeper on prompt writing.</p>
+
+  <div class="worked">
+    <h3>Worked example: the prompt behind this page</h3>
+    <p>This lesson page was drafted from a team prompt and then reviewed by an instructor. Here is a shortened version.</p>
+<pre class="prompt-sample">&lt;role&gt; Act as a course development team: a subject matter expert, an instructional designer, an accessibility specialist, a web developer, and an editor. &lt;/role&gt;
+&lt;objective&gt; Five lesson objectives, each with one observable verb. &lt;/objective&gt;
+&lt;audience&gt; College and high school faculty with no prior AI course. &lt;/audience&gt;
+&lt;sources&gt; Use only the approved definitions provided. Mark anything uncertain for review. &lt;/sources&gt;
+&lt;deliverable&gt; One self-contained, accessible HTML lesson page. &lt;/deliverable&gt;
+&lt;review&gt; WCAG 2.2 AA, a grade 8 to 10 reading level, and explanatory feedback on every question. &lt;/review&gt;</pre>
+    <p>Read in plain language, each tag in angle brackets simply labels one part of the request: the team, the goal, the readers, the allowed evidence, the product, and how it will be judged. The tags are not code you must learn. They just help the tool keep the parts separate.</p>
+  </div>
+
+  <div class="tool" id="explorer2">
+    <h3 id="e2-title">Explorer 2: Team prompt builder</h3>
+    <p class="task"><strong>Your task:</strong> build a complete team prompt for one deliverable, then test what happens when you remove a part.</p>
+    <div class="tool-grid">
+      <fieldset>
+        <legend>Team roles</legend>
+        <div class="choice"><input type="checkbox" id="e2-r-sme" value="sme" checked><label for="e2-r-sme">Subject matter expert</label></div>
+        <div class="choice"><input type="checkbox" id="e2-r-id" value="id" checked><label for="e2-r-id">Instructional designer</label></div>
+        <div class="choice"><input type="checkbox" id="e2-r-access" value="access" checked><label for="e2-r-access">Accessibility specialist</label></div>
+        <div class="choice"><input type="checkbox" id="e2-r-dev" value="dev" checked><label for="e2-r-dev">Web developer</label></div>
+        <div class="choice"><input type="checkbox" id="e2-r-editor" value="editor" checked><label for="e2-r-editor">Editor</label></div>
+      </fieldset>
+      <div style="display:grid;gap:1rem">
+        <div class="field">
+          <label for="e2-obj">Learning objective</label>
+          <input type="text" id="e2-obj" aria-describedby="e2-obj-hint">
+          <p class="hint" id="e2-obj-hint">Example: Given a draft memo, revise it to follow the department memo format.</p>
+        </div>
+        <div class="field">
+          <label for="e2-aud">Audience</label>
+          <select id="e2-aud">
+            <option value="">Choose an audience</option>
+            <option>First-year college students</option>
+            <option>High school dual-credit students</option>
+            <option>Adult career changers</option>
+            <option>Apprentices in a trade program</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="e2-src">Permitted sources</label>
+          <input type="text" id="e2-src" aria-describedby="e2-src-hint">
+          <p class="hint" id="e2-src-hint">Example: Chapter 6 of our open textbook (CC BY 4.0) and my memo template.</p>
+        </div>
+        <div class="field">
+          <label for="e2-del">Deliverable</label>
+          <select id="e2-del">
+            <option>Practice quiz with explanatory feedback</option>
+            <option>Lesson page</option>
+            <option>Lab handout</option>
+            <option>Flip-card glossary</option>
+          </select>
+        </div>
+      </div>
+      <fieldset>
+        <legend>Review criteria</legend>
+        <div class="choice"><input type="checkbox" id="e2-c-acc" value="Accuracy against the permitted sources"><label for="e2-c-acc">Accuracy against the permitted sources</label></div>
+        <div class="choice"><input type="checkbox" id="e2-c-wcag" value="WCAG 2.2 Level AA accessibility"><label for="e2-c-wcag">WCAG 2.2 Level AA accessibility</label></div>
+        <div class="choice"><input type="checkbox" id="e2-c-read" value="Reading level of grades 8 to 10"><label for="e2-c-read">Reading level of grades 8 to 10</label></div>
+        <div class="choice"><input type="checkbox" id="e2-c-fb" value="Explanatory feedback for every answer"><label for="e2-c-fb">Explanatory feedback for every answer</label></div>
+        <div class="choice"><input type="checkbox" id="e2-c-lic" value="Open license and attribution recorded"><label for="e2-c-lic">Open license and attribution recorded</label></div>
+      </fieldset>
+    </div>
+    <div class="readout">
+      <p><strong>Required elements:</strong> <span id="e2-count"></span></p>
+      <ul class="checks" id="e2-checks"></ul>
+    </div>
+    <div class="field">
+      <label for="e2-out">Your prompt (read only; copy it into your AI tool)</label>
+      <textarea id="e2-out" readonly spellcheck="false"></textarea>
+    </div>
+    <p class="status" id="e2-status" role="status" aria-live="polite"></p>
+    <div>
+      <h4>Missions</h4>
+      <ol class="missions">
+        <li>Build a prompt with all 5 required elements. <span class="mstate" id="e2-m1">Not done yet</span></li>
+        <li>With a complete prompt, uncheck the accessibility specialist and read which checks are lost. <span class="mstate" id="e2-m2">Not done yet</span></li>
+        <li>After mission 1, clear the permitted sources and read the warning. <span class="mstate" id="e2-m3">Not done yet</span></li>
+      </ol>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="e2-copy">Copy prompt</button>
+      <button type="button" class="btn btn-plain" id="e2-reset">Reset explorer</button>
+    </div>
+  </div>
+
+  <div class="practice" data-practice="p4"></div>
+
+  <div class="done-check"><label><input type="checkbox" data-section="s4"> I finished this section<span class="sr-only"> (Section 4)</span></label></div>
+</section>
+
+<!-- ===================== SECTION 5 ===================== -->
+<section class="block" id="s5" aria-labelledby="s5-title">
+  <h2 id="s5-title">5. Make it open and accessible</h2>
+  <p class="covers"><span>Covers:</span> <span class="pill">Objective 4</span><span class="pill"><span class="sr-only">Course competency: </span>Design an instructional unit</span><span class="pill">Standards: Creative Commons licenses, UDL, WCAG 2.2 AA</span></p>
+
+  <p>Grace Kim teaches first-year English. She found a strong open textbook chapter on building arguments and wanted to adapt it: shorten the reading, add local examples, and post it for her students. Before she changed a word, she checked two things. Was she allowed to adapt it, and could every student use it?</p>
+
+  <h3>Open educational resources (OER)</h3>
+  <p><strong>Open educational resources (OER)</strong> are teaching, learning, or research materials in the public domain or under an open license that permits reuse, adaptation, and redistribution. This wording follows UNESCO’s widely used definition <span class="verify">[VERIFY]</span>. Many educators sum up the permissions as the 5Rs: retain, reuse, revise, remix, and redistribute <span class="verify">[VERIFY: attributed to David Wiley]</span>.</p>
+  <p>Most OER use a <strong>Creative Commons license</strong>, a free, standard license that tells you what you may do with a work. Each license combines a few conditions. Check the license and record the attribution before you adapt anything, including material an AI tool helps you find.</p>
+
+  <div class="table-wrap" role="region" aria-labelledby="cc-cap" tabindex="0">
+    <table>
+      <caption id="cc-cap">Common Creative Commons licenses and what they allow <span class="verify">[VERIFY against current Creative Commons terms]</span></caption>
+      <thead><tr><th scope="col">License</th><th scope="col">Share adapted versions?</th><th scope="col">Commercial use?</th><th scope="col">What you must do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">CC0 (public domain dedication)</th><td>Yes</td><td>Yes</td><td>Nothing required; attribution is still good practice</td></tr>
+        <tr><th scope="row">CC BY</th><td>Yes</td><td>Yes</td><td>Give attribution</td></tr>
+        <tr><th scope="row">CC BY-SA</th><td>Yes</td><td>Yes</td><td>Attribute; share adaptations under the same license</td></tr>
+        <tr><th scope="row">CC BY-NC</th><td>Yes</td><td>No</td><td>Attribute; noncommercial use only</td></tr>
+        <tr><th scope="row">CC BY-NC-SA</th><td>Yes</td><td>No</td><td>Attribute; noncommercial; same license</td></tr>
+        <tr><th scope="row">CC BY-ND</th><td>No</td><td>Yes</td><td>Attribute; share only unchanged copies</td></tr>
+        <tr><th scope="row">CC BY-NC-ND</th><td>No</td><td>No</td><td>Attribute; unchanged copies only; noncommercial</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In the license names, BY means attribution, SA means ShareAlike, NC means NonCommercial, and ND means NoDerivatives. A common pattern for attribution is TASL: Title, Author, Source, License <span class="verify">[VERIFY]</span>. Example (fictional): “Building an Argument” by Jordan Lee, from <cite>Open Composition</cite>, licensed CC BY 4.0. Adapted by Grace Kim: shortened, with new examples.</p>
+
+  <h3>Universal Design for Learning (UDL)</h3>
+  <p><strong>Universal Design for Learning (UDL)</strong> means designing for learner variability through multiple means of engagement, representation, and action and expression. CAST publishes the UDL Guidelines; version 3.0 was released in 2024 <span class="verify">[VERIFY]</span>. You plan options from the start instead of adding fixes for one student later.</p>
+  <p>The key is to remove barriers without changing what you measure. If the objective is interpreting a rule and reading a chart is optional, offer an equivalent table alongside the chart. If the objective is reading a chart, the chart stays, and you make the chart itself accessible.</p>
+
+  <h3>Accessibility and accessible graphics</h3>
+  <p>Web accessibility means people with disabilities can perceive, operate, and understand your materials. The standard is WCAG; this course builds to WCAG 2.2 Level AA <span class="verify">[VERIFY]</span>. A U.S. Department of Justice rule under Title II of the Americans with Disabilities Act (ADA) requires public colleges to meet WCAG 2.1 Level AA for web content, with compliance dates based on the size of the government entity <span class="verify">[VERIFY current dates]</span>.</p>
+  <p>An <strong>accessible graphic</strong> is a visual whose essential information is available both to learners who use it visually and to those who need a text equivalent. Simple images need short alternative text. Complex charts or diagrams may need a short identification plus a nearby description or data table, as W3C guidance on complex images explains <span class="verify">[VERIFY]</span>.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 360 420" role="img" aria-labelledby="chart-title chart-desc">
+      <title id="chart-title">The same chart before and after an accessibility fix</title>
+      <desc id="chart-desc">Top, labeled Before: three bars in three different colors with a color-key legend, no values, and no axis title. Bottom, labeled After: the same three bars in one color, each labeled directly with its section name and value: Section A 72, Section B 85, Section C 64, with the axis title Average quiz score in percent.</desc>
+      <text class="dg-lbl" x="10" y="22">Before</text>
+      <line class="dg-axis" x1="40" y1="160" x2="330" y2="160"/>
+      <rect class="dg-c1" x="70" y="73.6" width="60" height="86.4"/>
+      <rect class="dg-c2" x="160" y="58" width="60" height="102"/>
+      <rect class="dg-c3" x="250" y="83.2" width="60" height="76.8"/>
+      <rect class="dg-c1" x="60" y="176" width="14" height="14"/><text class="dg-sub" x="80" y="188">A</text>
+      <rect class="dg-c2" x="150" y="176" width="14" height="14"/><text class="dg-sub" x="170" y="188">B</text>
+      <rect class="dg-c3" x="240" y="176" width="14" height="14"/><text class="dg-sub" x="260" y="188">C</text>
+      <line class="dg-axis" x1="10" y1="206" x2="350" y2="206" stroke-dasharray="4 5"/>
+      <text class="dg-lbl" x="10" y="232">After</text>
+      <text class="dg-sub" x="180" y="232" text-anchor="middle">Average quiz score (%)</text>
+      <line class="dg-axis" x1="40" y1="384" x2="330" y2="384"/>
+      <rect class="dg-bar" x="70" y="297.6" width="60" height="86.4"/>
+      <rect class="dg-bar" x="160" y="282" width="60" height="102"/>
+      <rect class="dg-bar" x="250" y="307.2" width="60" height="76.8"/>
+      <text class="dg-lbl" x="100" y="290" text-anchor="middle">72</text>
+      <text class="dg-lbl" x="190" y="274" text-anchor="middle">85</text>
+      <text class="dg-lbl" x="280" y="299" text-anchor="middle">64</text>
+      <text class="dg-sub" x="100" y="404" text-anchor="middle">Section A</text>
+      <text class="dg-sub" x="190" y="404" text-anchor="middle">Section B</text>
+      <text class="dg-sub" x="280" y="404" text-anchor="middle">Section C</text>
+    </svg>
+    <figcaption>Before: meaning depends on matching colors to a key. After: direct labels and values carry the meaning in text.</figcaption>
+    <details><summary>Text description of the diagram</summary><p>The top chart, labeled Before, shows three bars in three colors. A small color key below matches each color to A, B, or C. There are no values and no axis title, so a reader must match colors to find which bar is which and must guess the numbers. The bottom chart, labeled After, shows the same three bars in one color. Each bar has its section name below it and its value above it, and the chart has the title “Average quiz score (%).” The values are in the table that follows.</p></details>
+  </figure>
+  <div class="table-wrap" role="region" aria-labelledby="quiz-cap" tabindex="0">
+    <table>
+      <caption id="quiz-cap">Data for the chart: average quiz score by section (example data)</caption>
+      <thead><tr><th scope="col">Section</th><th scope="col">Average quiz score (%)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Section A</th><td>72</td></tr>
+        <tr><th scope="row">Section B</th><td>85</td></tr>
+        <tr><th scope="row">Section C</th><td>64</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="worked">
+    <h3>Worked example: evaluate an OER before you adapt it</h3>
+    <p>Here is Grace’s reasoning, step by step.</p>
+    <ol>
+      <li><strong>Fit.</strong> Her objective is “evaluate the evidence in an argument.” The chapter covers claims, evidence, and reasoning, so it fits. She will cut the section on formal logic.</li>
+      <li><strong>Permission.</strong> The chapter is licensed CC BY 4.0. That allows revising and sharing, as long as she gives attribution.</li>
+      <li><strong>Attribution.</strong> She writes a TASL statement and notes what she changed.</li>
+      <li><strong>Accessibility.</strong> Two diagrams have no text equivalent, and one table is a picture of a table. She adds descriptions and rebuilds the table as real text.</li>
+      <li><strong>Document.</strong> She records the decision in her source log: use, adapt, and attribute.</li>
+    </ol>
+    <details>
+      <summary>Your turn: a nursing infographic is licensed CC BY-ND. You want to translate its labels into Spanish and post it in your course. Can you? Decide, then open this.</summary>
+      <p>Not under the license. A translation is an adaptation, and ND (NoDerivatives) does not allow sharing adapted versions. You can share the original unchanged with attribution, ask the rights holder for permission, or find a resource whose license allows adaptation.</p>
+    </details>
+  </div>
+
+  <div class="practice" data-practice="p5"></div>
+
+  <div class="done-check"><label><input type="checkbox" data-section="s5"> I finished this section<span class="sr-only"> (Section 5)</span></label></div>
+</section>
+
+<!-- ===================== SECTION 6 ===================== -->
+<section class="block" id="s6" aria-labelledby="s6-title">
+  <h2 id="s6-title">6. Make it interactive, engaging, and trackable</h2>
+  <p class="covers"><span>Covers:</span> <span class="pill">Objective 5</span><span class="pill"><span class="sr-only">Course competency: </span>Design an instructional unit</span></p>
+
+  <p>Amina Yusuf teaches developmental math. Her online fractions unit was a long page of reading and a quiz that said only “Correct” or “Incorrect.” Students finished it but kept making the same errors on the exam. She rebuilt it around three ideas: scaffolded practice, questions that reveal thinking, and feedback that teaches.</p>
+
+  <h3>Scaffold the practice</h3>
+  <p><strong>Scaffolding</strong> is temporary support that helps students tackle a task they are learning to do independently. Examples include a worked example, a partially completed task, or a targeted hint. The support fades as skill grows, and that fading is the point. Students should finish the sequence doing the task alone.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 360 250" role="img" aria-labelledby="sc-title sc-desc">
+      <title id="sc-title">Scaffolding fades from high support to independence</title>
+      <desc id="sc-desc">Three bars from left to right show the amount of support. Worked example has high support, the tallest bar. Guided practice has some support, a medium bar. Independent task has little support, the shortest bar.</desc>
+      <line class="dg-axis" x1="20" y1="190" x2="340" y2="190"/>
+      <rect class="dg-bar" x="40" y="40" width="80" height="150"/>
+      <rect class="dg-bar" x="140" y="95" width="80" height="95"/>
+      <rect class="dg-bar" x="240" y="150" width="80" height="40"/>
+      <text class="dg-sub" x="80" y="30" text-anchor="middle">High support</text>
+      <text class="dg-sub" x="180" y="85" text-anchor="middle">Some support</text>
+      <text class="dg-sub" x="280" y="140" text-anchor="middle">Little support</text>
+      <text class="dg-lbl" x="80" y="214" text-anchor="middle">Worked</text>
+      <text class="dg-lbl" x="80" y="234" text-anchor="middle">example</text>
+      <text class="dg-lbl" x="180" y="214" text-anchor="middle">Guided</text>
+      <text class="dg-lbl" x="180" y="234" text-anchor="middle">practice</text>
+      <text class="dg-lbl" x="280" y="214" text-anchor="middle">Independent</text>
+      <text class="dg-lbl" x="280" y="234" text-anchor="middle">task</text>
+    </svg>
+    <figcaption>Support starts high and fades so students finish working alone.</figcaption>
+    <details><summary>Text description of the diagram</summary><p>Three bars, left to right, show how much support students get. The worked example bar is tallest and labeled high support. The guided practice bar is medium height and labeled some support. The independent task bar is shortest and labeled little support.</p></details>
+  </figure>
+
+  <h3>Ask questions that reveal misconceptions</h3>
+  <p>A <strong>misconception</strong> is an incorrect underlying idea that leads to a predictable error. A diagnostic question is built so that each wrong answer points to a specific misconception. When students explain their reasoning, you can tell a misconception from a simple slip.</p>
+  <p>Here is a classic example. Asked to add 1/2 + 1/3, many students answer 2/5. The correct work, written as text, is 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Read aloud, that is “one half plus one third equals three sixths plus two sixths, which equals five sixths.” The answer 2/5 comes from adding the tops and the bottoms separately. It reveals the idea that fractions add like whole numbers.</p>
+
+  <h3>Give feedback that explains</h3>
+  <p><strong>Explanatory feedback</strong> shows why an answer or approach works, identifies the reasoning error when relevant, and gives the learner an actionable next step. “Incorrect” tells students that something went wrong. Explanatory feedback tells them what, why, and what to do next.</p>
+  <div class="table-wrap" role="region" aria-labelledby="fb-cap" tabindex="0">
+    <table>
+      <caption id="fb-cap">Two kinds of feedback on the answer 2/5</caption>
+      <thead><tr><th scope="col">Feedback type</th><th scope="col">Example</th><th scope="col">What the student learns</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Verdict only</th><td>“✗ Incorrect. The answer is 5/6.”</td><td>That they were wrong, but not why</td></tr>
+        <tr><th scope="row">Explanatory</th><td>“✗ Not quite. You added the numerators and the denominators. Fractions need a common denominator first: 1/2 = 3/6 and 1/3 = 2/6. Next step: add 3/6 + 2/6.”</td><td>The error, the reason, and the next step</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Make it visually appealing and engaging</h3>
+  <p>Good design helps people learn; decoration does not. Use one idea per chunk, short headings, and plenty of white space. Choose visuals that teach, such as a labeled diagram, over stock photos. Keep colors, buttons, and layout the same on every page so students spend their attention on content.</p>
+  <p>Engagement comes from doing. Practice questions, explorers, and sorting tasks ask students to make decisions and see results. Each one should start with a clear task, give feedback in words, and allow unlimited retries.</p>
+
+  <h3>Save work and track progress</h3>
+  <p>Students rarely finish a lesson in one sitting. This page saves your progress in your browser using a feature called local storage. Check “I finished this section” at the end of each section, and the roadmap shows how far you have come. Your explorer and practice-activity choices are saved too.</p>
+  <div class="callout tip">
+    <p class="callout-title">Tip: know the limits of local storage</p>
+    <p>Local storage keeps data only in this browser on this device. It sends nothing to your instructor, and the browser can clear it. Use it for convenience, never for grades or student records.</p>
+  </div>
+
+  <h3>Keep it modular and scalable</h3>
+  <p>A modular page is built from parts you can reuse. On this page, the glossary terms, practice questions, and self-check questions are stored as lists that one piece of code turns into cards and quizzes. To add a question, you add one item to a list. Every lesson in this course shares the same template, so a design fix made once can be copied everywhere.</p>
+
+  <div class="worked">
+    <h3>Worked example: write a diagnostic question</h3>
+    <ol>
+      <li><strong>Choose one objective.</strong> Amina picks “add fractions with unlike denominators.”</li>
+      <li><strong>List the predictable errors.</strong> From experience she knows two: adding across (2/5), and changing the denominators without changing the numerators (1/6 + 1/6 = 2/6).</li>
+      <li><strong>Turn each error into an answer choice.</strong> Her choices are 2/5, 2/6, and the correct 5/6.</li>
+      <li><strong>Write feedback for every choice.</strong> Each message names the error and gives a next step.</li>
+      <li><strong>Scale it with AI, then check.</strong> She asks her AI team to draft more items in the same pattern, then checks each one herself.</li>
+    </ol>
+  </div>
+
+  <div class="practice" data-practice="p6"></div>
+
+  <div class="done-check"><label><input type="checkbox" data-section="s6"> I finished this section<span class="sr-only"> (Section 6)</span></label></div>
+</section>
+
+<!-- ===================== SECTION 7 ===================== -->
+<section class="block" id="s7" aria-labelledby="s7-title">
+  <h2 id="s7-title">7. Practice activity: Design review triage</h2>
+  <p class="covers"><span>Covers:</span> <span class="pill">Objective 3</span><span class="pill"><span class="sr-only">Course competency: </span>Specify and iterate</span></p>
+  <p>Ravi Patel teaches automotive technology. He used AI to draft a brakes lesson and asks you to review it before students see it. You find the eight problems below. Each one should have been caught by one role on the team.</p>
+  <div class="tool" id="triage">
+    <p class="task"><strong>Your task:</strong> for each problem, choose the team role that should have caught it, then select Check my choices.</p>
+    <ol class="triage" id="triage-list"></ol>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="triage-check">Check my choices</button>
+      <button type="button" class="btn btn-plain" id="triage-reset">Reset activity</button>
+    </div>
+    <p class="status" id="triage-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="done-check"><label><input type="checkbox" data-section="s7"> I finished this section<span class="sr-only"> (Section 7)</span></label></div>
+</section>
+
+<!-- ===================== SECTION 8 ===================== -->
+<section class="block" id="s8" aria-labelledby="s8-title">
+  <h2 id="s8-title">8. Key terms</h2>
+  <p class="task"><strong>Your task:</strong> read each term and say its definition to yourself. Then select the card to check your answer.</p>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-secondary" id="gloss-all" aria-pressed="false">Show all definitions</button>
+  </div>
+  <p class="status sr-only" id="gloss-status" role="status" aria-live="polite"></p>
+  <ul class="flip-grid" id="gloss-grid"></ul>
+  <div class="done-check"><label><input type="checkbox" data-section="s8"> I finished this section<span class="sr-only"> (Section 8)</span></label></div>
+</section>
+
+<!-- ===================== SECTION 9 ===================== -->
+<section class="block" id="s9" aria-labelledby="s9-title">
+  <h2 id="s9-title">9. Check your understanding</h2>
+  <p class="task"><strong>Your task:</strong> answer all 10 questions, then select Check my answers.</p>
+  <div class="callout tip">
+    <p class="callout-title">This self-check does not count toward your grade.</p>
+    <p>It is untimed, and you can retry as many times as you like. After you check, each question explains why the right answer is right and why each other choice is wrong.</p>
+  </div>
+  <form id="quiz" class="quiz" novalidate>
+    <div id="quiz-items" class="quiz"></div>
+    <div class="tool-actions">
+      <button type="submit" class="btn btn-primary">Check my answers</button>
+      <button type="button" class="btn btn-plain" id="quiz-clear">Clear and try again</button>
+    </div>
+    <p class="status score" id="quiz-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="done-check"><label><input type="checkbox" data-section="s9"> I finished this section<span class="sr-only"> (Section 9)</span></label></div>
+</section>
+
+<!-- ===================== NEXT STEPS ===================== -->
+<section class="block" id="next-steps" aria-labelledby="next-title">
+  <h2 id="next-title">Next steps</h2>
+  <p>Complete the activity, then the lab, before you move on to Lesson 2.</p>
+  <ul class="card-grid">
+    <li><article class="card d1" aria-labelledby="nx-act">
+      <div class="card-top"><span class="type-label type-activity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg>Activity 1</span></div>
+      <h3 id="nx-act"><span class="sr-only">Activity 1: </span>Predictive or generative? Scenario sorter</h3>
+      <p>Sort classroom examples by what the system does, classify, predict, or generate, and get an explanation for each choice.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="activity01.html">Open activity<span class="sr-only"> 1: Predictive or generative? Scenario sorter</span></a></div>
+    </article></li>
+    <li><article class="card d1" aria-labelledby="nx-lab">
+      <div class="card-top"><span class="type-label type-lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"></use></svg>Lab 1</span></div>
+      <h3 id="nx-lab"><span class="sr-only">Lab 1: </span>Map an AI use case for your course</h3>
+      <p>Map one course outcome to a teaching task, permitted input, likely benefit, plausible failure, and a named human checkpoint.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lab01.html">Open lab<span class="sr-only"> 1: Map an AI use case for your course</span></a></div>
+    </article></li>
+    <li><article class="card d1" aria-labelledby="nx-les">
+      <div class="card-top"><span class="num-badge" aria-hidden="true">2</span><span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 2</span></div>
+      <h3 id="nx-les"><span class="sr-only">Lesson 2: </span>Using Large Language Models</h3>
+      <p>Follow how a large language model breaks text into tokens and predicts the next one, then compare AI assistants on the same task.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lesson02.html">Open lesson<span class="sr-only"> 2: Using Large Language Models</span></a></div>
+    </article></li>
+  </ul>
+  <p style="margin-top:1.25rem"><a href="index.html">Return to Course home</a></p>
+
+  <h3>Sources named in this lesson</h3>
+  <p>Your instructor should confirm each source and its current version before you publish materials based on it.</p>
+  <ul>
+    <li>Wiggins, G., and McTighe, J. <cite>Understanding by Design</cite>. <span class="verify">[VERIFY edition and year]</span></li>
+    <li>UNESCO. Recommendation on Open Educational Resources (OER). <span class="verify">[VERIFY year and wording]</span></li>
+    <li>Creative Commons. License descriptions and attribution best practices. <span class="verify">[VERIFY]</span></li>
+    <li>CAST. Universal Design for Learning Guidelines, version 3.0. <span class="verify">[VERIFY]</span></li>
+    <li>W3C. Web Content Accessibility Guidelines (WCAG) 2.2, and the Web Accessibility Initiative tutorial on complex images. <span class="verify">[VERIFY]</span></li>
+    <li>U.S. Department of Justice. ADA Title II rule on web and mobile app accessibility. <span class="verify">[VERIFY compliance dates]</span></li>
+    <li>IBM. Explanation of retrieval-augmented generation. <span class="verify">[VERIFY]</span></li>
+  </ul>
+</section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>AI-101: AI Fundamentals for Educators, Lesson 5 of 8</strong></p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+    </div>
+    <div>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
+  function lsJSON(k){ var s = lsGet(k); if (!s) return null; try { return JSON.parse(s); } catch(e) { return null; } }
+  function debounce(fn, ms){ var t; return function(){ clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+  /* ---------- Theme toggle (same behavior and key as the launch page) ---------- */
+  var toggle = $('theme-toggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(mq && mq.matches);
+  }
+  function syncToggle(){ toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+  toggle.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    lsSet('ai101-theme', next);
+    syncToggle();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
+  syncToggle();
+
+  /* ---------- Saved work ---------- */
+  var WKEY = 'ai101-lesson01-work';
+  var work = lsJSON(WKEY) || {};
+  function saveWork(){ lsSet(WKEY, JSON.stringify(work)); }
+
+  /* ---------- Section progress ---------- */
+  var PKEY = 'ai101-lesson01-progress';
+  var SECTIONS = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
+  var done = lsJSON(PKEY);
+  if (!Array.isArray(done)) done = [];
+  var checks = document.querySelectorAll('.done-check input[data-section]');
+  function renderProgress(){
+    var n = 0;
+    SECTIONS.forEach(function(id){
+      var isDone = done.indexOf(id) !== -1;
+      if (isDone) n++;
+      var mark = document.querySelector('.rm-state[data-for="' + id + '"]');
+      if (mark) mark.innerHTML = isDone ? '<span aria-hidden="true">✓</span><span class="sr-only"> (done)</span>' : '';
+    });
+    $('progress-fill').style.width = Math.round(n / SECTIONS.length * 100) + '%';
+    $('progress-text').textContent = n + ' of ' + SECTIONS.length + ' sections done';
+  }
+  Array.prototype.forEach.call(checks, function(cb){
+    var id = cb.getAttribute('data-section');
+    cb.checked = done.indexOf(id) !== -1;
+    cb.addEventListener('change', function(){
+      var i = done.indexOf(id);
+      if (cb.checked && i === -1) done.push(id);
+      if (!cb.checked && i !== -1) done.splice(i, 1);
+      lsSet(PKEY, JSON.stringify(done));
+      renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Section practice questions (one per core section) ---------- */
+  var PRACTICE = {
+    p2: { obj: 'Objective 1', q: 'Which objective is measurable?', opts: [
+      { t: 'Students will understand how insulin works.', ok: false, why: '“Understand” happens inside a student’s head. You cannot see or hear it, so you cannot check it directly.' },
+      { t: 'Students will appreciate the importance of documentation.', ok: false, why: '“Appreciate” describes an attitude, not an action you can observe.' },
+      { t: 'Given a patient case, students will calculate the correct dose using the provided dosing table.', ok: true, why: '“Calculate” is observable, the condition is stated (a patient case and a dosing table), and the result can be checked.' },
+      { t: 'Students will become familiar with medication math.', ok: false, why: '“Become familiar with” has no observable action and no standard for success.' } ] },
+    p3: { obj: 'Objective 2', q: 'An AI-drafted handout claims: “A first-degree burn damages only the epidermis, the outer layer of skin.” Which passage from your approved anatomy text supports the claim?', opts: [
+      { t: '“Superficial (first-degree) burns involve only the epidermis.”', ok: true, why: 'This passage states the same fact: first-degree burns are limited to the epidermis.' },
+      { t: '“Partial-thickness (second-degree) burns extend into the dermis.”', ok: false, why: 'This passage is about second-degree burns. It is related to the topic but does not support a claim about first-degree burns.' },
+      { t: '“The skin has two main layers, the epidermis and the dermis.”', ok: false, why: 'This passage names the layers but says nothing about how deep a first-degree burn goes.' },
+      { t: 'None of these passages supports the claim.', ok: false, why: 'The first passage supports the claim directly. Read each passage against the claim before deciding none fits.' } ] },
+    p4: { obj: 'Objective 3', q: 'Your team prompt keeps producing quizzes with facts you cannot find in your textbook. Which change does the most to fix this?', opts: [
+      { t: 'Add more roles to the team.', ok: false, why: 'More reviewers help only if they have something to check against. Without permitted sources, the expert role has no evidence to compare.' },
+      { t: 'List the permitted sources and tell the team to mark any claim it cannot support for your review.', ok: true, why: 'Permitted sources limit what the team may draw on, and marking unsupported claims shows you exactly what to check.' },
+      { t: 'Ask for a longer, more detailed quiz.', ok: false, why: 'More text means more claims, and more chances for unsupported ones.' },
+      { t: 'Change the tone to more formal.', ok: false, why: 'Tone changes the style, not the accuracy.' } ] },
+    p5: { obj: 'Objective 4', q: 'A lab manual is licensed CC BY-NC-SA. You want to adapt it into a free handout and share your version with colleagues at other colleges. What must you do?', opts: [
+      { t: 'Attribute the original, keep it noncommercial, and release your version under the same CC BY-NC-SA license.', ok: true, why: 'BY requires attribution, NC limits use to noncommercial purposes, and SA requires your adaptation to carry the same license.' },
+      { t: 'Nothing; open resources have no conditions.', ok: false, why: 'Open licenses grant permissions with conditions. This one has three.' },
+      { t: 'You cannot adapt it at all.', ok: false, why: 'Only ND (NoDerivatives) licenses block sharing adaptations. This license allows them.' },
+      { t: 'Attribute it, then sell your adapted version.', ok: false, why: 'NC (NonCommercial) does not allow selling the work or your adaptation.' } ] },
+    p6: { obj: 'Objective 5', q: 'A student answers 1/2 + 1/3 = 2/6. Which feedback is explanatory?', opts: [
+      { t: '“Wrong. Try again.”', ok: false, why: 'This says the answer is wrong but not why, and gives no next step.' },
+      { t: '“Not quite. You changed both denominators to 6 but kept the old numerators. Rewrite each fraction as an equivalent fraction: 1/2 = 3/6 and 1/3 = 2/6. Then add.”', ok: true, why: 'It names the error, explains why it is wrong, and gives an actionable next step.' },
+      { t: '“The correct answer is 5/6.”', ok: false, why: 'Giving the answer skips the reasoning error, so the student may repeat it.' },
+      { t: '“Great effort! Keep going!”', ok: false, why: 'Encouragement is kind, but it does not tell the student what went wrong.' } ] }
+  };
+
+  function renderPractice(box){
+    var id = box.getAttribute('data-practice');
+    var P = PRACTICE[id];
+    if (!P) return;
+    var html = '<h3 id="' + id + '-h">Practice: check yourself</h3>' +
+      '<p class="task"><strong>Your task:</strong> choose the best answer, then select Check answer. <span class="pill">' + esc(P.obj) + '</span></p>' +
+      '<fieldset><legend>' + esc(P.q) + '</legend>';
+    P.opts.forEach(function(o, i){
+      var oid = id + '-o' + i;
+      html += '<div class="choice"><input type="radio" name="' + id + '" id="' + oid + '" value="' + i + '"><label for="' + oid + '">' + esc(o.t) + '</label></div>';
+    });
+    html += '</fieldset><div class="tool-actions"><button type="button" class="btn btn-primary" data-check>Check answer</button>' +
+      '<button type="button" class="btn btn-plain" data-reset>Reset<span class="sr-only"> this practice question</span></button></div>' +
+      '<p class="fb" role="status" aria-live="polite"></p>';
+    box.innerHTML = html;
+    box.setAttribute('aria-labelledby', id + '-h');
+    box.setAttribute('role', 'group');
+    var fb = box.querySelector('.fb');
+    box.querySelector('[data-check]').addEventListener('click', function(){
+      var sel = box.querySelector('input[name="' + id + '"]:checked');
+      if (!sel) { fb.textContent = 'Choose an answer first, then select Check answer.'; return; }
+      var o = P.opts[parseInt(sel.value, 10)];
+      fb.innerHTML = (o.ok ? '<span class="ok">✓ Correct.</span> ' : '<span class="no">✗ Not quite.</span> ') + esc(o.why) + (o.ok ? '' : ' Try another answer.');
+    });
+    box.querySelector('[data-reset]').addEventListener('click', function(){
+      Array.prototype.forEach.call(box.querySelectorAll('input'), function(r){ r.checked = false; });
+      fb.textContent = 'Practice question reset.';
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-practice]'), renderPractice);
+
+  /* ---------- Explorer 1: objective and alignment builder ---------- */
+  var LEVELS = ['Not measurable', 'Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate', 'Create'];
+  var VERBS = { understand: 0, identify: 1, explain: 2, calculate: 3, demonstrate: 3, troubleshoot: 4, justify: 5, design: 6 };
+  var EVIDENCE = {
+    mcq: { name: 'multiple-choice quiz', r: [1, 3] },
+    expl: { name: 'short written explanation', r: [2, 4] },
+    skills: { name: 'hands-on skills check', r: [3, 3] },
+    'case': { name: 'case analysis with written reasoning', r: [4, 5] },
+    critique: { name: 'critique scored with a rubric', r: [5, 5] },
+    project: { name: 'original plan or product', r: [6, 6] }
+  };
+  var ACTIVITY = {
+    lecture: { name: 'Lecture and reading', r: [1, 2] },
+    worked: { name: 'A worked example, then guided practice,', r: [3, 4] },
+    casedisc: { name: 'Case discussion', r: [4, 5] },
+    peer: { name: 'Peer review with criteria', r: [5, 6] },
+    studio: { name: 'A design project with feedback checkpoints', r: [6, 6] }
+  };
+  var E1_DEFAULT = { verb: 'understand', topic: 'a refrigerant recovery procedure', evidence: 'mcq', activity: 'lecture' };
+  var e1 = work.e1 || JSON.parse(JSON.stringify(E1_DEFAULT));
+  var e1m = work.e1m || [false, false, false];
+  var e1Fields = { verb: $('e1-verb'), topic: $('e1-topic'), evidence: $('e1-evidence'), activity: $('e1-activity') };
+  function e1Load(){ Object.keys(e1Fields).forEach(function(k){ e1Fields[k].value = e1[k]; }); }
+  function inRange(l, r){ return l >= r[0] && l <= r[1]; }
+  function e1Update(announce){
+    Object.keys(e1Fields).forEach(function(k){ e1[k] = e1Fields[k].value; });
+    var v = e1.verb, lvl = VERBS[v], topic = e1.topic.trim() || 'the skill';
+    var ev = EVIDENCE[e1.evidence], ac = ACTIVITY[e1.activity];
+    $('e1-obj').textContent = lvl === 0 ? 'Students will understand ' + topic + '.' : 'Students will be able to ' + v + ' ' + topic + '.';
+    $('e1-level').textContent = LEVELS[lvl];
+    var items = [], pass = 0, firstFail = '';
+    if (lvl === 0) { items.push(['no', '“Understand” is not observable. Choose a verb you can see or hear.']); }
+    else { items.push(['ok', '“' + v + '” is observable (' + LEVELS[lvl] + ' level).']); pass++; }
+    if (lvl === 0) items.push(['no', 'Evidence can’t be matched until the verb is measurable.']);
+    else if (inRange(lvl, ev.r)) { items.push(['ok', 'A ' + ev.name + ' can show ' + LEVELS[lvl] + '-level work.']); pass++; }
+    else if (lvl > ev.r[1]) items.push(['no', 'A ' + ev.name + ' can’t show ' + LEVELS[lvl] + '-level work. Choose evidence that asks students to actually ' + v + '.']);
+    else items.push(['no', 'A ' + ev.name + ' asks for more than this objective requires. Choose simpler evidence or raise the verb.']);
+    if (lvl === 0) items.push(['no', 'The activity can’t be matched until the verb is measurable.']);
+    else if (inRange(lvl, ac.r)) { items.push(['ok', ac.name + ' prepares students for ' + LEVELS[lvl] + '-level work.']); pass++; }
+    else if (lvl > ac.r[1]) items.push(['no', ac.name + ' alone won’t prepare students to ' + v + '. They need practice at that level.']);
+    else items.push(['no', ac.name + ' jumps past what this objective asks. Choose an activity closer to ' + LEVELS[lvl] + ' level.']);
+    $('e1-checks').innerHTML = items.map(function(it){
+      return '<li><span class="' + it[0] + '">' + (it[0] === 'ok' ? '✓ Aligned.' : '✗ Not yet.') + '</span> ' + esc(it[1]) + '</li>';
+    }).join('');
+    items.forEach(function(it){ if (!firstFail && it[0] === 'no') firstFail = it[1]; });
+    var newly = [];
+    var aligned = pass === 3;
+    var conds = [lvl !== 0, aligned && lvl === 3, aligned && lvl === 6];
+    conds.forEach(function(c, i){ if (c && !e1m[i]) { e1m[i] = true; newly.push(i + 1); } });
+    ['e1-m1', 'e1-m2', 'e1-m3'].forEach(function(id, i){ $(id).textContent = e1m[i] ? '✓ Done' : 'Not done yet'; });
+    var msg = pass + ' of 3 checks pass. ' + (aligned ? 'Your objective, evidence, and activity line up.' : firstFail);
+    if (newly.length) msg += ' Mission ' + newly.join(' and ') + ' complete.';
+    if (announce) $('e1-status').textContent = msg;
+    work.e1 = e1; work.e1m = e1m; saveWork();
+  }
+  e1Load();
+  e1Update(false);
+  ['verb', 'evidence', 'activity'].forEach(function(k){ e1Fields[k].addEventListener('change', function(){ e1Update(true); }); });
+  e1Fields.topic.addEventListener('input', debounce(function(){ e1Update(true); }, 600));
+  $('e1-reset').addEventListener('click', function(){
+    e1 = JSON.parse(JSON.stringify(E1_DEFAULT)); e1m = [false, false, false];
+    e1Load(); e1Update(false);
+    $('e1-status').textContent = 'Explorer reset. Missions cleared.';
+  });
+
+  /* ---------- Explorer 2: team prompt builder ---------- */
+  var ROLES = {
+    sme: { name: 'a subject matter expert (accuracy and real-world relevance)', short: 'subject matter expert', lost: 'No one checks facts against your sources or keeps examples true to the field.' },
+    id: { name: 'an instructional designer (objectives, alignment, practice, and feedback)', short: 'instructional designer', lost: 'No one checks that objectives, practice, feedback, and assessment line up.' },
+    access: { name: 'an accessibility specialist (WCAG 2.2 Level AA conformance)', short: 'accessibility specialist', lost: 'No one checks headings, alternative text, contrast, or keyboard use.' },
+    dev: { name: 'a web developer (clean, self-contained HTML, CSS, and JavaScript)', short: 'web developer', lost: 'No one checks that the page works, uses standard controls, and shows no errors.' },
+    editor: { name: 'an editor (plain language, consistency, and links)', short: 'editor', lost: 'No one checks reading level, defined terms, consistency, or links.' }
+  };
+  var ROLE_KEYS = ['sme', 'id', 'access', 'dev', 'editor'];
+  var CRIT_IDS = ['e2-c-acc', 'e2-c-wcag', 'e2-c-read', 'e2-c-fb', 'e2-c-lic'];
+  var E2_DEFAULT = { roles: { sme: true, id: true, access: true, dev: true, editor: true }, obj: '', aud: '', src: '', del: 'Practice quiz with explanatory feedback', crit: {} };
+  var e2 = work.e2 || JSON.parse(JSON.stringify(E2_DEFAULT));
+  var e2m = work.e2m || [false, false, false];
+  function e2Load(){
+    ROLE_KEYS.forEach(function(k){ $('e2-r-' + k).checked = !!e2.roles[k]; });
+    $('e2-obj').value = e2.obj; $('e2-aud').value = e2.aud; $('e2-src').value = e2.src; $('e2-del').value = e2.del;
+    CRIT_IDS.forEach(function(id){ $(id).checked = !!e2.crit[id]; });
+  }
+  function e2Read(){
+    ROLE_KEYS.forEach(function(k){ e2.roles[k] = $('e2-r-' + k).checked; });
+    e2.obj = $('e2-obj').value; e2.aud = $('e2-aud').value; e2.src = $('e2-src').value; e2.del = $('e2-del').value;
+    CRIT_IDS.forEach(function(id){ e2.crit[id] = $(id).checked; });
+  }
+  function e2Update(announce){
+    e2Read();
+    var roles = ROLE_KEYS.filter(function(k){ return e2.roles[k]; });
+    var crits = CRIT_IDS.filter(function(id){ return e2.crit[id]; }).map(function(id){ return $(id).value; });
+    var obj = e2.obj.trim(), src = e2.src.trim();
+    var weakVerb = /\b(understand|know|learn|appreciate|become familiar)\b/i.test(obj);
+    var have = { roles: roles.length > 0, obj: obj.length > 0, aud: !!e2.aud, src: src.length > 0, crit: crits.length > 0 };
+    var labels = { roles: 'team roles', obj: 'learning objective', aud: 'audience', src: 'permitted sources', crit: 'review criteria' };
+    var count = 0, missing = [];
+    Object.keys(have).forEach(function(k){ if (have[k]) count++; else missing.push(labels[k]); });
+    $('e2-count').textContent = count + ' of 5' + (missing.length ? '. Missing: ' + missing.join(', ') + '.' : '. All required elements are present.');
+    var lines = [];
+    Object.keys(have).forEach(function(k){
+      lines.push(have[k] ? ['ok', 'Your prompt includes ' + labels[k] + '.'] : ['no', 'Add ' + labels[k] + '.']);
+    });
+    if (have.obj && weakVerb) lines.push(['no', 'Your objective uses a verb you cannot observe, such as understand or know. Choose an action verb.']);
+    if (!have.src) lines.push(['no', 'No permitted sources. Without them, the team will draw on general patterns and may invent facts or citations.']);
+    ROLE_KEYS.forEach(function(k){ if (!e2.roles[k]) lines.push(['no', 'Without the ' + ROLES[k].short + ': ' + ROLES[k].lost]); });
+    $('e2-checks').innerHTML = lines.map(function(l){
+      return '<li><span class="' + l[0] + '">' + (l[0] === 'ok' ? '✓' : '✗') + '</span> ' + esc(l[1]) + '</li>';
+    }).join('');
+    var p = [];
+    p.push('<role>');
+    p.push(roles.length ? 'Act as a course development team: ' + roles.map(function(k){ return ROLES[k].name; }).join('; ') + '. Each role reviews the draft for its own kind of quality before you return it.' : '[MISSING: choose at least one team role]');
+    p.push('</role>', '', '<objective>');
+    p.push(obj || '[MISSING: add one measurable learning objective]');
+    p.push('</objective>', '', '<audience>');
+    p.push(e2.aud || '[MISSING: choose an audience]');
+    p.push('</audience>', '', '<sources>');
+    p.push(src ? 'Use only these permitted sources: ' + src + '. Mark any claim you cannot support from them with [CHECK] so the instructor can review it.' : '[MISSING: list the sources the team may use]');
+    p.push('</sources>', '', '<deliverable>');
+    p.push(e2.del + '.');
+    p.push('</deliverable>', '', '<review>');
+    p.push(crits.length ? 'Before you finish, check the draft against these criteria: ' + crits.join('; ') + '.' : '[MISSING: choose review criteria]');
+    p.push('</review>');
+    $('e2-out').value = p.join('\n');
+    var newly = [];
+    var allRolesButAccess = e2.roles.sme && e2.roles.id && e2.roles.dev && e2.roles.editor && !e2.roles.access;
+    if (!e2m[0] && count === 5) { e2m[0] = true; newly.push(1); }
+    if (!e2m[1] && allRolesButAccess && have.obj && have.aud && have.src && have.crit) { e2m[1] = true; newly.push(2); }
+    if (!e2m[2] && e2m[0] && !have.src) { e2m[2] = true; newly.push(3); }
+    ['e2-m1', 'e2-m2', 'e2-m3'].forEach(function(id, i){ $(id).textContent = e2m[i] ? '✓ Done' : 'Not done yet'; });
+    var msg = 'Required elements: ' + count + ' of 5.' + (missing.length ? ' Missing: ' + missing.join(', ') + '.' : ' Your prompt is complete.');
+    if (!e2.roles.access) msg += ' Without the accessibility specialist, no one checks headings, alternative text, contrast, or keyboard use.';
+    if (e2m[0] && !have.src) msg += ' Warning: with no permitted sources, the team may invent facts or citations.';
+    if (newly.length) msg += ' Mission ' + newly.join(' and ') + ' complete.';
+    if (announce) $('e2-status').textContent = msg;
+    work.e2 = e2; work.e2m = e2m; saveWork();
+  }
+  e2Load();
+  e2Update(false);
+  var e2Announce = debounce(function(){ e2Update(true); }, 600);
+  Array.prototype.forEach.call(document.querySelectorAll('#explorer2 input[type="checkbox"], #explorer2 select'), function(el){
+    el.addEventListener('change', function(){ e2Update(true); });
+  });
+  ['e2-obj', 'e2-src'].forEach(function(id){ $(id).addEventListener('input', e2Announce); });
+  $('e2-reset').addEventListener('click', function(){
+    e2 = JSON.parse(JSON.stringify(E2_DEFAULT)); e2m = [false, false, false];
+    e2Load(); e2Update(false);
+    $('e2-status').textContent = 'Explorer reset. Missions cleared.';
+  });
+  $('e2-copy').addEventListener('click', function(){
+    var out = $('e2-out'), st = $('e2-status');
+    function ok(){ st.textContent = 'Prompt copied to your clipboard.'; }
+    function fallback(){
+      out.focus(); out.select();
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch(e) { copied = false; }
+      st.textContent = copied ? 'Prompt copied to your clipboard.' : 'Copy did not work. The prompt is selected: press Control+C, or Command+C on a Mac.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(ok, fallback);
+    else fallback();
+  });
+
+  /* ---------- Practice activity: design review triage ---------- */
+  var ROLE_OPTS = [['sme', 'Subject matter expert'], ['id', 'Instructional designer'], ['access', 'Accessibility specialist'], ['dev', 'Web developer'], ['editor', 'Editor']];
+  var FOCUS = { sme: 'accuracy against sources', id: 'objectives, alignment, practice, and feedback', access: 'access for people with disabilities', dev: 'whether the page and its code work', editor: 'plain language, consistency, and links' };
+  var TRIAGE = [
+    { t: 'A brake-wear chart shows pass and fail only with red and green.', a: 'access', why: 'Color alone carries the meaning, which fails learners who cannot tell red from green. The accessibility specialist checks that meaning also appears in text or symbols.' },
+    { t: 'The page gives a brake fluid change interval that differs from the approved service manual.', a: 'sme', why: 'This is an accuracy error against an approved source. The subject matter expert checks facts against the sources.' },
+    { t: 'An objective reads: “Students will appreciate brake safety.”', a: 'id', why: '“Appreciate” cannot be observed. The instructional designer makes sure every objective uses a measurable verb.' },
+    { t: 'Paragraphs run nine sentences long, and “ABS” is never spelled out.', a: 'editor', why: 'Long paragraphs and an undefined abbreviation (ABS, short for anti-lock braking system) are plain-language problems. The editor owns reading level and defined terms.' },
+    { t: 'The quiz’s Submit button throws an error and records nothing.', a: 'dev', why: 'Broken code is the web developer’s responsibility. The developer checks that every control works.' },
+    { t: 'Three practice questions are not linked to any objective, and none gives feedback.', a: 'id', why: 'Alignment and feedback belong to the instructional designer, who checks that every item maps to an objective and explains its answers.' },
+    { t: 'The “Next lesson” link opens a page that does not exist.', a: 'editor', why: 'The editor owns links and checks that each one goes to the right place.' },
+    { t: 'The page loads a font from an outside server and shows blank text when offline.', a: 'dev', why: 'Outside dependencies make a page fragile. The web developer keeps the page self-contained.' }
+  ];
+  var triageSaved = work.triage || {};
+  var tl = $('triage-list');
+  tl.innerHTML = TRIAGE.map(function(item, i){
+    var opts = '<option value="">Choose a role</option>' + ROLE_OPTS.map(function(r){ return '<option value="' + r[0] + '">' + r[1] + '</option>'; }).join('');
+    return '<li><label for="tr-' + i + '">Problem ' + (i + 1) + ': ' + esc(item.t) + '</label><select id="tr-' + i + '">' + opts + '</select><p class="fb" id="tr-fb-' + i + '"></p></li>';
+  }).join('');
+  TRIAGE.forEach(function(item, i){
+    var sel = $('tr-' + i);
+    if (triageSaved[i]) sel.value = triageSaved[i];
+    sel.addEventListener('change', function(){ triageSaved[i] = sel.value; work.triage = triageSaved; saveWork(); $('tr-fb-' + i).textContent = ''; });
+  });
+  $('triage-check').addEventListener('click', function(){
+    var right = 0, answered = 0;
+    TRIAGE.forEach(function(item, i){
+      var v = $('tr-' + i).value, fb = $('tr-fb-' + i);
+      if (!v) { fb.textContent = 'Choose a role for this problem.'; return; }
+      answered++;
+      if (v === item.a) { right++; fb.innerHTML = '<span class="ok">✓ Correct.</span> ' + esc(item.why); }
+      else {
+        var name = ROLE_OPTS.filter(function(r){ return r[0] === v; })[0][1];
+        fb.innerHTML = '<span class="no">✗ Not quite.</span> The ' + esc(name.toLowerCase()) + ' focuses on ' + esc(FOCUS[v]) + ', so this problem would likely slip past that review. ' + esc(item.why);
+      }
+    });
+    $('triage-status').textContent = 'You matched ' + right + ' of ' + TRIAGE.length + ' problems to the right role' + (answered < TRIAGE.length ? ' (' + (TRIAGE.length - answered) + ' not answered yet).' : '.') + (right === TRIAGE.length ? ' Every problem is covered.' : ' Read the feedback under each problem, change any choice, and check again.');
+  });
+  $('triage-reset').addEventListener('click', function(){
+    TRIAGE.forEach(function(item, i){ $('tr-' + i).value = ''; $('tr-fb-' + i).textContent = ''; });
+    triageSaved = {}; work.triage = triageSaved; saveWork();
+    $('triage-status').textContent = 'Activity reset. All choices cleared.';
+  });
+
+  /* ---------- Glossary flip cards ---------- */
+  var TERMS = [
+    ['Open educational resources (OER)', 'Teaching, learning, or research materials in the public domain or under an open license that permits reuse, adaptation, and redistribution. Check the license and record the attribution when you select a resource.'],
+    ['Backward design', 'Identify what students should learn, determine what evidence would demonstrate that learning, and then plan instruction and practice.'],
+    ['Curriculum mapping', 'Making the connections among outcomes, instruction, practice, and assessment visible. A map can show where a competency is introduced, reinforced, and assessed independently.'],
+    ['Scaffolding', 'Temporary support that helps students tackle a task they are learning to do independently, such as a worked example, a partially completed task, or a targeted hint.'],
+    ['Universal Design for Learning (UDL)', 'Designing for learner variability through multiple means of engagement, representation, and action and expression. For example, offer an equivalent table and chart when reading a chart is not the skill being measured.'],
+    ['Misconception', 'An incorrect underlying idea that leads to a predictable error. A diagnostic question asks students to explain their reasoning so you can tell a misconception from a simple slip.'],
+    ['Explanatory feedback', 'Feedback that shows why an answer or approach works, identifies the reasoning error when relevant, and gives the learner an actionable next step.'],
+    ['Accessible graphic', 'A visual whose essential information is available to learners who use it visually and to those who need a text equivalent. Complex charts may need a short identification plus a nearby description or data table.'],
+    ['Retrieval-augmented generation (RAG)', 'A workflow in which a system retrieves relevant passages from a source collection and supplies them to a model as context for generating an answer.'],
+    ['Source grounding', 'Connecting a generated claim to evidence in an approved source. Check that the cited passage actually supports the claim, and flag any gaps or conflicting evidence.'],
+    ['Meta-prompting tool', 'A guided conversation or form that asks you for design requirements and uses those answers to generate a reusable prompt for creating or reviewing instructional materials.'],
+    ['Measurable learning objective', 'A statement of what students will be able to do, beginning with one observable verb, so you can see or hear evidence that they learned it.'],
+    ['Bloom’s taxonomy', 'A framework that sorts thinking into six levels: remember, understand, apply, analyze, evaluate, and create. It helps you match an objective’s verb to fitting evidence.'],
+    ['Creative Commons license', 'A free, standard license that tells others how they may use a work, such as whether they may adapt it or use it commercially. Most versions require attribution.'],
+    ['Web Content Accessibility Guidelines (WCAG)', 'The international standard for making web content accessible to people with disabilities. Level AA is the common target for colleges.']
+  ];
+  var gg = $('gloss-grid');
+  gg.innerHTML = TERMS.map(function(t, i){
+    return '<li class="flip"><button type="button" class="term-btn" aria-expanded="false" aria-controls="def-' + i + '">' + esc(t[0]) + '<span class="term-state" aria-hidden="true">Show</span></button><p class="term-def" id="def-' + i + '" hidden>' + esc(t[1]) + '</p></li>';
+  }).join('');
+  var termBtns = gg.querySelectorAll('.term-btn');
+  function setCard(btn, open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.term-state').textContent = open ? 'Hide' : 'Show';
+    $(btn.getAttribute('aria-controls')).hidden = !open;
+  }
+  Array.prototype.forEach.call(termBtns, function(b){
+    b.addEventListener('click', function(){ setCard(b, b.getAttribute('aria-expanded') !== 'true'); });
+  });
+  var allBtn = $('gloss-all');
+  allBtn.addEventListener('click', function(){
+    var on = allBtn.getAttribute('aria-pressed') !== 'true';
+    allBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    allBtn.textContent = on ? 'Hide all definitions' : 'Show all definitions';
+    Array.prototype.forEach.call(termBtns, function(b){ setCard(b, on); });
+    $('gloss-status').textContent = on ? 'All 15 definitions shown.' : 'All definitions hidden.';
+  });
+
+  /* ---------- Self-check ---------- */
+  var QUIZ = [
+    { obj: 'Objective 1', bloom: 'Apply', q: 'Kenji teaches welding. His objective: “Given three sample welds, diagnose each defect and explain its likely cause.” Which evidence best shows students met it?', opts: [
+      ['A multiple-choice quiz on the names of weld defects', 'Naming defects shows recall at the Remember level. The objective asks students to diagnose and explain, which is Analyze level.'],
+      ['Students examine three sample welds, name each defect, and write its likely cause', 'This evidence asks students to do exactly what the objective says, at the same level of thinking.'],
+      ['A sign-in sheet showing students attended the defect demonstration', 'Attendance shows presence, not learning.'],
+      ['A survey in which students rate their confidence with weld defects', 'Confidence is not performance. Students can feel sure and still misdiagnose.'] ], a: 1 },
+    { obj: 'Objective 1', bloom: 'Analyze', q: 'In a nursing curriculum map, the competency “interpret a patient’s vital signs” is marked I (introduced) in Week 2 and R (reinforced) in Week 4. No week is marked A (assessed). What does the map tell you?', opts: [
+      ['Students practice the skill, but no assessment checks it independently.', 'An A marks where a competency is assessed on its own. With no A, you have no evidence students can do it alone.'],
+      ['The competency is fully covered because it appears twice.', 'Appearing twice means introduced and reinforced. Coverage without assessment still leaves a gap.'],
+      ['The competency should be removed from the course.', 'The gap is in assessment, not in the competency. Add an assessment instead of cutting the skill.'],
+      ['Week 2 should be marked A instead of I.', 'Students cannot be assessed independently on the day a skill is introduced. Add the assessment after practice.'] ], a: 0 },
+    { obj: 'Objective 2', bloom: 'Apply', q: 'An AI-drafted lab guide says: “Calibrate the balance at the start of every lab session.” Which passage from your approved lab manual supports this claim?', opts: [
+      ['“Calibrate the balance before the first measurement of each session.”', 'This passage states the same requirement: calibrate at the start of each session.'],
+      ['“Store the balance with the pan empty and the doors closed.”', 'This passage is about storage. It is near the topic but does not support the claim.'],
+      ['“Calibration weights are kept in drawer 4.”', 'This tells where the weights are, not when to calibrate.'],
+      ['None of these passages supports the claim.', 'The first passage supports the claim directly.'] ], a: 0 },
+    { obj: 'Objective 2', bloom: 'Analyze', q: 'The AI cites “Lab Manual, page 12” for the claim “Add 10 mL of buffer.” Your source log lists Lab Manual version 3 as approved. Version 3, page 12, says 15 mL; version 2 said 10 mL. What is the best conclusion?', opts: [
+      ['The claim is supported, because it has a page citation.', 'A citation is not proof. The approved passage says 15 mL, so the approved source contradicts the claim.'],
+      ['The claim traces to an outdated version. Flag it and correct it to the approved version.', 'Your log records the approved version for exactly this reason. The citation looks real, but it does not match the source you approved.'],
+      ['Ask the AI tool whether it is sure, and accept its answer.', 'The tool can sound confident and still be wrong. Check the approved source yourself.'],
+      ['Delete the source log, because it caused the confusion.', 'The log revealed the problem. Without it, the outdated amount would reach students.'] ], a: 1 },
+    { obj: 'Objective 3', bloom: 'Apply', q: 'A team prompt names all five roles, gives a measurable objective, sets the audience as first-year nursing students, asks for a practice quiz with explanatory feedback, and lists review criteria. Which required element is missing?', opts: [
+      ['A deliverable', 'The deliverable is a practice quiz with explanatory feedback.'],
+      ['An audience', 'The audience is first-year nursing students.'],
+      ['Permitted sources', 'Without permitted sources, the team has nothing to check facts against and may invent them.'],
+      ['Review criteria', 'The prompt already lists review criteria.'] ], a: 2 },
+    { obj: 'Objective 3', bloom: 'Evaluate', q: 'A team draft is accurate and accessible, but its sentences average 32 words and it uses jargon that is never defined. Which role’s review should have caught this?', opts: [
+      ['The subject matter expert', 'The expert checks accuracy. This draft is accurate; the problem is readability.'],
+      ['The web developer', 'The developer checks code and whether the page works, not writing style.'],
+      ['No one; long sentences are fine for college students', 'This course targets a grade 8 to 10 reading level. Long sentences and undefined jargon block many learners.'],
+      ['The editor', 'The editor owns plain language and consistency, including sentence length and defined terms.'] ], a: 3 },
+    { obj: 'Objective 4', bloom: 'Evaluate', q: 'You want to adapt a resource licensed CC BY-NC for a workshop that charges each participant a fee. What should you do?', opts: [
+      ['Use it freely, because all OER can be used for anything.', 'Open licenses have conditions. NC limits commercial use.'],
+      ['Ask the rights holder for permission or choose a different resource, because a paid workshop is likely commercial use.', 'NC (NonCommercial) limits use that is mainly for money. A fee-based workshop likely counts, so get permission or switch resources.'],
+      ['Use it, as long as you remove the author’s name.', 'Every Creative Commons license (CC0 is a public domain dedication, not a license) requires attribution. Removing the name breaks the license.'],
+      ['Use it, because adapting it makes it your own work.', 'An adaptation is still based on the original and must follow its license.'] ], a: 1 },
+    { obj: 'Objective 4', bloom: 'Evaluate', q: 'A bar chart shows enrollment in five programs over four years. Students need the numbers to answer questions. What is the best text equivalent?', opts: [
+      ['Alternative text that says only “Chart”', 'This names the type of image but none of its information.'],
+      ['Mark the chart as decorative so screen readers skip it', 'The chart carries information students need. Hiding it removes that information.'],
+      ['Short alternative text that names the chart and its main trend, plus a nearby data table with all the values', 'Complex graphics need a short identification and a full equivalent nearby. A table gives every value in a form screen readers handle well.'],
+      ['Alternative text that lists all 20 numbers in one long sentence', 'Twenty numbers in one sentence are hard to follow. Put them in a table.'] ], a: 2 },
+    { obj: 'Objective 5', bloom: 'Apply', q: 'You are designing practice for calculating a medication dose. Which order follows scaffolding?', opts: [
+      ['Independent problem, then worked example, then a hint', 'Starting with an independent problem removes support when students need it most.'],
+      ['Worked example, then a partly solved problem with a hint, then an independent problem', 'Support starts high and fades, so students finish doing the task alone.'],
+      ['Three worked examples and no independent problem', 'The support never fades, so you never see students do the task alone.'],
+      ['A hint, then the independent problem, then a worked example', 'The model comes last, after students have already struggled without one.'] ], a: 1 },
+    { obj: 'Objective 5', bloom: 'Evaluate', q: 'A student answers 1/2 + 1/3 = 2/5. Which feedback is explanatory?', opts: [
+      ['“Incorrect. The answer is 5/6.”', 'This gives the answer but not the reasoning error or a next step.'],
+      ['“Wrong. Review Chapter 3.”', 'This points somewhere to look but does not name the error.'],
+      ['“Good try! You’re almost there.”', 'This is encouraging, but it does not say what went wrong.'],
+      ['“Not quite. You added the tops and the bottoms. First rewrite both fractions with a common denominator: 3/6 + 2/6. Then add the numerators.”', 'It names the error, explains why it is wrong, and gives a next step.'] ], a: 3 }
+  ];
+  var qi = $('quiz-items');
+  qi.innerHTML = QUIZ.map(function(Q, n){
+    var h = '<fieldset class="q"><legend>Question ' + (n + 1) + ' of ' + QUIZ.length + ': ' + esc(Q.q) + '</legend>' +
+      '<p class="q-meta">Tests ' + esc(Q.obj) + ' (Bloom’s: ' + esc(Q.bloom) + ')</p>';
+    Q.opts.forEach(function(o, i){
+      var id = 'q' + n + '-' + i;
+      h += '<div class="choice"><input type="radio" name="q' + n + '" id="' + id + '" value="' + i + '"><label for="' + id + '">' + esc(o[0]) + '</label></div>';
+    });
+    return h + '<div class="q-result" id="q' + n + '-res" hidden></div></fieldset>';
+  }).join('');
+  $('quiz').addEventListener('submit', function(e){
+    e.preventDefault();
+    var score = 0, blank = 0;
+    QUIZ.forEach(function(Q, n){
+      var sel = document.querySelector('input[name="q' + n + '"]:checked');
+      var v = sel ? parseInt(sel.value, 10) : -1;
+      if (v === Q.a) score++;
+      if (v === -1) blank++;
+      var head = v === -1 ? '<p><span class="no">✗ Not answered.</span> The correct answer is: ' + esc(Q.opts[Q.a][0]) + '</p>'
+        : (v === Q.a ? '<p><span class="ok">✓ Correct.</span></p>' : '<p><span class="no">✗ Not quite.</span> The correct answer is: ' + esc(Q.opts[Q.a][0]) + '</p>');
+      var list = '<ul>' + Q.opts.map(function(o, i){
+        return '<li><strong>' + (i === Q.a ? 'Right' : 'Wrong') + (i === v ? ' (your choice)' : '') + ':</strong> ' + esc(o[0]) + (/[.!?”]$/.test(o[0]) ? ' ' : '. ') + esc(o[1]) + '</li>';
+      }).join('') + '</ul>';
+      var res = $('q' + n + '-res');
+      res.innerHTML = head + list;
+      res.hidden = false;
+    });
+    $('quiz-status').textContent = 'You answered ' + score + ' of ' + QUIZ.length + ' questions correctly.' + (blank ? ' ' + blank + ' left blank.' : '') + ' Explanations now appear under each question.';
+  });
+  $('quiz-clear').addEventListener('click', function(){
+    $('quiz').reset();
+    QUIZ.forEach(function(Q, n){ var r = $('q' + n + '-res'); r.hidden = true; r.innerHTML = ''; });
+    $('quiz-status').textContent = 'Answers cleared. You can try again.';
+  });
+})();
+</script>
+</body>
+</html>
