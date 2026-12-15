@@ -1677,15 +1677,27 @@ window.LAB = (function(){
     if (!ok) (namesIn.getAttribute('aria-invalid') ? namesIn : dateIn).focus();
     return ok;
   }
-  function doStart(){
+  var confirmRev = null;
+  /* expectRev is the stored revision the participant saw (0 when nothing was stored). If another
+     tab saved in the meantime, nothing is cleared and the participant is asked again. */
+  function doStart(expectRev){
+    var prevState = state;
     state = fresh();
     state.started = true;
     state.names = namesIn.value.trim();
     state.date = dateIn.value;
     state.startedAt = new Date().toISOString();
     state.savedAt = state.startedAt;
+    var r = persist(expectRev);
+    if (r === 'stale') {
+      state = prevState;
+      var now = load(); confirmRev = now ? (now.rev || 0) : 0;
+      confirmBox.hidden = false; $('confirm-yes').focus();
+      say('Nothing was cleared. Another tab or window just saved work for this lab. Select Yes again to clear it and start over, or No to keep it.');
+      return;
+    }
     staleArmed = false;
-    dirty = persist(true) !== true;
+    dirty = r !== true;
     renderTasks();
     lock(false);
     confirmBox.hidden = true;
@@ -1697,11 +1709,11 @@ window.LAB = (function(){
   $('start-form').addEventListener('submit', function(e){
     e.preventDefault();
     if (!validate()) return;
-    var stored = load();
-    if (state.started || (stored && stored.started)) { confirmBox.hidden = false; $('confirm-yes').focus(); return; }
-    doStart();
+    var stored = load(), storedRev = stored ? (stored.rev || 0) : 0;
+    if (state.started || (stored && stored.started)) { confirmRev = storedRev; confirmBox.hidden = false; $('confirm-yes').focus(); return; }
+    doStart(storedRev);
   });
-  $('confirm-yes').addEventListener('click', function(){ if (!validate()) { confirmBox.hidden = true; say('Nothing was cleared. Fix the name or class date first.'); return; } doStart(); });
+  $('confirm-yes').addEventListener('click', function(){ if (!validate()) { confirmBox.hidden = true; say('Nothing was cleared. Fix the name or class date first.'); return; } doStart(confirmRev === null ? 0 : confirmRev); });
   $('confirm-no').addEventListener('click', function(){ confirmBox.hidden = true; startBtn.focus(); say('Nothing was cleared.'); });
 
   /* ---------- Save ---------- */
