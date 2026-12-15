@@ -126,7 +126,7 @@ a:hover{text-decoration-thickness:2px}
 .btn-primary:hover,.btn-secondary:hover,.btn-plain:hover{text-decoration:underline}
 
 /* layout */
-.lesson-layout{display:grid;gap:2rem;padding-top:2rem;padding-bottom:1rem}
+.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;padding-top:2rem;padding-bottom:1rem}
 @media (min-width:64rem){
   .lesson-layout{grid-template-columns:16.5rem minmax(0,1fr)}
   .roadmap{position:sticky;top:6.5rem;align-self:start;max-height:calc(100vh - 7.5rem);overflow:auto}
@@ -270,7 +270,8 @@ textarea{min-height:14rem;line-height:1.5;font-size:.95rem;resize:vertical;font-
   <symbol id="i-lesson" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></symbol>
   <symbol id="i-activity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
   <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
-  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </svg>
@@ -297,10 +298,10 @@ textarea{min-height:14rem;line-height:1.5;font-size:.95rem;resize:vertical;font-
     </nav>
     <nav aria-label="Lesson pages">
       <ul>
-        <li><a href="index.html"><span aria-hidden="true">← </span>Previous: Course home</a></li>
-        <li><a href="lesson02.html">Next: Lesson 2<span class="sr-only">, Using Large Language Models</span><span aria-hidden="true"> →</span></a></li>
-        <li><a href="activity01.html">Activity 1<span class="sr-only">: Predictive or generative? Scenario sorter</span></a></li>
-        <li><a href="lab01.html">Lab 1<span class="sr-only">: Map an AI use case for your course</span></a></li>
+        <li><a href="lesson04.html"><span aria-hidden="true">← </span>Previous: Lesson 4<span class="sr-only">, Human in the Loop and Data Validation</span></a></li>
+        <li><a href="lesson06.html">Next: Lesson 6<span class="sr-only">, The AI Assessment Scale</span><span aria-hidden="true"> →</span></a></li>
+        <li><a href="activity05.html">Activity 5<span class="sr-only">: Outcome, activity, and evidence alignment check</span></a></li>
+        <li><a href="lab05.html">Lab 5<span class="sr-only">: Build a mini-lesson and interactive activity</span></a></li>
         <li><a href="index.html#accessibility">Accessibility</a></li>
       </ul>
     </nav>
@@ -312,13 +313,13 @@ textarea{min-height:14rem;line-height:1.5;font-size:.95rem;resize:vertical;font-
     <div class="wrap hero-inner">
       <div>
         <div class="hero-top">
-          <span class="num-badge" aria-hidden="true">1</span>
+          <span class="num-badge" aria-hidden="true">5</span>
           <span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 5 of 8</span>
-          <p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chip"></use></svg><span class="sr-only">Content domain: </span>AI foundations and models</p>
+          <p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg><span class="sr-only">Content domain: </span>Instructional and assessment design</p>
         </div>
         <h1 id="page-title">Content Development Designing</h1>
         <p class="hero-sub">Building AI-generated, high-quality content and curriculum</p>
-        <p class="hero-summary">Welcome to AI-101. This first lesson teaches the design process every later lesson builds on: start with outcomes, ground AI in your own sources, and direct a team of AI roles to build open, accessible, interactive materials. Over the two days, you use this process to build a pilot-ready mini-unit for a course you teach.</p>
+        <p class="hero-summary">This lesson teaches a design process for building course materials with AI: start with outcomes, ground AI in your own sources, and direct a team of AI roles to build open, accessible, interactive materials. In Lab 5, you use this process to build a mini-lesson and an interactive activity for a course you teach.</p>
         <h2 class="sr-only">Quick facts</h2>
         <ul class="chips">
           <li>9 sections</li>
@@ -435,7 +436,7 @@ textarea{min-height:14rem;line-height:1.5;font-size:.95rem;resize:vertical;font-
 
   <div class="callout mistake">
     <p class="callout-title">Common mistake: “AI is too complicated for an average teacher to build curriculum with.”</p>
-    <p>You do not need to write code or know how a model works inside to use it well. The skills that matter most are ones you already have: knowing your subject, knowing your students, and judging quality. In this lesson you give AI directions in plain language and then check its work. Lesson 2 explains how the models work.</p>
+    <p>You do not need to write code or know how a model works inside to use it well. The skills that matter most are ones you already have: knowing your subject, knowing your students, and judging quality. In this lesson you give AI directions in plain language and then check its work. Lesson 2 explained how the models work.</p>
   </div>
 
   <div class="callout tip">
@@ -705,7 +706,7 @@ textarea{min-height:14rem;line-height:1.5;font-size:.95rem;resize:vertical;font-
   <p>WCAG stands for the Web Content Accessibility Guidelines. HTML, CSS, and JavaScript are the languages that build web pages. You do not need to write them; that is the web developer role’s job.</p>
 
   <h3>Meta-prompting: let a tool help write the prompt</h3>
-  <p>A <strong>meta-prompting tool</strong> is a guided conversation or form that asks you for design requirements and uses your answers to generate a reusable prompt for creating or reviewing instructional materials. Instead of writing a long prompt from scratch, you answer questions such as “Who is the audience?” and “Which sources are allowed?” The <a href="index.html">Course home page</a> includes one: the content development prompt builder. Lesson 3 goes deeper on prompt writing.</p>
+  <p>A <strong>meta-prompting tool</strong> is a guided conversation or form that asks you for design requirements and uses your answers to generate a reusable prompt for creating or reviewing instructional materials. Instead of writing a long prompt from scratch, you answer questions such as “Who is the audience?” and “Which sources are allowed?” The <a href="index.html">Course home page</a> includes one: the content development prompt builder. Lesson 3 covered prompt writing in depth.</p>
 
   <div class="worked">
     <h3>Worked example: the prompt behind this page</h3>
@@ -1027,25 +1028,25 @@ textarea{min-height:14rem;line-height:1.5;font-size:.95rem;resize:vertical;font-
 <!-- ===================== NEXT STEPS ===================== -->
 <section class="block" id="next-steps" aria-labelledby="next-title">
   <h2 id="next-title">Next steps</h2>
-  <p>Complete the activity, then the lab, before you move on to Lesson 2.</p>
+  <p>Complete the activity, then the lab, before you move on to Lesson 6.</p>
   <ul class="card-grid">
-    <li><article class="card d1" aria-labelledby="nx-act">
-      <div class="card-top"><span class="type-label type-activity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg>Activity 1</span></div>
-      <h3 id="nx-act"><span class="sr-only">Activity 1: </span>Predictive or generative? Scenario sorter</h3>
-      <p>Sort classroom examples by what the system does, classify, predict, or generate, and get an explanation for each choice.</p>
-      <div class="card-actions"><a class="btn btn-primary" href="activity01.html">Open activity<span class="sr-only"> 1: Predictive or generative? Scenario sorter</span></a></div>
+    <li><article class="card d3" aria-labelledby="nx-act">
+      <div class="card-top"><span class="type-label type-activity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg>Activity 5</span></div>
+      <h3 id="nx-act"><span class="sr-only">Activity 5: </span>Outcome, activity, and evidence alignment check</h3>
+      <p>Match outcomes to activities and evidence, find the items that do not line up, and see why.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="activity05.html">Open activity<span class="sr-only"> 5: Outcome, activity, and evidence alignment check</span></a></div>
     </article></li>
-    <li><article class="card d1" aria-labelledby="nx-lab">
-      <div class="card-top"><span class="type-label type-lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"></use></svg>Lab 1</span></div>
-      <h3 id="nx-lab"><span class="sr-only">Lab 1: </span>Map an AI use case for your course</h3>
-      <p>Map one course outcome to a teaching task, permitted input, likely benefit, plausible failure, and a named human checkpoint.</p>
-      <div class="card-actions"><a class="btn btn-primary" href="lab01.html">Open lab<span class="sr-only"> 1: Map an AI use case for your course</span></a></div>
+    <li><article class="card d3" aria-labelledby="nx-lab">
+      <div class="card-top"><span class="type-label type-lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"></use></svg>Lab 5</span></div>
+      <h3 id="nx-lab"><span class="sr-only">Lab 5: </span>Build a mini-lesson and interactive activity</h3>
+      <p>Use AI to build a short lesson and one interactive activity from a verified source, then review both for accuracy and access.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lab05.html">Open lab<span class="sr-only"> 5: Build a mini-lesson and interactive activity</span></a></div>
     </article></li>
-    <li><article class="card d1" aria-labelledby="nx-les">
-      <div class="card-top"><span class="num-badge" aria-hidden="true">2</span><span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 2</span></div>
-      <h3 id="nx-les"><span class="sr-only">Lesson 2: </span>Using Large Language Models</h3>
-      <p>Follow how a large language model breaks text into tokens and predicts the next one, then compare AI assistants on the same task.</p>
-      <div class="card-actions"><a class="btn btn-primary" href="lesson02.html">Open lesson<span class="sr-only"> 2: Using Large Language Models</span></a></div>
+    <li><article class="card d3" aria-labelledby="nx-les">
+      <div class="card-top"><span class="num-badge" aria-hidden="true">6</span><span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 6</span></div>
+      <h3 id="nx-les"><span class="sr-only">Lesson 6: </span>The AI Assessment Scale</h3>
+      <p>Learn the five levels of the AI Assessment Scale, decide which level fits what an assignment must show, and redesign a real assignment with an analytic rubric.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lesson06.html">Open lesson<span class="sr-only"> 6: The AI Assessment Scale</span></a></div>
     </article></li>
   </ul>
   <p style="margin-top:1.25rem"><a href="index.html">Return to Course home</a></p>
@@ -1110,12 +1111,12 @@ textarea{min-height:14rem;line-height:1.5;font-size:.95rem;resize:vertical;font-
   syncToggle();
 
   /* ---------- Saved work ---------- */
-  var WKEY = 'ai101-lesson01-work';
+  var WKEY = 'ai101-lesson05-work';
   var work = lsJSON(WKEY) || {};
   function saveWork(){ lsSet(WKEY, JSON.stringify(work)); }
 
   /* ---------- Section progress ---------- */
-  var PKEY = 'ai101-lesson01-progress';
+  var PKEY = 'ai101-lesson05-progress';
   var SECTIONS = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
   var done = lsJSON(PKEY);
   if (!Array.isArray(done)) done = [];
