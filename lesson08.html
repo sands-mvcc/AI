@@ -1057,7 +1057,16 @@ select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);bord
       var status = u.need.indexOf(p[0]) === -1 ? 'Not central for this use.' : (s[p[0]] ? '✓ Met: ' + p[2] : '✗ Missing: ' + p[3]);
       return [p[1], status];
     });
-    var act = r.lvl === 0 ? u.act.low : (r.lvl === 1 ? u.act.mod : u.act.high);
+    var names = r.missing.map(function(k){ for (var i = 0; i < PRIN.length; i++) { if (PRIN[i][0] === k) return PRIN[i][1].toLowerCase(); } return k; }).join(', ');
+    var act;
+    if (r.lvl === 0) act = u.act.low;
+    else if (r.lvl === 1) act = u.act.mod + (r.missing.length ? ' Missing: ' + names + '.' : '');
+    else {
+      act = 'Do not use yet. Missing: ' + names + '.';
+      if (r.missing.indexOf('approved') !== -1) act += ' Student data may go into a tool that is not approved for it.';
+      if (r.missing.indexOf('review') !== -1) act += ' No person checks outputs before they are used.';
+      if (u.floor) act += ' Move down the decision ladder so a person makes the judgment.';
+    }
     if (u.floor && r.missing.length === 0) act += ' Even with every safeguard, this use stays at Moderate because the tool, not a person, is making the judgment.';
     rows.push(['Recommended action', act]);
     $('ca-dl').innerHTML = rows.map(function(x){ return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('');
@@ -1123,7 +1132,7 @@ select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);bord
     } else {
       lines.push('No AI tools may be used on any part of this assignment, because every part builds the skill being assessed.');
     }
-    lines.push('If you are unsure whether a use is allowed, ask me before you submit. Use beyond these limits, or undisclosed use, is handled under the college’s academic integrity procedure.');
+    lines.push('If you are unsure whether a use is allowed, ask me before you submit. Use beyond these limits' + (anyAI && disc ? ', or undisclosed use,' : '') + ' is handled under the college’s academic integrity procedure.');
     $('pb-policy').textContent = lines.join('\n');
     var tpl;
     if (!anyAI) tpl = 'I did not use AI tools on any part of this assignment.';
@@ -1154,9 +1163,9 @@ select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);bord
     var text = $('pb-policy').textContent + '\n\n' + $('pb-tpl').textContent, fb = $('pb-copy-fb');
     function manual(){
       try {
-        var range = document.createRange(); range.selectNodeContents($('pb-policy'));
+        var range = document.createRange(); range.setStartBefore($('pb-policy')); range.setEndAfter($('pb-tpl'));
         var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-        fb.textContent = 'Your browser blocked copying. The policy text is now selected; press Control+C, or Command+C on a Mac, to copy it.';
+        fb.textContent = 'Your browser blocked copying. The policy and template are now selected; press Control+C, or Command+C on a Mac, to copy them.';
       } catch(e) { fb.textContent = 'Copying is not available here. Select the policy text and copy it by hand.'; }
     }
     try {
@@ -1231,11 +1240,12 @@ select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);bord
     $('ds' + i).addEventListener('change', function(){
       var v = this.value, fb = $('ds' + i + '-fb');
       fb.classList.remove('ok','no');
-      if (v === '') { fb.textContent = ''; return; }
+      var sc;
+      if (v === '') { fb.textContent = ''; sc = dsScore(); $('ds-status').textContent = 'Item ' + (i + 1) + ' cleared. ' + sc[1] + ' of ' + DS.length + ' correct, ' + sc[0] + ' answered.'; return; }
       var ok = +v === it.a;
       fb.classList.add(ok ? 'ok' : 'no');
       fb.innerHTML = '<strong>' + (ok ? '✓ Correct.' : '✗ Not quite.') + '</strong> ' + (ok ? '' : 'The best signal is ' + SIG[it.a] + '. ') + it.why;
-      var sc = dsScore();
+      sc = dsScore();
       $('ds-status').textContent = 'Item ' + (i + 1) + ': ' + (ok ? 'correct' : 'not quite') + '. ' + sc[1] + ' of ' + DS.length + ' correct, ' + sc[0] + ' answered.';
     });
   });
