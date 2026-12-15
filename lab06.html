@@ -879,11 +879,13 @@ window.LAB = (function(){
             '<div class="field"><label for="' + id + 'd">Current directions (paste or summarize)</label><textarea id="' + id + 'd" data-k="orig" rows="4"></textarea></div></div><div class="qs">';
           QS.forEach(function(q){ h += '<div class="q"><fieldset><legend>' + q[1] + '</legend><div class="pills">' + ['Yes', 'No'].map(function(o, i){ return '<label class="pill"><input type="radio" name="' + id + q[0] + '" data-q="' + q[0] + '" value="' + i + '"' + (a[q[0]] === i ? ' checked' : '') + '>' + o + '</label>'; }).join('') + '</div></fieldset></div>'; });
           h += '</div><fieldset class="q" style="margin-top:1rem"><legend>Your chosen level</legend><div class="pills">' + LV.map(function(l){ return '<label class="pill"><input type="radio" name="' + id + 'ch" data-ch="' + l.n + '"' + (+v.ch === l.n ? ' checked' : '') + '>' + l.n + ' ' + l.name + '</label>'; }).join('') + '</div></fieldset>' +
+            '<div class="choice" style="margin:.75rem 0"><input type="checkbox" id="' + id + 'sp" data-split' + (v.split ? ' checked' : '') + '><label for="' + id + 'sp">My redesign keeps a separate, supervised No-AI part that assesses the independent skill (a split assignment)</label></div>' +
             '<div class="field"><label for="' + id + 'j">Justification: what will students’ work show at this level, and why does that match the outcome?</label><textarea id="' + id + 'j" data-k="just" rows="4"></textarea></div></div>' +
             '<div class="panel sticky-src"><h3>Level map</h3><div class="lmap"></div><div class="ladv" aria-live="polite"></div></div></div>';
           body.insertAdjacentHTML('beforeend', h);
           Array.prototype.forEach.call(body.querySelectorAll('[data-k]'), function(el){ el.value = v[el.getAttribute('data-k')] || ''; el.addEventListener('input', function(){ v[el.getAttribute('data-k')] = el.value; draw(); api.changed(); }); });
           Array.prototype.forEach.call(body.querySelectorAll('[data-q]'), function(el){ el.addEventListener('change', function(){ a[el.getAttribute('data-q')] = +el.value; draw(); api.changed(); }); });
+          body.querySelector('[data-split]').addEventListener('change', function(e){ v.split = e.target.checked; draw(); api.changed(); });
           Array.prototype.forEach.call(body.querySelectorAll('[data-ch]'), function(el){ el.addEventListener('change', function(){ v.ch = +el.getAttribute('data-ch'); draw(); api.changed(); }); });
           function draw(){
             var r = rec(a), ch = +v.ch || 0;
@@ -901,7 +903,8 @@ window.LAB = (function(){
             if (r) { adv.push('Suggested: <strong>Level ' + r.n + ', ' + LV[r.n - 1].name + '.</strong> Students’ work would show: ' + LV[r.n - 1].shows.toLowerCase() + '.'); if (r.warn) adv.push('<span class="word-no">Validity risk:</span> ' + r.warn); }
             if (ch && r && ch !== r.n) adv.push('You chose Level ' + ch + '. That can be right; explain in your justification why it fits better than Level ' + r.n + '.');
             if (ch === 1 && a.sup === 1) adv.push('<span class="word-no">Check:</span> Level 1 without supervision cannot be verified.');
-            if (ch > 1 && a.ind === 0) adv.push('<span class="word-no">Validity risk:</span> You said students must show this skill with no AI help, but Level ' + ch + ' allows AI. The grade could not show independent skill. Choose Level 1 in a supervised setting, or split the assignment so the independent part is assessed separately.');
+            if (ch > 1 && a.ind === 0 && v.split) adv.push('Split design: the supervised No-AI part assesses the independent skill, and Level ' + ch + ' applies to the rest. Describe both parts in your justification.');
+            if (ch > 1 && a.ind === 0 && !v.split) adv.push('<span class="word-no">Validity risk:</span> You said students must show this skill with no AI help, but Level ' + ch + ' allows AI. The grade could not show independent skill. Choose Level 1 in a supervised setting, or split the assignment so the independent part is assessed separately.');
             body.querySelector('.ladv').innerHTML = adv.length ? '<ul class="checks">' + adv.map(function(x){ return '<li><span class="ck" aria-hidden="true">•</span><span>' + x + '</span></li>'; }).join('') + '</ul>' : '<p class="hint">Answer the five questions to see a suggestion.</p>';
           }
           draw();
@@ -909,10 +912,10 @@ window.LAB = (function(){
             var f = ['course', 'title', 'out'].filter(function(k){ return String(v[k] || '').trim().length >= 3; }).length + (String(v.orig || '').trim().length >= 40 ? 1 : 0);
             var q = QS.filter(function(x){ return a[x[0]] !== undefined; }).length, r = rec(a), ch = +v.ch || 0, j = String(v.just || '').trim().length;
             var just = j >= 80 ? 2 : (j >= 30 ? 1 : 0);
-            var risky = (ch === 1 && a.sup === 1) || (ch > 1 && a.ind === 0);
+            var risky = (ch === 1 && a.sup === 1) || (ch > 1 && a.ind === 0 && !v.split);
             return { started: f + q + ch > 0, done: f === 4 && q === 5 && !!ch && j >= 80, score: f + q * 0.6 + (ch ? 1 : 0) + just + (r && ch && !risky ? 1 : 0), max: 11, detail: (ch ? 'Level ' + ch + ' chosen' : 'No level chosen') + (r ? ', suggested ' + r.n : '') + (risky ? ', validity risk' : '') };
           }
-          return { status: status, reveal: function(){}, record: function(){ var r = rec(a); return '<table class="rec-table"><tbody><tr><th scope="row">Course</th><td>' + api.esc(v.course || '') + '</td></tr><tr><th scope="row">Assignment</th><td>' + api.esc(v.title || '') + '</td></tr><tr><th scope="row">Outcome</th><td>' + api.esc(v.out || '') + '</td></tr>' + QS.map(function(q){ return '<tr><th scope="row">' + q[1] + '</th><td>' + (a[q[0]] === undefined ? '(blank)' : ['Yes', 'No'][a[q[0]]]) + '</td></tr>'; }).join('') + '<tr><th scope="row">Suggested level</th><td>' + (r ? lvName(r.n) : '(incomplete)') + '</td></tr><tr><th scope="row">Chosen level</th><td><strong>' + (v.ch ? lvName(+v.ch) : '(none)') + '</strong></td></tr></tbody></table><p class="rec-label">Original directions</p>' + api.recText(v.orig) + '<p class="rec-label">Justification</p>' + api.recText(v.just); } };
+          return { status: status, reveal: function(){}, record: function(){ var r = rec(a); return '<table class="rec-table"><tbody><tr><th scope="row">Course</th><td>' + api.esc(v.course || '') + '</td></tr><tr><th scope="row">Assignment</th><td>' + api.esc(v.title || '') + '</td></tr><tr><th scope="row">Outcome</th><td>' + api.esc(v.out || '') + '</td></tr>' + QS.map(function(q){ return '<tr><th scope="row">' + q[1] + '</th><td>' + (a[q[0]] === undefined ? '(blank)' : ['Yes', 'No'][a[q[0]]]) + '</td></tr>'; }).join('') + '<tr><th scope="row">Suggested level</th><td>' + (r ? lvName(r.n) : '(incomplete)') + '</td></tr><tr><th scope="row">Chosen level</th><td><strong>' + (v.ch ? lvName(+v.ch) : '(none)') + '</strong></td></tr><tr><th scope="row">Separate supervised No-AI part</th><td>' + (v.split ? 'Yes' : 'No') + '</td></tr></tbody></table><p class="rec-label">Original directions</p>' + api.recText(v.orig) + '<p class="rec-label">Justification</p>' + api.recText(v.just); } };
         }
       },
       {
