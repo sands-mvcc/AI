@@ -829,7 +829,6 @@ window.LAB = (function(){
   }
   function C(T){ return (T.t1 && T.t1.c) || {}; }
   function outs(T){ var c = C(T); return [c.o1, c.o2, c.o3].map(function(x){ return String(x || '').trim(); }); }
-  function firstOut(T){ return outs(T).filter(Boolean)[0] || ''; }
 
   return {
     num2: '05',
@@ -968,7 +967,7 @@ window.LAB = (function(){
           { type: 'prompt', step: '2', title: 'Copy and run the mini-lesson prompt, with your source attached', label: 'Mini-lesson prompt', text: function(T){
               var c = C(T), o = outs(T), s = (T.t4 && T.t4.src && T.t4.src.v) || {};
               return 'Using ONLY the attached source' + (s.t ? ' (' + s.t + ')' : '') + ', write a 10-minute student-facing mini-lesson for ' + (c.aud || 'community college students') + ' in ' + (c.course || 'my course') + '.\n' +
-                'Target outcome: ' + (firstOut(T) || '[Task 1, outcome 1]') + '\n\n' +
+                'Target outcome: ' + (outs(T)[0] || '[Task 1, outcome 1]') + '\n\n' +
                 'Structure: a one-sentence hook; the outcome in student-friendly words; a short explanation; one worked example; two check-for-understanding questions with answers; a three-sentence summary.\n' +
                 'Write at about a grade 10 reading level, define each technical term the first time it appears, and use headings.\n' +
                 'After each paragraph, add a bracketed note naming the part of the source it comes from. If the source does not cover something you need, write [NOT IN SOURCE] rather than adding it.';
@@ -991,7 +990,7 @@ window.LAB = (function(){
           { type: 'prompt', step: '1', title: 'Copy and run the build prompt', label: 'Activity build prompt', text: function(T){
               var c = C(T), o = outs(T);
               return 'Build a single-file, interactive HTML practice activity for ' + (c.aud || 'community college students') + ' in ' + (c.course || 'my course') + '.\n' +
-                'Outcome: ' + (firstOut(T) || '[Task 1, outcome 1]') + '\nBase the content only on this mini-lesson: [paste your Task 4 mini-lesson here]\n\n' +
+                'Outcome: ' + (outs(T)[0] || '[Task 1, outcome 1]') + '\nBase the content only on this mini-lesson: [paste your Task 4 mini-lesson here]\n\n' +
                 'Requirements:\n' +
                 '1. Five diagnostic multiple-choice questions. Each wrong option should reflect a real, common misconception.\n' +
                 '2. After each answer, explanatory feedback: why the right answer is right and why the chosen wrong answer is tempting but wrong.\n' +
