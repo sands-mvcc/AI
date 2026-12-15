@@ -1457,7 +1457,7 @@ window.ACTIVITY = (function(){
     if (wasHidden && !cel.hidden) say('All ' + total + ' tasks are done. Select Grade to see your score.');
     var bar = $('bar-progress'); if (bar) { bar.value = done; bar.max = total; }
   }
-  function changed(){ if (state.started) { dirty = true; if (state.gradedAt) state.gradeStale = true; } refresh(); }
+  function changed(){ if (state.started) { dirty = true; if (state.gradedAt) { state.gradeStale = true; renderResults(); } } refresh(); }
 
   /* ---------- Start ---------- */
   var namesIn = $('p-names'), dateIn = $('p-date'), startBtn = $('start-btn'), confirmBox = $('confirm-box');
