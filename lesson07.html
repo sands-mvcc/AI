@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7: Survey of Other AI Tools | AI-101 AI Fundamentals for Educators</title>
+<meta name="description" content="Lesson 7 of AI-101: AI Fundamentals for Educators. Choose specialist AI tools such as NotebookLM, Napkin.ai, Gamma, Canva, and GitHub, export your work in formats you control, and deploy it where students can reach it.">
+<script>(function(){try{var t=localStorage.getItem('ai101-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#7a859b; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab; --primary-tint:#e7eefb;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff; --flag:#b0233a;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb;
+  color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem;margin-top:1.6rem}
+h4{font-size:1.05rem;margin-top:1.1rem}
+p{margin:0 0 .9em;max-width:70ch}
+ul,ol{max-width:70ch}
+li{margin:.25rem 0}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:.75rem}
+code,pre,kbd{font-family:Consolas,"Courier New",monospace;font-size:.95em}
+
+/* header (from launch page) */
+.site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+.theme-toggle .i-sun{display:none}
+.theme-toggle[aria-pressed="true"] .i-sun{display:inline}
+.theme-toggle[aria-pressed="true"] .i-moon{display:none}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav and breadcrumb */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem;max-width:none}
+.page-nav li{margin:0}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.breadcrumb ol{list-style:none;margin:0;padding:.6rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .4rem;font-size:.95rem;max-width:none}
+.breadcrumb li{margin:0;display:inline-flex;align-items:center;gap:.4rem}
+.breadcrumb a{display:inline-block;padding:.25rem 0;min-height:1.5rem}
+.breadcrumb .sep{color:var(--muted)}
+.breadcrumb [aria-current="page"]{font-weight:700}
+
+/* hero (from launch page) */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(1.5rem,4vw,3rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.hero .subtitle{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.2rem}
+.hero-summary{font-size:1.1rem}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;max-width:none}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700;margin:0}
+.hero-fig{margin:0}
+.hero-art,.art{width:100%;height:auto;display:block}
+.hero-art .box,.art .box{fill:var(--card);stroke:var(--border-strong);stroke-width:1.5}
+.hero-art .box-hi,.art .box-hi{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.hero-art .lbl,.art .lbl{font-family:Georgia,serif;font-size:17px;font-weight:700;fill:var(--heading)}
+.hero-art .sub,.art .sub{font-family:Arial,sans-serif;font-size:12.5px;fill:var(--muted)}
+.hero-art .arrow,.art .arrow{stroke:var(--primary);stroke-width:2.5;fill:none}
+.hero-art .head,.art .head{fill:var(--primary)}
+.hero-art .ring{fill:none;stroke:var(--primary);stroke-width:2}
+.art .grid{stroke:var(--border-strong);stroke-width:1;fill:none}
+.art .shape{fill:var(--primary)}
+.art .shape-alt{fill:var(--accent)}
+.hero-fig figcaption{font-size:.92rem;color:var(--muted);margin-top:.4rem;text-align:center}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-fig{max-width:24rem}}
+@media (max-width:30rem){.hero-art .sub{display:none}}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem;margin:0}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:1rem 0 .35rem!important}
+.outcomes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;max-width:none}
+.outcomes li{margin:0;font-size:.9rem;font-weight:700;color:var(--primary);background:var(--primary-tint);border:1.5px solid var(--primary);border-radius:.3rem;padding:.15rem .6rem}
+
+/* lesson layout and roadmap */
+.lesson-layout{display:grid;gap:2rem;padding-top:2rem;padding-bottom:2rem}
+@media (min-width:64rem){
+  .lesson-layout{grid-template-columns:16.5rem minmax(0,1fr)}
+  .roadmap{position:sticky;top:6rem;align-self:start;max-height:calc(100vh - 7rem);overflow:auto}
+}
+@media (max-height:32rem){.roadmap{position:static;max-height:none}}
+.roadmap{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem 1.1rem}
+.roadmap h2{font-size:1.2rem;margin-bottom:.4rem}
+.roadmap ol,.roadmap ul{list-style:none;margin:.5rem 0;padding:0}
+.roadmap li{margin:0}
+.roadmap a{display:flex;align-items:center;gap:.5rem;min-height:2.5rem;padding:.25rem .2rem;line-height:1.3}
+.roadmap .rm-num{flex:none;display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.3rem;border:1.5px solid var(--control-border);font-weight:700;font-size:.9rem;color:var(--text)}
+.roadmap .rm-done .rm-num{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.roadmap .rm-extra{border-top:1px solid var(--border);margin-top:.5rem;padding-top:.5rem}
+.progress-wrap label{display:block;font-weight:700;font-size:.95rem;margin-bottom:.25rem}
+progress{width:100%;height:1rem;accent-color:var(--accent);border:1px solid var(--border-strong);border-radius:.3rem;background:var(--surface)}
+.progress-text{margin:.35rem 0 0;font-weight:700;font-size:.95rem}
+main section.lesson-sec{padding:0 0 2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--border)}
+main section.lesson-sec:last-child{border-bottom:0}
+.sec-kicker{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.finish{display:flex;align-items:center;gap:.7rem;margin-top:1.75rem;padding:.75rem 1rem;border:2px dashed var(--control-border);border-radius:.4rem;font-weight:700;max-width:30rem}
+.finish input{width:1.5rem;height:1.5rem;accent-color:var(--accent);margin:0;flex:none}
+
+/* content blocks */
+.callout{background:var(--card);border:1px solid var(--border-strong);border-left:8px solid var(--c,var(--primary));border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0;max-width:72ch}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout-title{font-weight:700;font-family:Georgia,serif;color:var(--heading);margin:0 0 .35rem;display:flex;align-items:center;gap:.5rem}
+.callout-tip{--c:var(--primary)}
+.callout-mistake{--c:var(--flag)}
+.callout-standard{--c:var(--accent)}
+.scenario{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.1rem 1.3rem;margin:1rem 0;max-width:72ch}
+details.warm{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;margin:.6rem 0;max-width:72ch}
+details.warm summary{cursor:pointer;padding:.7rem 1rem;font-weight:700;min-height:2.75rem}
+details.warm > div{padding:0 1rem .8rem}
+.objectives li{margin:.6rem 0}
+.tag{display:inline-block;font-size:.84rem;font-weight:700;border:1px solid var(--border-strong);border-radius:.3rem;padding:.02rem .45rem;margin:.15rem .25rem 0 0;background:var(--surface);color:var(--text)}
+figure.diagram{margin:1.4rem 0;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-width:44rem}
+figure.diagram .art{max-width:30rem;margin:0 auto}
+figure.diagram figcaption{font-weight:700;font-family:Georgia,serif;color:var(--heading);margin-top:.6rem}
+.diagram-desc{font-size:.95rem;color:var(--muted);margin-top:.4rem}
+.worked{background:var(--surface);border:1px solid var(--border-strong);border-radius:.5rem;padding:1rem 1.25rem;margin:1.25rem 0;max-width:72ch}
+.worked h3,.worked h4{margin-top:0}
+.worked dt{font-weight:700;margin-top:.6rem;color:var(--heading)}
+.worked dd{margin:0 0 .3rem 0}
+.worked ol{margin:.3rem 0;padding-left:1.3rem}
+pre{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:72ch;margin:.6rem 0 1rem}
+.verify{font-weight:700;color:var(--flag)}
+.placeholder{font-weight:700;color:var(--flag)}
+
+/* tables (from launch page) */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+.table-wrap:focus-visible{outline:3px solid var(--focus)}
+table{border-collapse:collapse;width:100%;min-width:20rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+tbody th{font-weight:700}
+.wide table{min-width:40rem}
+
+/* interactive tools (from launch page, extended) */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem;margin:1.25rem 0}
+.tool h3{margin:0}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0;min-width:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.6rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0;flex:none}
+.choice label{flex:1}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.task{font-weight:700;margin:0}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+.btn-primary:hover,.btn-secondary:hover,.btn-plain:hover{text-decoration:underline}
+.readout{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:1rem 1.1rem}
+.readout dl{margin:0;display:grid;grid-template-columns:minmax(7rem,max-content) 1fr;gap:.35rem 1rem}
+.readout dt{font-weight:700;color:var(--heading)}
+.readout dd{margin:0}
+@media (max-width:30rem){.readout dl{grid-template-columns:1fr}.readout dd{margin-bottom:.4rem}}
+.verdict{font-size:1.1rem;font-weight:700;margin:0 0 .6rem}
+.explain{margin:.6rem 0 0;max-width:none}
+.missions{padding-left:1.3rem;margin:.3rem 0}
+.missions li{margin:.6rem 0}
+.mission-fb{margin:.35rem 0 0;font-size:.97rem}
+.fb{margin:0;padding:.7rem .9rem;border-radius:.4rem;border:1px solid var(--border-strong);border-left:6px solid var(--border-strong);background:var(--card)}
+.fb:empty{padding:0;border:0;background:none}
+.fb.ok{border-left-color:var(--accent)}
+.fb.no{border-left-color:var(--flag)}
+.mc{display:grid;gap:.6rem}
+.practice{border-top:3px solid var(--primary)}
+.q-feedback{margin-top:.4rem}
+.q-feedback ul{margin:.4rem 0 0;padding-left:1.2rem}
+.q-feedback li{margin:.3rem 0}
+.score{font-size:1.15rem;font-weight:700;margin:0}
+.triage-item{border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem}
+.triage-item p{margin-bottom:.4rem}
+.triage-choices{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem}
+
+/* glossary flip cards */
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));max-width:none}
+.flip-grid li{margin:0}
+.flip{width:100%;height:100%;min-height:7.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--control-border);border-radius:.5rem;padding:.9rem 1rem;font:inherit;cursor:pointer}
+.flip[aria-expanded="true"]{background:var(--primary-tint);border-color:var(--primary)}
+.flip .term{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;color:var(--heading)}
+.flip .flip-hint{font-size:.88rem;color:var(--muted)}
+.flip .def{font-size:.97rem}
+.group-label{font-size:.85rem;font-weight:700;color:var(--muted)}
+
+/* next steps cards (from launch page) */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));max-width:none}
+.card-grid > li{margin:0}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem}
+.card h3{margin:0;font-size:1.18rem}
+.card p{margin:0}
+.card-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;border-radius:.3rem;padding:.15rem .55rem;border:1.5px solid currentColor}
+.type-lesson{color:var(--primary);background:var(--primary-tint)}
+.type-activity{color:var(--accent);background:var(--accent-tint)}
+.type-lab{color:var(--heading);background:var(--surface)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+
+/* footer (from launch page) */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media (forced-colors:active){.flip[aria-expanded="true"],.fb.ok,.fb.no{border-width:3px}.card{border-left-width:6px}}
+@media print{.site-header{position:static}.page-nav,.theme-toggle,.skip-link,.roadmap,.finish{display:none}.lesson-layout{display:block}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lesson" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">AI-101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">AI-101 </span>Lesson 7: Survey of Other AI Tools</p>
+      <p class="site-meta">AI Fundamentals for Educators. Section <span class="placeholder">[SECTION: insert]</span>. Hybrid, 16 contact hours over two days</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="lesson06.html">Previous<span class="sr-only">: Lesson 6, The AI Assessment Scale</span></a></li>
+      <li><a href="lesson08.html">Next<span class="sr-only">: Lesson 8, Ethics</span></a></li>
+      <li><a href="activity07.html">Activity 7<span class="sr-only">: AI tool evaluation stations</span></a></li>
+      <li><a href="lab07.html">Lab 7<span class="sr-only">: Export and pilot a learning asset</span></a></li>
+      <li><a href="index.html#accessibility">Accessibility</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Course home</a></li>
+          <li><span class="sep" aria-hidden="true">&#8250;</span><a href="index.html#lessons">Lessons</a></li>
+          <li><span class="sep" aria-hidden="true">&#8250;</span><span aria-current="page">Lesson 7</span></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-top">
+          <span class="num-badge" aria-hidden="true">7</span>
+          <p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg><span class="sr-only">Content domain: </span>Tools, deployment, and responsible use</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Lesson 7: </span>Survey of Other AI Tools</h1>
+        <p class="subtitle">Choosing, exporting, and deploying specialist tools</p>
+        <p class="hero-summary">Welcome to Day 2. You already know how to prompt a chatbot and check its output; now you add tools built for one job each, such as research, diagrams, slides, and design. You will learn to pick the right tool, get your finished work out in a format you control, and put it where students can actually reach it. What you build here becomes the delivery plan for your mini-unit.</p>
+        <h2 class="sr-only">Lesson at a glance</h2>
+        <ul class="chips">
+          <li>6 sections</li>
+          <li>5 objectives</li>
+          <li>2 interactive explorers</li>
+          <li>10-question self-check</li>
+          <li>About 60 minutes of study</li>
+        </ul>
+        <p class="mini-label" id="outcomes-label">Outcomes this lesson supports</p>
+        <ul class="outcomes" aria-labelledby="outcomes-label">
+          <li>Course outcome 2<span class="sr-only">: Select a model or application</span></li>
+          <li>Course outcome 7<span class="sr-only">: Evaluate tools and deploy</span></li>
+          <li>Course outcome 8<span class="sr-only">: Apply responsible practice</span></li>
+        </ul>
+      </div>
+      <figure class="hero-fig">
+        <svg class="hero-art" viewBox="0 0 360 300" role="img" aria-labelledby="hero-art-title hero-art-desc">
+          <title id="hero-art-title">From source to students</title>
+          <desc id="hero-art-desc">A four-step loop. Source: your own licensed material. Build: specialist AI tools draft the asset. Export: save it in a format you control; this step is highlighted because most people skip it. Deploy: post it to the LMS, a link, or a website, then improve it next term.</desc>
+          <circle class="ring" cx="180" cy="150" r="100" stroke-dasharray="6 7"/>
+          <rect class="box" x="20" y="22" width="130" height="62" rx="10"/>
+          <text class="lbl" x="85" y="49" text-anchor="middle">Source</text>
+          <text class="sub" x="85" y="68" text-anchor="middle">your material</text>
+          <rect class="box" x="210" y="22" width="130" height="62" rx="10"/>
+          <text class="lbl" x="275" y="49" text-anchor="middle">Build</text>
+          <text class="sub" x="275" y="68" text-anchor="middle">specialist tools</text>
+          <rect class="box-hi" x="210" y="216" width="130" height="62" rx="10"/>
+          <text class="lbl" x="275" y="243" text-anchor="middle">Export</text>
+          <text class="sub" x="275" y="262" text-anchor="middle">formats you control</text>
+          <rect class="box" x="20" y="216" width="130" height="62" rx="10"/>
+          <text class="lbl" x="85" y="243" text-anchor="middle">Deploy</text>
+          <text class="sub" x="85" y="262" text-anchor="middle">LMS, link, website</text>
+          <text class="lbl" x="180" y="146" text-anchor="middle">Your</text>
+          <text class="lbl" x="180" y="166" text-anchor="middle">asset</text>
+        </svg>
+        <figcaption>Every asset in this lesson follows one loop: Source, Build, Export, Deploy.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap lesson-layout">
+    <aside class="roadmap" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">Lesson roadmap</h2>
+      <div class="progress-wrap">
+        <label for="lesson-progress">Your progress</label>
+        <progress id="lesson-progress" max="6" value="0">0 of 6</progress>
+        <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 6 sections done</p>
+      </div>
+      <nav aria-label="Lesson sections">
+        <ol id="roadmap-list">
+          <li data-sec="s1"><a href="#s1"><span class="rm-num" aria-hidden="true">1</span><span>Why this matters<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s2"><a href="#s2"><span class="rm-num" aria-hidden="true">2</span><span>Choosing specialist tools<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s3"><a href="#s3"><span class="rm-num" aria-hidden="true">3</span><span>Four tools up close<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s4"><a href="#s4"><span class="rm-num" aria-hidden="true">4</span><span>Export formats<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s5"><a href="#s5"><span class="rm-num" aria-hidden="true">5</span><span>GitHub and deployment<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s6"><a href="#s6"><span class="rm-num" aria-hidden="true">6</span><span>Responsible use and your workflow<span class="rm-state sr-only"></span></span></a></li>
+        </ol>
+        <ul class="rm-extra">
+          <li><a href="#practice-activity">Practice activity</a></li>
+          <li><a href="#key-terms">Key terms</a></li>
+          <li><a href="#self-check">Check your understanding</a></li>
+          <li><a href="#next-steps">Next steps</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="lesson-body">
+      <noscript><p class="callout callout-mistake">The practice questions, explorers, glossary, and self-check need JavaScript. The lesson text works without it.</p></noscript>
+
+      <!-- SECTION 1 -->
+      <section class="lesson-sec" id="s1" aria-labelledby="s1-title">
+        <p class="sec-kicker">Section 1</p>
+        <h2 id="s1-title">1. Why this matters and what you will learn</h2>
+        <div class="scenario">
+          <h3 class="callout-title" style="margin-top:0">On the job: Marisol’s Monday deadline</h3>
+          <p>Marisol Vega teaches refrigeration in an HVAC program and a dual-credit section at a partner high school. On Sunday night she asked a general chatbot for “slides and a diagram of the refrigeration cycle.” She got a long outline and a diagram described in words, so she still had to build everything herself.</p>
+          <p>The next week she tried three specialist tools. The deck looked polished, but it lived only inside one website, and the free plan stamped its logo on every export. Her diagram was a flat image that a student using a screen reader could not read. When the school’s network blocked the deck’s share link, her high school students saw a blank box.</p>
+          <p>Marisol’s problem was not the AI. It was the steps around it: choosing, exporting, and deploying. That is what this lesson teaches.</p>
+        </div>
+
+        <h3>Warm up: what do you already know?</h3>
+        <p>Answer each question in your head first, then open it to compare.</p>
+        <details class="warm">
+          <summary>Think of a file you made five or more years ago in a tool you no longer use. Can you still open and edit it?</summary>
+          <div><p>If you saved it as a common format, such as a Word document, PowerPoint file, or PDF, you probably can. If it lived only inside an app or website, it may be gone. That difference is the heart of this lesson.</p></div>
+        </details>
+        <details class="warm">
+          <summary>Where do your students actually look for course materials?</summary>
+          <div><p>Most look in the learning management system (LMS), such as Blackboard, Canvas, or D2L Brightspace, and on their phones. A beautiful asset that is hard to find, or that will not load on a phone, does not teach anyone.</p></div>
+        </details>
+        <details class="warm">
+          <summary>What would happen to your materials if a free tool started charging tomorrow?</summary>
+          <div><p>If your only copy lives in that tool, you would have to pay, lose access, or rebuild. Keeping your own exported copy turns a crisis into an inconvenience.</p></div>
+        </details>
+
+        <h3>What you will learn</h3>
+        <p>By the end of this lesson, you will be able to:</p>
+        <ol class="objectives">
+          <li><strong>Compare</strong> the main purpose, strengths, and limits of NotebookLM, Napkin.ai, Gamma, Canva, and GitHub for curriculum tasks.<br><span class="tag">Bloom’s: Analyze</span><span class="tag">Course outcome 7</span></li>
+          <li><strong>Select</strong> a specialist tool for a curriculum task by applying five criteria: task fit, cost, privacy, export, and accessibility.<br><span class="tag">Bloom’s: Apply</span><span class="tag">Course outcome 2</span></li>
+          <li><strong>Choose</strong> an export format that keeps an asset editable, accessible, and portable for a given destination.<br><span class="tag">Bloom’s: Apply</span><span class="tag">Course outcome 7</span></li>
+          <li><strong>Plan</strong> the deployment of a finished asset to an LMS, a share link or embed, or GitHub Pages, with a direct-link fallback.<br><span class="tag">Bloom’s: Apply</span><span class="tag">Course outcome 7</span></li>
+          <li><strong>Evaluate</strong> a multi-tool workflow for accessibility, student data privacy, copyright and licensing, and vendor lock-in risk.<br><span class="tag">Bloom’s: Evaluate</span><span class="tag">Course outcome 8</span></li>
+        </ol>
+        <div class="callout callout-standard">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flag"></use></svg>Standards note</p>
+          <p>This lesson supports Course outcome 2 (select a model or application), Course outcome 7 (evaluate tools and deploy), and Course outcome 8 (apply responsible practice). These numbers follow the order of the competency table on the course home page. <span class="verify">[VERIFY: confirm outcome numbering]</span> You will build the actual asset in Lab 7; this lesson gives you the decisions behind it.</p>
+        </div>
+        <label class="finish"><input type="checkbox" data-finish="s1">I finished this section</label>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="lesson-sec" id="s2" aria-labelledby="s2-title">
+        <p class="sec-kicker">Section 2</p>
+        <h2 id="s2-title">2. Choosing specialist tools: where chatbots fall short</h2>
+        <p>Ask a general chatbot for a flowchart and you usually get text that describes one. Paste the same paragraph into a diagram tool and you get an editable picture in seconds. The chatbot is not wrong; it was simply built for conversation, not for drawing.</p>
+        <p>A <strong>specialist AI tool</strong> is an application built for one narrow job, such as making slides, diagrams, or research summaries, unlike a general-purpose chatbot. Specialist tools often do their one job faster and with better formatting. They also bring their own costs, accounts, and file formats, so you need a way to choose.</p>
+
+        <h3>Where general chatbots fall short</h3>
+        <ul>
+          <li><strong>Layout and visuals.</strong> Chatbots mostly return text, so you rebuild slides and diagrams by hand.</li>
+          <li><strong>Grounding.</strong> Unless you limit it, a chatbot may answer from its training data instead of your sources.</li>
+          <li><strong>Where the work lives.</strong> Output stays in a chat thread, not in a file students can open.</li>
+        </ul>
+
+        <h3>A framework for choosing tools</h3>
+        <p><strong>Tool-selection criteria</strong> are the factors you use to compare tools: fit to the task, cost, data privacy, export options, accessibility, and how long the work stays usable. Check them in order. A tool that fails privacy is out, no matter how good it looks.</p>
+        <figure class="diagram">
+          <svg class="art" viewBox="0 0 360 330" role="img" aria-labelledby="crit-title crit-desc">
+            <title id="crit-title">Five tool-selection criteria checked in order</title>
+            <desc id="crit-desc">Five stacked boxes connected by downward arrows: Task fit, Cost, Privacy, Export, and Accessibility. Privacy is highlighted as the gate that can stop a tool.</desc>
+            <defs><marker id="ah1" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="40" y="6" width="280" height="50" rx="8"/><text class="lbl" x="180" y="29" text-anchor="middle">1. Task fit</text><text class="sub" x="180" y="47" text-anchor="middle">Does it do this job well?</text>
+            <line class="arrow" x1="180" y1="56" x2="180" y2="66" marker-end="url(#ah1)"/>
+            <rect class="box" x="40" y="72" width="280" height="50" rx="8"/><text class="lbl" x="180" y="95" text-anchor="middle">2. Cost</text><text class="sub" x="180" y="113" text-anchor="middle">Free tier limits? Paid plan?</text>
+            <line class="arrow" x1="180" y1="122" x2="180" y2="132" marker-end="url(#ah1)"/>
+            <rect class="box-hi" x="40" y="138" width="280" height="50" rx="8"/><text class="lbl" x="180" y="161" text-anchor="middle">3. Privacy (gate)</text><text class="sub" x="180" y="179" text-anchor="middle">Any student data? Approved?</text>
+            <line class="arrow" x1="180" y1="188" x2="180" y2="198" marker-end="url(#ah1)"/>
+            <rect class="box" x="40" y="204" width="280" height="50" rx="8"/><text class="lbl" x="180" y="227" text-anchor="middle">4. Export</text><text class="sub" x="180" y="245" text-anchor="middle">Can I get a file I control?</text>
+            <line class="arrow" x1="180" y1="254" x2="180" y2="264" marker-end="url(#ah1)"/>
+            <rect class="box" x="40" y="270" width="280" height="50" rx="8"/><text class="lbl" x="180" y="293" text-anchor="middle">5. Accessibility</text><text class="sub" x="180" y="311" text-anchor="middle">Can every student use it?</text>
+          </svg>
+          <figcaption>Figure 1. Check five criteria in order; privacy can stop a tool outright.</figcaption>
+          <p class="diagram-desc">Text description: the figure stacks five boxes with arrows pointing down. Task fit asks whether the tool does this job well. Cost asks about free-tier limits and paid plans. Privacy, highlighted as a gate, asks whether any student data is involved and whether the tool is approved for it. Export asks whether you can get a file you control. Accessibility asks whether every student can use the result.</p>
+        </figure>
+
+        <div class="table-wrap" role="region" aria-labelledby="crit-cap" tabindex="0">
+          <table>
+            <caption id="crit-cap">Questions to ask for each criterion</caption>
+            <thead><tr><th scope="col">Criterion</th><th scope="col">Question to ask</th><th scope="col">Red flag</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Task fit</th><td>Is this tool built for the output I need?</td><td>You must rebuild the result by hand.</td></tr>
+              <tr><th scope="row">Cost</th><td>What does the <strong>freemium tier</strong>, a free plan with limits on features, exports, or usage, allow?</td><td>The export you need is paid only.</td></tr>
+              <tr><th scope="row">Privacy</th><td>Will I enter anything about a student? Is the tool approved for that?</td><td>Personal account plus student records.</td></tr>
+              <tr><th scope="row">Export</th><td>Can I save a standard file such as PDF, PPTX, PNG, SVG, or HTML?</td><td>Share link is the only way out.</td></tr>
+              <tr><th scope="row">Accessibility</th><td>Does the vendor publish an accessibility report? Can I add alt text and captions?</td><td>No report and no way to add text alternatives.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="worked">
+          <h3>Worked example: an expert chooses a tool</h3>
+          <p><strong>Case.</strong> Devon Clark teaches a medical assisting course. He wants students to quiz themselves on a 40-page public infection-control guideline, with answers that point back to the page.</p>
+          <ol>
+            <li><strong>Task fit.</strong> “I need answers tied to one document, with sources shown. That points to a source-grounded tool, not a slide or design tool.”</li>
+            <li><strong>Cost.</strong> “The free plan has daily limits, but a class set of questions fits inside them.”</li>
+            <li><strong>Privacy.</strong> “The guideline is public, and I will not upload anything about students. Privacy passes.”</li>
+            <li><strong>Export.</strong> “I will copy the study guide into my own document so I keep a master copy.”</li>
+            <li><strong>Accessibility.</strong> “If I make an audio summary, I will post a transcript next to it.”</li>
+          </ol>
+          <p><strong>Decision:</strong> NotebookLM, with a copied study guide as the master file.</p>
+          <p><strong>Your turn:</strong> A nursing colleague wants an infographic of the five steps of hand hygiene for a hallway poster. Walk the five criteria yourself, then try the same task in the explorer below.</p>
+        </div>
+
+        <div class="tool" id="explorer-1">
+          <h3>Explorer 1: Tool chooser</h3>
+          <p class="task">Your task: set the job and your constraints, then read how each criterion affects the tool choice.</p>
+          <div class="tool-grid">
+            <div class="field">
+              <label for="tc-task">What do you need to make?</label>
+              <select id="tc-task">
+                <option value="research">Answers and a study guide from my own sources</option>
+                <option value="visual">A diagram from a paragraph of text</option>
+                <option value="deck">A first-draft slide deck, fast</option>
+                <option value="polish">A branded, polished handout or poster</option>
+                <option value="host">A web page students can open from anywhere</option>
+              </select>
+            </div>
+            <fieldset>
+              <legend>Student information involved</legend>
+              <div class="choice"><input type="radio" name="tc-data" id="tc-data-none" value="none" checked><label for="tc-data-none">None</label></div>
+              <div class="choice"><input type="radio" name="tc-data" id="tc-data-deid" value="deid"><label for="tc-data-deid">De-identified examples</label></div>
+              <div class="choice"><input type="radio" name="tc-data" id="tc-data-id" value="id"><label for="tc-data-id">Names, grades, or IDs</label></div>
+            </fieldset>
+            <fieldset>
+              <legend>Budget</legend>
+              <div class="choice"><input type="radio" name="tc-budget" id="tc-budget-free" value="free" checked><label for="tc-budget-free">Free plans only</label></div>
+              <div class="choice"><input type="radio" name="tc-budget" id="tc-budget-paid" value="paid"><label for="tc-budget-paid">Paid plan available</label></div>
+            </fieldset>
+            <fieldset>
+              <legend>Editing later</legend>
+              <div class="choice"><input type="radio" name="tc-edit" id="tc-edit-yes" value="yes" checked><label for="tc-edit-yes">I must edit it in another tool</label></div>
+              <div class="choice"><input type="radio" name="tc-edit" id="tc-edit-no" value="no"><label for="tc-edit-no">A finished copy is enough</label></div>
+            </fieldset>
+          </div>
+          <div class="readout" id="tc-readout">
+            <p class="verdict" id="tc-verdict"></p>
+            <dl id="tc-dl"></dl>
+            <p class="explain" id="tc-explain" aria-live="polite"></p>
+          </div>
+          <div>
+            <h4>Missions</h4>
+            <ol class="missions">
+              <li>Find settings that produce a “Stop” result. Which criterion caused it?<br><button type="button" class="btn btn-plain" data-mission="tc1">Check mission 1</button><p class="mission-fb" id="tc1-fb" aria-live="polite"></p></li>
+              <li>You need an editable diagram on a free budget. Set those choices. What condition appears, and why?<br><button type="button" class="btn btn-plain" data-mission="tc2">Check mission 2</button><p class="mission-fb" id="tc2-fb" aria-live="polite"></p></li>
+              <li>Find the one task where your own files are already the export.<br><button type="button" class="btn btn-plain" data-mission="tc3">Check mission 3</button><p class="mission-fb" id="tc3-fb" aria-live="polite"></p></li>
+            </ol>
+          </div>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="tc-reset">Reset explorer</button></div>
+        </div>
+
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: choosing by the demo</p>
+          <p>A slick demo shows task fit only. It says nothing about exports, privacy, or accessibility. Run all five criteria before you build anything you will reuse.</p>
+        </div>
+        <div class="tool practice" data-practice="p2"></div>
+        <label class="finish"><input type="checkbox" data-finish="s2">I finished this section</label>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="lesson-sec" id="s3" aria-labelledby="s3-title">
+        <p class="sec-kicker">Section 3</p>
+        <h2 id="s3-title">3. Four specialist tools up close</h2>
+        <p>Each tool below does one job well. Read them as a team: one researches, one draws, one drafts, and one polishes. Plans and features change often, so check every limit marked for verification before you teach it.</p>
+
+        <h3>NotebookLM: research grounded in your sources</h3>
+        <p>NotebookLM, from Google, is <strong>source-grounded AI</strong>: an AI that answers only from documents you upload, which lowers the risk of made-up answers. Google has begun calling it Gemini Notebook. <span class="verify">[VERIFY: current product name]</span></p>
+        <p>You work in a <strong>notebook</strong>, a workspace holding a set of sources plus the notes and outputs created from them. Answers use <strong>citation linking</strong>, so each claim points back to the exact passage that supports it. You can also generate a <strong>study guide or briefing doc</strong>, structured summaries built automatically from your sources. An <strong>Audio Overview</strong> is a podcast-style spoken summary generated from the sources in a notebook.</p>
+        <p>Free accounts have daily limits, such as 50 chat questions and 3 Audio Overviews a day. Each source can hold up to 500,000 words or 200 MB. <span class="verify">[VERIFY: current limits]</span></p>
+
+        <h3>Napkin.ai: text into diagrams</h3>
+        <p>Napkin.ai does <strong>text-to-visual generation</strong>, turning a passage of text into a diagram, flowchart, or infographic. You select a paragraph, and it offers several <strong>visual variants</strong>, alternative designs for the same text. You can then edit colors, icons, and labels.</p>
+        <p>On the free plan you can export PNG and PDF files, with Napkin branding. SVG and PowerPoint exports require a paid plan. <span class="verify">[VERIFY: current plan limits]</span> Always check that the diagram says what your text says; a tidy picture can still oversimplify.</p>
+
+        <h3>Gamma: fast decks, documents, and web pages</h3>
+        <p>Gamma builds an <strong>AI-generated deck</strong>, a presentation made from a prompt, an outline, or pasted text. Its unit of content is the <strong>card</strong>, which works as a slide, a document section, or a web block. A <strong>theme</strong> is a preset visual style applied across a whole deck or document.</p>
+        <p>Gamma exports PDF, PowerPoint (PPTX), and PNG on all plans, and free exports carry “Made with Gamma” branding. Because cards scroll and are not fixed slides, PPTX exports may need layout cleanup. <span class="verify">[VERIFY: current export options]</span></p>
+
+        <h3>Canva: design polish and consistency</h3>
+        <p>Canva starts from a <strong>template</strong>, a pre-designed layout you customize with your own content. A <strong>Brand Kit</strong> stores institutional colors, fonts, and logos so they apply the same way across designs. <strong>Magic Studio</strong> is Canva’s set of AI features for writing, image generation, and design editing.</p>
+        <p>Canva Education, which includes premium features, is free only for verified K-12 teachers. College faculty use Canva Free, a paid plan, or a campus license if the college has one. <span class="verify">[VERIFY: eligibility and what Moraine Valley licenses]</span></p>
+
+        <figure class="diagram">
+          <svg class="art" viewBox="0 0 360 300" role="img" aria-labelledby="four-title four-desc">
+            <title id="four-title">What goes into and comes out of each tool</title>
+            <desc id="four-desc">Four rows, each with an input on the left, an arrow, and an output on the right. NotebookLM: your sources in, cited answers and study guides out. Napkin.ai: a paragraph in, diagram variants out. Gamma: a prompt or outline in, a card-based deck out. Canva: a template plus Brand Kit in, a polished design out.</desc>
+            <defs><marker id="ah2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <text class="lbl" x="180" y="20" text-anchor="middle">NotebookLM</text>
+            <rect class="box" x="6" y="28" width="140" height="36" rx="6"/><text class="sub" x="76" y="51" text-anchor="middle">your sources</text>
+            <line class="arrow" x1="150" y1="46" x2="200" y2="46" marker-end="url(#ah2)"/>
+            <rect class="box-hi" x="210" y="28" width="144" height="36" rx="6"/><text class="sub" x="282" y="51" text-anchor="middle">cited answers, guides</text>
+            <text class="lbl" x="180" y="94" text-anchor="middle">Napkin.ai</text>
+            <rect class="box" x="6" y="102" width="140" height="36" rx="6"/><text class="sub" x="76" y="125" text-anchor="middle">a paragraph</text>
+            <line class="arrow" x1="150" y1="120" x2="200" y2="120" marker-end="url(#ah2)"/>
+            <rect class="box-hi" x="210" y="102" width="144" height="36" rx="6"/><text class="sub" x="282" y="125" text-anchor="middle">diagram variants</text>
+            <text class="lbl" x="180" y="168" text-anchor="middle">Gamma</text>
+            <rect class="box" x="6" y="176" width="140" height="36" rx="6"/><text class="sub" x="76" y="199" text-anchor="middle">prompt or outline</text>
+            <line class="arrow" x1="150" y1="194" x2="200" y2="194" marker-end="url(#ah2)"/>
+            <rect class="box-hi" x="210" y="176" width="144" height="36" rx="6"/><text class="sub" x="282" y="199" text-anchor="middle">card-based deck</text>
+            <text class="lbl" x="180" y="242" text-anchor="middle">Canva</text>
+            <rect class="box" x="6" y="250" width="140" height="36" rx="6"/><text class="sub" x="76" y="273" text-anchor="middle">template + Brand Kit</text>
+            <line class="arrow" x1="150" y1="268" x2="200" y2="268" marker-end="url(#ah2)"/>
+            <rect class="box-hi" x="210" y="250" width="144" height="36" rx="6"/><text class="sub" x="282" y="273" text-anchor="middle">polished design</text>
+          </svg>
+          <figcaption>Figure 2. Each tool turns one kind of input into one kind of output.</figcaption>
+          <p class="diagram-desc">Text description: NotebookLM takes your sources and returns cited answers and study guides. Napkin.ai takes a paragraph and returns diagram variants. Gamma takes a prompt or outline and returns a card-based deck. Canva takes a template plus your Brand Kit and returns a polished design.</p>
+        </figure>
+
+        <div class="table-wrap wide" role="region" aria-labelledby="tools-cap" tabindex="0">
+          <table>
+            <caption id="tools-cap">Specialist tools compared</caption>
+            <thead><tr><th scope="col">Tool</th><th scope="col">Best at</th><th scope="col">Main limit</th><th scope="col">Common exports</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">NotebookLM</th><td>Answers, guides, and audio grounded in your uploaded sources</td><td>Only as good as your sources; daily limits on free accounts</td><td>Copied text; audio download <span class="verify">[VERIFY]</span></td></tr>
+              <tr><th scope="row">Napkin.ai</th><td>Fast, editable diagrams from your own text</td><td>Free plan exports PNG and PDF only, with branding</td><td>PNG, PDF; SVG and PPT on paid plans</td></tr>
+              <tr><th scope="row">Gamma</th><td>First-draft decks, documents, and simple web pages</td><td>Cards do not map one-to-one to slides</td><td>PDF, PPTX, PNG; share link and embed</td></tr>
+              <tr><th scope="row">Canva</th><td>Templates, brand consistency, print-ready design</td><td>Premium features need a paid or campus plan for college faculty</td><td>PDF, PNG, JPG; PPTX <span class="verify">[VERIFY]</span></td></tr>
+              <tr><th scope="row">GitHub</th><td>Storing versions and hosting a free public website</td><td>Learning curve; public by default</td><td>Your own files: HTML, SVG, PDF</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: treating a citation as proof</p>
+          <p>Citation linking shows you where an answer came from. It does not prove the answer reads the passage correctly. Open the cited passage and confirm it, as you practiced in Lesson 4.</p>
+        </div>
+        <div class="tool practice" data-practice="p3"></div>
+        <label class="finish"><input type="checkbox" data-finish="s3">I finished this section</label>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="lesson-sec" id="s4" aria-labelledby="s4-title">
+        <p class="sec-kicker">Section 4</p>
+        <h2 id="s4-title">4. Export formats and interoperability</h2>
+        <p>Picture a Gamma deck saved two ways. The PDF looks exactly like the screen, but you cannot easily edit it. The PowerPoint file opens in PowerPoint and Google Slides, but some layouts shift. Neither is wrong; each fits a different destination.</p>
+        <p>To <strong>export</strong> is to save work out of a platform in a standard format, such as PDF, PPTX, PNG, SVG, or HTML, so it can be used elsewhere. <strong>Interoperability</strong> is how easily content made in one tool can be used in another. Strong interoperability is your best protection against losing work.</p>
+
+        <div class="table-wrap wide" role="region" aria-labelledby="fmt-cap" tabindex="0">
+          <table>
+            <caption id="fmt-cap">Five common export formats</caption>
+            <thead><tr><th scope="col">Format</th><th scope="col">What it is</th><th scope="col">Edit later?</th><th scope="col">Accessibility note</th><th scope="col">Best for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PDF (Portable Document Format)</th><td>A fixed page that looks the same everywhere</td><td>Hard</td><td>Needs tags, reading order, and alt text to work with screen readers</td><td>Handouts, printing, archives</td></tr>
+              <tr><th scope="row">PPTX (PowerPoint)</th><td>An editable slide file</td><td>Yes</td><td>Check slide titles, reading order, and alt text after export</td><td>Decks others will revise</td></tr>
+              <tr><th scope="row">PNG (Portable Network Graphics)</th><td>A raster image made of pixels</td><td>Only as a picture</td><td>Text inside is invisible to screen readers; add alt text</td><td>Images in documents and slides</td></tr>
+              <tr><th scope="row">SVG (Scalable Vector Graphics)</th><td>A vector image drawn with shapes</td><td>Yes, in vector editors</td><td>Can carry a title and description</td><td>Diagrams on web pages</td></tr>
+              <tr><th scope="row">HTML (HyperText Markup Language)</th><td>A web page</td><td>Yes</td><td>Can be fully accessible if built with real headings and labels</td><td>Websites and LMS pages</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Raster or vector?</h3>
+        <p>A <strong>vector format (SVG)</strong> is an image format that scales to any size without losing quality, so it is best for diagrams. A raster format such as PNG stores a fixed grid of pixels. Zoom in far enough and the edges turn into steps.</p>
+        <figure class="diagram">
+          <svg class="art" viewBox="0 0 360 180" role="img" aria-labelledby="vec-title vec-desc">
+            <title id="vec-title">Raster versus vector at high zoom</title>
+            <desc id="vec-desc">Left: a curved edge from a PNG, zoomed in, looks like a staircase of square pixels. Right: the same curve from an SVG stays smooth at the same zoom.</desc>
+            <text class="lbl" x="90" y="20" text-anchor="middle">PNG zoomed</text>
+            <text class="lbl" x="270" y="20" text-anchor="middle">SVG zoomed</text>
+            <rect class="grid" x="10" y="32" width="160" height="140"/>
+            <rect class="shape" x="10" y="152" width="160" height="20"/>
+            <rect class="shape" x="10" y="132" width="140" height="20"/>
+            <rect class="shape" x="10" y="112" width="120" height="20"/>
+            <rect class="shape" x="10" y="92" width="100" height="20"/>
+            <rect class="shape" x="10" y="72" width="70" height="20"/>
+            <rect class="shape" x="10" y="52" width="40" height="20"/>
+            <rect class="grid" x="190" y="32" width="160" height="140"/>
+            <path class="shape-alt" d="M190,172 L190,52 Q300,52 350,172 Z"/>
+          </svg>
+          <figcaption>Figure 3. Raster edges turn to steps; vector edges stay smooth.</figcaption>
+          <p class="diagram-desc">Text description: on the left, a curved shape exported as PNG and zoomed in shows a staircase of square pixel blocks. On the right, the same curve exported as SVG remains a smooth line at the same zoom.</p>
+        </figure>
+
+        <div class="tool" id="explorer-2">
+          <h3>Explorer 2: Export planner</h3>
+          <p class="task">Your task: choose where an asset comes from, where it is going, and what matters most, then read which format keeps your work usable.</p>
+          <div class="tool-grid">
+            <div class="field">
+              <label for="ep-src">Asset comes from</label>
+              <select id="ep-src">
+                <option value="notebooklm">NotebookLM study guide or audio</option>
+                <option value="napkin">Napkin.ai diagram</option>
+                <option value="gamma" selected>Gamma deck</option>
+                <option value="canva">Canva design</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ep-dest">Going to</label>
+              <select id="ep-dest">
+                <option value="lms">An LMS module page</option>
+                <option value="print">A printed handout</option>
+                <option value="present" selected>Slides I or a colleague will present and revise</option>
+                <option value="web">A public website (GitHub Pages)</option>
+              </select>
+            </div>
+            <fieldset>
+              <legend>What matters most</legend>
+              <div class="choice"><input type="radio" name="ep-pri" id="ep-pri-edit" value="edit" checked><label for="ep-pri-edit">Keep it editable</label></div>
+              <div class="choice"><input type="radio" name="ep-pri" id="ep-pri-look" value="look"><label for="ep-pri-look">Keep the exact look</label></div>
+            </fieldset>
+          </div>
+          <div class="readout">
+            <p class="verdict" id="ep-verdict"></p>
+            <dl id="ep-dl"></dl>
+            <p class="explain" id="ep-explain" aria-live="polite"></p>
+          </div>
+          <div>
+            <h4>Missions</h4>
+            <ol class="missions">
+              <li>Put a Napkin.ai diagram on a public website so it stays sharp at any zoom.<br><button type="button" class="btn btn-plain" data-mission="ep1">Check mission 1</button><p class="mission-fb" id="ep1-fb" aria-live="polite"></p></li>
+              <li>Hand a Gamma deck to a colleague who will revise it in PowerPoint next term.<br><button type="button" class="btn btn-plain" data-mission="ep2">Check mission 2</button><p class="mission-fb" id="ep2-fb" aria-live="polite"></p></li>
+              <li>Find any combination where PDF is the best choice. What do you give up?<br><button type="button" class="btn btn-plain" data-mission="ep3">Check mission 3</button><p class="mission-fb" id="ep3-fb" aria-live="polite"></p></li>
+            </ol>
+          </div>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="ep-reset">Reset explorer</button></div>
+        </div>
+
+        <div class="callout callout-tip">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bulb"></use></svg>Tip: export two copies</p>
+          <p>Save one copy that keeps the look (often PDF) and one that keeps editing (PPTX, SVG, or HTML). Store both outside the tool, with your original source text.</p>
+        </div>
+        <div class="tool practice" data-practice="p4"></div>
+        <label class="finish"><input type="checkbox" data-finish="s4">I finished this section</label>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="lesson-sec" id="s5" aria-labelledby="s5-title">
+        <p class="sec-kicker">Section 5</p>
+        <h2 id="s5-title">5. GitHub basics and deploying content</h2>
+        <p>An asset on your laptop teaches no one. <strong>Deployment</strong> means putting finished content where learners can reach it, such as an LMS, a public link, an embed, or a hosted website. Each route has a weak spot, so plan a backup.</p>
+
+        <h3>Four ways to deploy</h3>
+        <div class="table-wrap wide" role="region" aria-labelledby="dep-cap" tabindex="0">
+          <table>
+            <caption id="dep-cap">Deployment routes compared</caption>
+            <thead><tr><th scope="col">Route</th><th scope="col">How students reach it</th><th scope="col">Strength</th><th scope="col">Weak spot and fallback</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LMS upload</th><td>A file or page inside your course</td><td>Behind college sign-in; students already look there</td><td>Files can be hard to open on phones. Fallback: an HTML page or a tagged PDF.</td></tr>
+              <tr><th scope="row">Share link</th><td>A web address from the tool</td><td>Fast; updates appear instantly</td><td>“Anyone with the link” is public, and the tool can change or remove it. Fallback: an exported copy.</td></tr>
+              <tr><th scope="row">Embed code</th><td>Content shown inside an LMS or web page</td><td>Students stay on one page</td><td>Some networks or LMS settings block embeds. Fallback: a direct link with clear text.</td></tr>
+              <tr><th scope="row">GitHub Pages</th><td>A public website from your repository</td><td>Free, stable, and you own the files</td><td>Public by default. Fallback: keep the files in your LMS too.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>What an embed code looks like</h3>
+        <p>An <strong>embed code</strong> is an HTML snippet that shows outside content inside another page or LMS module. Here is a typical example, written as text:</p>
+        <pre><code>&lt;iframe src="https://example.com/refrigeration-deck" title="Refrigeration cycle slides" width="100%" height="480"&gt;&lt;/iframe&gt;</code></pre>
+        <p><strong>Read it as:</strong> “Show the page at this web address inside a frame. Name the frame ‘Refrigeration cycle slides’ for screen readers, make it as wide as the page, and 480 pixels tall.” The <code>title</code> part matters: without it, a screen reader announces only “frame.” Right under every embed, add a plain link to the same content in case the frame stays blank.</p>
+
+        <h3>GitHub basics</h3>
+        <p>GitHub stores project files and every change you make to them. A <strong>repository (repo)</strong> is a project folder that tracks every version of its files. A <strong>commit</strong> is a saved snapshot of changes, with a message describing what changed, such as “Add SVG cycle diagram.”</p>
+        <p>The <strong>README</strong> is the main description file of a repository, and it also serves as its landing page. <strong>GitHub Pages</strong> is free hosting that turns a repository into a public website. Your README is also the natural place for <strong>Open Educational Resource (OER) licensing</strong>: attaching an open license, such as Creative Commons, so others can reuse your materials.</p>
+
+        <figure class="diagram">
+          <svg class="art" viewBox="0 0 360 330" role="img" aria-labelledby="gh-title gh-desc">
+            <title id="gh-title">From your files to a public web address</title>
+            <desc id="gh-desc">A downward flow of five boxes: Your files, such as index.html and an SVG diagram; Commit, a snapshot with a message; Repository on GitHub; GitHub Pages, turned on in settings; and Public web address, which you link from the LMS. The last box is highlighted.</desc>
+            <defs><marker id="ah3" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="40" y="6" width="280" height="50" rx="8"/><text class="lbl" x="180" y="29" text-anchor="middle">Your files</text><text class="sub" x="180" y="47" text-anchor="middle">index.html, diagram.svg</text>
+            <line class="arrow" x1="180" y1="56" x2="180" y2="66" marker-end="url(#ah3)"/>
+            <rect class="box" x="40" y="72" width="280" height="50" rx="8"/><text class="lbl" x="180" y="95" text-anchor="middle">Commit</text><text class="sub" x="180" y="113" text-anchor="middle">snapshot plus a message</text>
+            <line class="arrow" x1="180" y1="122" x2="180" y2="132" marker-end="url(#ah3)"/>
+            <rect class="box" x="40" y="138" width="280" height="50" rx="8"/><text class="lbl" x="180" y="161" text-anchor="middle">Repository</text><text class="sub" x="180" y="179" text-anchor="middle">every version, plus README</text>
+            <line class="arrow" x1="180" y1="188" x2="180" y2="198" marker-end="url(#ah3)"/>
+            <rect class="box" x="40" y="204" width="280" height="50" rx="8"/><text class="lbl" x="180" y="227" text-anchor="middle">GitHub Pages</text><text class="sub" x="180" y="245" text-anchor="middle">turned on in Settings</text>
+            <line class="arrow" x1="180" y1="254" x2="180" y2="264" marker-end="url(#ah3)"/>
+            <rect class="box-hi" x="40" y="270" width="280" height="50" rx="8"/><text class="lbl" x="180" y="293" text-anchor="middle">Public web address</text><text class="sub" x="180" y="311" text-anchor="middle">link it from your LMS</text>
+          </svg>
+          <figcaption>Figure 4. GitHub turns committed files into a public website.</figcaption>
+          <p class="diagram-desc">Text description: five boxes flow downward. Your files, such as index.html and diagram.svg, are saved in a commit with a message. The commit lands in a repository that keeps every version and a README. You turn on GitHub Pages in the repository’s settings. The result is a public web address that you link from your LMS.</p>
+        </figure>
+
+        <div class="worked">
+          <h3>Worked example: publish a page with GitHub Pages</h3>
+          <dl>
+            <dt>Given</dt>
+            <dd>A folder with <code>index.html</code> and <code>cycle-diagram.svg</code>, and a free GitHub account named <code>rgarcia-mvcc</code>.</dd>
+            <dt>Find</dt>
+            <dd>A public web address students can open, plus a backup plan.</dd>
+            <dt>Solution</dt>
+            <dd><ol>
+              <li>Create a public repository named <code>hvac-unit</code> and add a README.</li>
+              <li>Upload both files. Write the commit message “Add cycle page and diagram,” then commit.</li>
+              <li>Open the repository’s Settings, choose Pages, and publish from the main branch. <span class="verify">[VERIFY: menu labels]</span></li>
+              <li>Wait a few minutes. The address follows the pattern <code>https://rgarcia-mvcc.github.io/hvac-unit/</code>.</li>
+              <li>Add a license line to the README, such as “Shared under CC BY 4.0.”</li>
+            </ol></dd>
+            <dt>Check</dt>
+            <dd>Open the address in a private browser window and on a phone. Test every link, run an automated accessibility scan, and post the link in your LMS with descriptive text.</dd>
+          </dl>
+          <p>GitHub Pages is free for public repositories; private-repository hosting needs a paid plan. <span class="verify">[VERIFY: current GitHub plan terms]</span></p>
+        </div>
+
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: thinking a share link is private</p>
+          <p>“Anyone with the link” means anyone who gets the link, including people outside your class. Never put student information behind a share link.</p>
+        </div>
+        <div class="tool practice" data-practice="p5"></div>
+        <label class="finish"><input type="checkbox" data-finish="s5">I finished this section</label>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section class="lesson-sec" id="s6" aria-labelledby="s6-title">
+        <p class="sec-kicker">Section 6</p>
+        <h2 id="s6-title">6. Responsible use and your capstone workflow</h2>
+        <p>Every tool you add brings one more company’s rules, servers, and file formats into your course. Four checks keep that safe: accessibility, privacy, copyright, and lock-in.</p>
+
+        <h3>Accessibility</h3>
+        <p>Ask each vendor for its Accessibility Conformance Report, often built on the Voluntary Product Accessibility Template (VPAT). Then check your own exports: alt text on images, tags in PDFs, and a transcript for every Audio Overview. The Department of Justice’s 2024 rule under Title II of the Americans with Disabilities Act (ADA) sets Web Content Accessibility Guidelines (WCAG) 2.1 Level AA as the standard for public colleges. An April 2026 rule moved the first compliance date to April 26, 2027, for entities serving 50,000 or more people. <span class="verify">[VERIFY: current dates and which date applies to your college]</span></p>
+
+        <h3>Student data privacy</h3>
+        <p>The Family Educational Rights and Privacy Act (FERPA) protects students’ education records, such as grades, IDs, and accommodation notes. Do not enter those into any AI tool your institution has not approved for that data. A personal account is not covered by your college’s agreements, even when the tool itself is reputable.</p>
+
+        <h3>Copyright and licensing</h3>
+        <p>Upload only sources you are allowed to use, such as public documents, licensed material, or your own work. Read each tool’s terms for how outputs and uploads may be used. In the United States, material generated entirely by AI generally cannot be copyrighted without human authorship. <span class="verify">[VERIFY: current U.S. Copyright Office guidance]</span> Your own selection, editing, and arrangement still matter, and an open license tells others what they may reuse.</p>
+
+        <h3>Avoiding vendor lock-in</h3>
+        <p><strong>Vendor lock-in</strong> means depending on one platform so heavily that moving your content out becomes hard or impossible. You avoid it with three habits: keep your source text, export master copies in standard formats, and store them somewhere you control.</p>
+
+        <h3>Capstone: one asset, several tools, source to deployment</h3>
+        <p>Here is the workflow you will run in Lab 7. Each step has a human checkpoint before the next tool takes over.</p>
+        <figure class="diagram">
+          <svg class="art" viewBox="0 0 360 400" role="img" aria-labelledby="cap-title cap-desc">
+            <title id="cap-title">Capstone workflow with checkpoints</title>
+            <desc id="cap-desc">Six steps flow downward. 1, Source: a licensed or self-authored document; check rights. 2, NotebookLM: study guide; check citations. 3, Napkin.ai: diagram; check accuracy and add alt text. 4, Gamma: draft deck; check slide titles. 5, Canva: apply Brand Kit; check contrast. 6, Export and deploy: PDF and PPTX copies, LMS plus a direct link; test on a phone.</desc>
+            <defs><marker id="ah4" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="30" y="6" width="300" height="50" rx="8"/><text class="lbl" x="180" y="29" text-anchor="middle">1. Source</text><text class="sub" x="180" y="47" text-anchor="middle">check: you have the rights</text>
+            <line class="arrow" x1="180" y1="56" x2="180" y2="66" marker-end="url(#ah4)"/>
+            <rect class="box" x="30" y="72" width="300" height="50" rx="8"/><text class="lbl" x="180" y="95" text-anchor="middle">2. NotebookLM guide</text><text class="sub" x="180" y="113" text-anchor="middle">check: citations match</text>
+            <line class="arrow" x1="180" y1="122" x2="180" y2="132" marker-end="url(#ah4)"/>
+            <rect class="box" x="30" y="138" width="300" height="50" rx="8"/><text class="lbl" x="180" y="161" text-anchor="middle">3. Napkin.ai diagram</text><text class="sub" x="180" y="179" text-anchor="middle">check: accurate, alt text added</text>
+            <line class="arrow" x1="180" y1="188" x2="180" y2="198" marker-end="url(#ah4)"/>
+            <rect class="box" x="30" y="204" width="300" height="50" rx="8"/><text class="lbl" x="180" y="227" text-anchor="middle">4. Gamma draft deck</text><text class="sub" x="180" y="245" text-anchor="middle">check: every slide has a title</text>
+            <line class="arrow" x1="180" y1="254" x2="180" y2="264" marker-end="url(#ah4)"/>
+            <rect class="box" x="30" y="270" width="300" height="50" rx="8"/><text class="lbl" x="180" y="293" text-anchor="middle">5. Canva polish</text><text class="sub" x="180" y="311" text-anchor="middle">check: Brand Kit colors pass contrast</text>
+            <line class="arrow" x1="180" y1="320" x2="180" y2="330" marker-end="url(#ah4)"/>
+            <rect class="box-hi" x="30" y="336" width="300" height="58" rx="8"/><text class="lbl" x="180" y="360" text-anchor="middle">6. Export and deploy</text><text class="sub" x="180" y="380" text-anchor="middle">PDF + PPTX, LMS + direct link</text>
+          </svg>
+          <figcaption>Figure 5. The capstone chain: every tool hand-off has a human check.</figcaption>
+          <p class="diagram-desc">Text description: step 1, choose a licensed or self-authored source and confirm your rights. Step 2, build a NotebookLM study guide and confirm each citation. Step 3, turn one key paragraph into a Napkin.ai diagram, check it for accuracy, and add alt text. Step 4, draft a Gamma deck and confirm every slide has a title. Step 5, polish in Canva with your Brand Kit and check color contrast. Step 6, export PDF and PPTX copies, post to the LMS with a direct link, and test on a phone.</p>
+        </figure>
+
+        <h3>Wrap-up: build your personal AI toolkit</h3>
+        <p>End the day with a short list you will actually use. For each task you do often, write down one tool, the export format you will keep, and where the master copy lives. Revisit the list each term, because tools, plans, and policies change.</p>
+        <div class="table-wrap" role="region" aria-labelledby="kit-cap" tabindex="0">
+          <table>
+            <caption id="kit-cap">Sample personal toolkit</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">Tool</th><th scope="col">Master copy</th><th scope="col">Lives in</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Study guide from my sources</th><td>NotebookLM</td><td>Document file</td><td>College cloud drive</td></tr>
+              <tr><th scope="row">Process diagram</th><td>Napkin.ai</td><td>SVG or PDF, plus source text</td><td>GitHub repository</td></tr>
+              <tr><th scope="row">Lecture deck</th><td>Gamma, then Canva</td><td>PPTX and PDF</td><td>LMS and cloud drive</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “It’s free, so it’s approved”</p>
+          <p>Free access says nothing about privacy approval. Check your college’s approved-tools list before any student information goes near a tool.</p>
+        </div>
+        <div class="tool practice" data-practice="p6"></div>
+        <label class="finish"><input type="checkbox" data-finish="s6">I finished this section</label>
+      </section>
+
+      <!-- PRACTICE ACTIVITY -->
+      <section class="lesson-sec" id="practice-activity" aria-labelledby="pa-title">
+        <h2 id="pa-title">Practice activity: release-readiness triage</h2>
+        <div class="tool">
+          <p class="task">Your task: decide whether each part of Tomás’s workflow is ready to release, needs a fix first, or must stop.</p>
+          <p>Tomás Reyes teaches a dental hygiene course. He built a unit on infection control with several tools. Choose one decision for each item; feedback appears right away and you can change your answer.</p>
+          <div id="triage-list" class="mc"></div>
+          <p class="score" id="triage-status" role="status" aria-live="polite"></p>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="triage-reset">Clear and try again</button></div>
+        </div>
+      </section>
+
+      <!-- GLOSSARY -->
+      <section class="lesson-sec" id="key-terms" aria-labelledby="kt-title">
+        <h2 id="kt-title">Key terms</h2>
+        <p class="task">Your task: say each definition to yourself, then select the card to check it.</p>
+        <p>Cards are grouped by topic. Select a card again to hide its definition.</p>
+        <div class="tool-actions"><button type="button" class="btn btn-secondary" id="show-all" aria-pressed="false">Show all definitions</button></div>
+        <p class="sr-only" id="gloss-status" role="status" aria-live="polite"></p>
+        <ul class="flip-grid" id="glossary"></ul>
+      </section>
+
+      <!-- SELF-CHECK -->
+      <section class="lesson-sec" id="self-check" aria-labelledby="sc-title">
+        <h2 id="sc-title">Check your understanding</h2>
+        <p class="task">Your task: answer all 10 questions, then select Check my answers to see why each choice is right or wrong.</p>
+        <p>This self-check is untimed, you can retry as often as you like, and it does not count toward your grade.</p>
+        <form id="quiz" class="tool" novalidate>
+          <div id="quiz-items" class="mc"></div>
+          <div class="tool-actions">
+            <button type="submit" class="btn btn-primary">Check my answers</button>
+            <button type="button" class="btn btn-secondary" id="quiz-reset">Clear and try again</button>
+          </div>
+          <p class="score" id="quiz-score" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- NEXT STEPS -->
+      <section class="lesson-sec" id="next-steps" aria-labelledby="ns-title">
+        <h2 id="ns-title">Next steps</h2>
+        <ul class="card-grid">
+          <li><article class="card d4" aria-labelledby="ns-act">
+            <div class="card-top"><span class="type-label type-activity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg>Activity 7</span></div>
+            <h3 id="ns-act">AI tool evaluation stations</h3>
+            <p>Rate two categories of AI tools on fit, exports, account needs, accessibility, and data handling with a shared checklist.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="activity07.html">Open<span class="sr-only"> Activity 7: AI tool evaluation stations</span></a></div>
+          </article></li>
+          <li><article class="card d4" aria-labelledby="ns-lab">
+            <div class="card-top"><span class="type-label type-lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"></use></svg>Lab 7</span></div>
+            <h3 id="ns-lab">Export and pilot a learning asset</h3>
+            <p>Export one asset from a specialist tool and test how students reach it, with a direct-link fallback.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="lab07.html">Open<span class="sr-only"> Lab 7: Export and pilot a learning asset</span></a></div>
+          </article></li>
+          <li><article class="card d4" aria-labelledby="ns-next">
+            <div class="card-top"><span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 8</span></div>
+            <h3 id="ns-next">Ethics</h3>
+            <p>Work through privacy, bias, integrity, and copyright cases and make your capstone release decision.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="lesson08.html">Open<span class="sr-only"> Lesson 8: Ethics</span></a></div>
+          </article></li>
+        </ul>
+        <div class="pager">
+          <a class="btn btn-secondary" href="lesson06.html">Previous<span class="sr-only">: Lesson 6, The AI Assessment Scale</span></a>
+          <a class="btn btn-secondary" href="index.html">Course home</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>AI-101: AI Fundamentals for Educators, Lesson 7 of 8</strong></p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+    </div>
+    <div>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* Theme toggle (same key and behavior as the launch page) */
+  var toggle = $('theme-toggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return !!(mq && mq.matches); }
+  function syncToggle(){ toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+  toggle.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ai101-theme', next); } catch(e) {}
+    syncToggle();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
+  syncToggle();
+
+  /* Section progress */
+  var KEY = 'ai101-lesson07-progress';
+  var SECS = ['s1','s2','s3','s4','s5','s6'];
+  var done = [];
+  try { var raw = localStorage.getItem(KEY); if (raw) { var parsed = JSON.parse(raw); if (Array.isArray(parsed)) done = parsed.filter(function(s){ return SECS.indexOf(s) !== -1; }); } } catch(e) { done = []; }
+  var boxes = document.querySelectorAll('[data-finish]');
+  function renderProgress(announce){
+    var n = done.length;
+    $('lesson-progress').value = n;
+    $('lesson-progress').textContent = n + ' of 6';
+    var msg = n + ' of 6 sections done';
+    if (n === 6) msg += '. Nice work: every section is complete.';
+    $('progress-text').textContent = msg;
+    SECS.forEach(function(s){
+      var li = document.querySelector('#roadmap-list [data-sec="' + s + '"]');
+      var on = done.indexOf(s) !== -1;
+      li.classList.toggle('rm-done', on);
+      li.querySelector('.rm-state').textContent = on ? ' (done)' : '';
+      li.querySelector('.rm-num').textContent = on ? '✓' : String(SECS.indexOf(s) + 1);
+    });
+  }
+  Array.prototype.forEach.call(boxes, function(b){
+    var s = b.getAttribute('data-finish');
+    b.checked = done.indexOf(s) !== -1;
+    b.addEventListener('change', function(){
+      if (b.checked) { if (done.indexOf(s) === -1) done.push(s); }
+      else { done = done.filter(function(x){ return x !== s; }); }
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {}
+      renderProgress();
+    });
+  });
+  renderProgress(false);
+
+  /* Shared multiple-choice renderer, used by section practice and the self-check */
+  function renderChoices(q, prefix){
+    var h = '<fieldset><legend>' + q.q + '</legend>';
+    q.options.forEach(function(o, i){
+      var id = prefix + '-o' + i;
+      h += '<div class="choice"><input type="radio" name="' + prefix + '" id="' + id + '" value="' + i + '"><label for="' + id + '">' + o.t + '</label></div>';
+    });
+    return h + '</fieldset>';
+  }
+  function explainAll(q, picked){
+    var h = '<ul>';
+    q.options.forEach(function(o, i){
+      var mark = o.ok ? '✓ Correct answer' : '✗ Not the best answer';
+      h += '<li><strong>' + mark + (i === picked ? ' (your choice)' : '') + ':</strong> ' + o.t + '. ' + o.why + '</li>';
+    });
+    return h + '</ul>';
+  }
+
+  var PRACTICE = {
+    p2: { obj: 'Objective 2', q: 'Practice: You want an Audio Overview of a document that includes students’ accommodation notes. Which criterion stops you first?', options: [
+      { t: 'Task fit', ok: false, why: 'NotebookLM does make Audio Overviews, so task fit passes. The problem is what is in the document.' },
+      { t: 'Cost', ok: false, why: 'The free plan allows a few Audio Overviews a day, so cost is not the blocker.' },
+      { t: 'Privacy', ok: true, why: 'Accommodation notes are part of education records protected by FERPA. Unless the tool is approved for that data, you stop here.' },
+      { t: 'Export', ok: false, why: 'Export matters later, but you should never reach that step with this document.' } ] },
+    p3: { obj: 'Objective 1', q: 'Practice: Which tool’s main strength is answering questions only from the files you upload, with links to the supporting passage?', options: [
+      { t: 'NotebookLM', ok: true, why: 'It is source-grounded and uses citation linking back to your sources.' },
+      { t: 'Napkin.ai', ok: false, why: 'Napkin.ai turns your text into visuals; it does not answer questions about sources.' },
+      { t: 'Gamma', ok: false, why: 'Gamma drafts decks and pages; it is not built for grounded question answering.' },
+      { t: 'Canva', ok: false, why: 'Canva is for design polish, templates, and brand consistency.' } ] },
+    p4: { obj: 'Objective 3', q: 'Practice: You need a lab safety handout that prints the same on every printer. Which format fits best?', options: [
+      { t: 'PDF', ok: true, why: 'A PDF fixes the layout so it prints the same everywhere. Tag it for screen readers before you post it.' },
+      { t: 'PNG', ok: false, why: 'A PNG is a picture, so its text is invisible to screen readers and it may print blurry.' },
+      { t: 'PPTX', ok: false, why: 'A PPTX is editable, but layouts can shift between programs and printers.' },
+      { t: 'A share link only', ok: false, why: 'A link is not a printable file, and it depends on the tool staying online.' } ] },
+    p5: { obj: 'Objective 4', q: 'Practice: Your embedded deck shows a blank box on the high school’s network. What is the best fix?', options: [
+      { t: 'Add a direct link to the same deck, with descriptive text, right under the embed', ok: true, why: 'A direct link is the standard fallback when a network or LMS blocks embeds.' },
+      { t: 'Make the frame taller', ok: false, why: 'Size does not help when the network blocks the content.' },
+      { t: 'Remove the frame title', ok: false, why: 'The title gives screen reader users a name for the frame; removing it adds a barrier.' },
+      { t: 'Tell students to use a home computer', ok: false, why: 'That shifts the problem to students and may not be possible for them.' } ] },
+    p6: { obj: 'Objective 5', q: 'Practice: Your only copy of a deck is a Gamma share link. Which risk does that create most directly?', options: [
+      { t: 'Vendor lock-in', ok: true, why: 'If the tool changes plans, removes links, or closes your account, your only copy goes with it.' },
+      { t: 'A FERPA violation', ok: false, why: 'Only if the deck holds student records. The link itself is a lock-in risk.' },
+      { t: 'A copyright violation', ok: false, why: 'Where a file lives does not change who owns its content.' },
+      { t: 'A hallucination', ok: false, why: 'Hallucination is about made-up content, not storage.' } ] }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-practice]'), function(box){
+    var id = box.getAttribute('data-practice'), q = PRACTICE[id];
+    box.innerHTML = '<h3>Quick practice <span class="tag">' + q.obj + '</span></h3>' +
+      '<p class="task">Your task: choose the best answer, then select Check answer.</p>' +
+      renderChoices(q, id) +
+      '<div class="tool-actions"><button type="button" class="btn btn-primary" data-check>Check answer</button><button type="button" class="btn btn-secondary" data-reset>Reset</button></div>' +
+      '<div class="fb" aria-live="polite"></div>';
+    var fb = box.querySelector('.fb');
+    box.querySelector('[data-check]').addEventListener('click', function(){
+      var sel = box.querySelector('input[name="' + id + '"]:checked');
+      fb.classList.remove('ok','no');
+      if (!sel) { fb.textContent = 'Choose an answer first, then select Check answer.'; return; }
+      var o = q.options[+sel.value];
+      fb.classList.add(o.ok ? 'ok' : 'no');
+      fb.innerHTML = '<strong>' + (o.ok ? '✓ Correct.' : '✗ Not quite.') + '</strong> ' + o.why;
+    });
+    box.querySelector('[data-reset]').addEventListener('click', function(){
+      Array.prototype.forEach.call(box.querySelectorAll('input'), function(i){ i.checked = false; });
+      fb.classList.remove('ok','no'); fb.textContent = '';
+    });
+  });
+
+  /* Explorer 1: tool chooser */
+  var TOOLS = {
+    research: { name: 'NotebookLM', fit: 'Strong: built to answer from your uploaded sources, with citations.',
+      cost: { free: 'Free with daily limits, such as 50 questions and 3 Audio Overviews a day. [VERIFY]', paid: 'Paid Google plans raise the daily limits. [VERIFY]' },
+      exp: { yes: 'Condition: copy the study guide into a document you own; that copy is your editable master.', no: 'Fine: keep a copied version anyway in case the notebook changes.' },
+      a11y: 'Post a transcript with any Audio Overview, and review the vendor’s accessibility report.' },
+    visual: { name: 'Napkin.ai', fit: 'Strong: turns a paragraph into diagram variants you can edit.',
+      cost: { free: 'Free plan: PNG and PDF exports with Napkin branding. [VERIFY]', paid: 'Paid plans remove branding and add SVG and PowerPoint export. [VERIFY]' },
+      exp: { yesfree: 'Condition: the free plan cannot export SVG or PPT, so you cannot edit the diagram in another tool. Keep your source text, or budget for a paid plan.', yespaid: 'Fine: export SVG for web pages or PPT for slides; both stay editable.', no: 'Fine: a PNG or PDF works for a finished copy.' },
+      a11y: 'Write alt text that states what the diagram shows; text inside a PNG is invisible to screen readers.' },
+    deck: { name: 'Gamma', fit: 'Strong: drafts a full deck from a prompt, outline, or pasted text.',
+      cost: { free: 'Free plan exports PDF, PPTX, and PNG with “Made with Gamma” branding. [VERIFY]', paid: 'Paid plans remove the branding and allow longer decks. [VERIFY]' },
+      exp: { yes: 'Condition: export PPTX, then fix layouts, because cards do not map one-to-one to slides.', no: 'Fine: a PDF keeps the exact look.' },
+      a11y: 'After export, check slide titles, reading order, and alt text.' },
+    polish: { name: 'Canva', fit: 'Strong: templates and a Brand Kit give consistent, print-ready designs.',
+      cost: { free: 'Condition: Canva Free has limited features. Canva Education is free only for verified K-12 teachers; college faculty may need Pro or a campus license. [VERIFY]', paid: 'Pro or a campus license unlocks the Brand Kit and premium templates. [VERIFY]' },
+      exp: { yes: 'Condition: export PPTX for slides if available, or keep the design shared inside Canva with a PDF backup. [VERIFY]', no: 'Fine: export a PDF for print.' },
+      a11y: 'Check that Brand Kit colors pass contrast, and add alt text before exporting.' },
+    host: { name: 'GitHub Pages', fit: 'Strong: hosts your own HTML and SVG files as a public website.',
+      cost: { free: 'Free for public repositories. [VERIFY]', paid: 'Paid plans add options such as private repositories. [VERIFY]' },
+      exp: { yes: 'Fine: your files are already standard HTML, SVG, or PDF, so there is nothing to export.', no: 'Fine: your files are already the export.' },
+      a11y: 'Accessibility depends on the files you publish; run WAVE or axe on every page.' }
+  };
+  function radio(name){ var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+  function tcState(){ return { task: $('tc-task').value, data: radio('tc-data'), budget: radio('tc-budget'), edit: radio('tc-edit') }; }
+  var tcTimer = null;
+  function tcUpdate(){
+    var s = tcState(), t = TOOLS[s.task];
+    var privacy, verdict, cond = 0;
+    if (s.data === 'id') { privacy = 'Stop: names, grades, and IDs are education records under FERPA. Use only a tool your college has approved for that data, or remove the student information.'; }
+    else if (s.data === 'deid') { privacy = 'Condition: confirm that no combination of details (course, date, unusual case) could identify a student.'; cond++; }
+    else { privacy = 'Pass: no student information is involved.'; }
+    var cost = t.cost[s.budget]; if (cost.indexOf('Condition') === 0) cond++;
+    var exp;
+    if (s.task === 'visual') exp = s.edit === 'yes' ? (s.budget === 'free' ? t.exp.yesfree : t.exp.yespaid) : t.exp.no;
+    else exp = t.exp[s.edit];
+    if (exp.indexOf('Condition') === 0) cond++;
+    if (s.data === 'id') verdict = '✗ Stop: ' + t.name + ' fits the task, but privacy blocks it.';
+    else if (cond) verdict = '✓ Go with conditions: ' + t.name + ' (' + cond + ' condition' + (cond > 1 ? 's' : '') + ' to handle).';
+    else verdict = '✓ Go: ' + t.name + ' meets every criterion for these settings.';
+    $('tc-verdict').textContent = verdict;
+    var rows = [['Task fit', t.fit], ['Cost', cost], ['Privacy', privacy], ['Export', exp], ['Accessibility', t.a11y]];
+    $('tc-dl').innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    clearTimeout(tcTimer);
+    tcTimer = setTimeout(function(){ $('tc-explain').textContent = 'Updated. ' + verdict + (s.data === 'id' ? ' Privacy is a gate: it overrides task fit and cost.' : ' Read the conditions above before you build.'); }, 300);
+  }
+  ['tc-task'].forEach(function(id){ $(id).addEventListener('change', tcUpdate); });
+  Array.prototype.forEach.call(document.querySelectorAll('#explorer-1 input[type=radio]'), function(r){ r.addEventListener('change', tcUpdate); });
+  $('tc-reset').addEventListener('click', function(){
+    $('tc-task').value = 'research'; $('tc-data-none').checked = true; $('tc-budget-free').checked = true; $('tc-edit-yes').checked = true;
+    ['tc1-fb','tc2-fb','tc3-fb'].forEach(function(id){ $(id).textContent = ''; });
+    tcUpdate();
+  });
+  tcUpdate();
+
+  /* Explorer 2: export planner */
+  function exportPlan(src, dest, pri){
+    var P = { fmt: '', keep: '', lose: '', a11y: '', plan: '' };
+    if (src === 'notebooklm') {
+      if (dest === 'print') { P.fmt = 'Copy into a document, then save a tagged PDF'; P.keep = 'Your edited text and headings'; P.lose = 'Live citation links'; }
+      else if (dest === 'present') { P.fmt = 'Copy key points into a PPTX deck you build'; P.keep = 'Full editing'; P.lose = 'NotebookLM is not a slide tool, so layout is up to you'; }
+      else { P.fmt = 'HTML: paste the guide into an LMS or web page'; P.keep = 'Headings, links, and editing'; P.lose = 'Live citation links back to the notebook'; }
+      P.a11y = 'Keep real headings; post a transcript with any Audio Overview.'; P.plan = 'Free accounts have daily limits. [VERIFY]';
+    } else if (src === 'napkin') {
+      if (dest === 'web' || (pri === 'edit' && dest !== 'print')) { P.fmt = dest === 'present' ? 'PPT (or SVG) on a paid plan; PNG on free' : 'SVG'; P.keep = 'Sharp edges at any zoom and editable shapes'; P.lose = 'Little; some fonts may substitute'; P.plan = 'SVG and PPT export need a paid plan; free accounts get PNG or PDF with branding. [VERIFY]'; }
+      else { P.fmt = 'PDF'; P.keep = 'The exact look for print'; P.lose = 'Easy editing'; P.plan = 'PDF export is on the free plan, with branding. [VERIFY]'; }
+      if (dest === 'lms' && pri === 'look') { P.fmt = 'PNG at high resolution'; P.keep = 'The exact look in any LMS'; P.lose = 'Editing and sharpness at high zoom'; P.plan = 'PNG export is on the free plan, with branding. [VERIFY]'; }
+      P.a11y = 'Write alt text that states the process the diagram shows.';
+    } else if (src === 'gamma') {
+      if (dest === 'present' && pri === 'edit') { P.fmt = 'PPTX'; P.keep = 'Editing in PowerPoint or Google Slides'; P.lose = 'Some layouts and fonts; cards must be fixed into slides'; }
+      else if (dest === 'web') { P.fmt = pri === 'edit' ? 'Share link plus a PPTX master copy' : 'Share link or embed, plus a PDF backup'; P.keep = 'Gamma’s scrolling design'; P.lose = 'Control: the link depends on Gamma'; }
+      else { P.fmt = 'PDF'; P.keep = 'The exact look, one card per page'; P.lose = 'Easy editing'; }
+      P.a11y = 'Check slide titles, reading order, and alt text after export.'; P.plan = 'Free exports carry “Made with Gamma” branding. [VERIFY]';
+    } else {
+      if (dest === 'present' && pri === 'edit') { P.fmt = 'PPTX'; P.keep = 'Editing in PowerPoint'; P.lose = 'Some Canva-only effects'; P.plan = 'Confirm PPTX export on your plan. [VERIFY]'; }
+      else if (dest === 'web' && pri === 'edit') { P.fmt = 'SVG for graphics, or HTML text you build around PNG images'; P.keep = 'Sharp graphics'; P.lose = 'Some effects'; P.plan = 'SVG export may need a paid plan. [VERIFY]'; }
+      else { P.fmt = 'PDF'; P.keep = 'Exact layout, print-ready'; P.lose = 'Easy editing outside Canva'; P.plan = 'PDF export is on Canva Free. [VERIFY]'; }
+      P.a11y = 'Check Brand Kit contrast and add alt text before exporting.';
+    }
+    return P;
+  }
+  var epTimer = null;
+  function epUpdate(){
+    var src = $('ep-src').value, dest = $('ep-dest').value, pri = radio('ep-pri');
+    var P = exportPlan(src, dest, pri);
+    $('ep-verdict').textContent = 'Recommended: ' + P.fmt;
+    var rows = [['You keep', P.keep], ['You lose', P.lose], ['Accessibility to-do', P.a11y], ['Plan note', P.plan]];
+    $('ep-dl').innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    clearTimeout(epTimer);
+    epTimer = setTimeout(function(){ $('ep-explain').textContent = 'Updated. Recommended format: ' + P.fmt + '. You keep ' + P.keep.toLowerCase() + '; you lose ' + P.lose.toLowerCase() + '.'; }, 300);
+    return P;
+  }
+  ['ep-src','ep-dest'].forEach(function(id){ $(id).addEventListener('change', epUpdate); });
+  Array.prototype.forEach.call(document.querySelectorAll('#explorer-2 input[type=radio]'), function(r){ r.addEventListener('change', epUpdate); });
+  $('ep-reset').addEventListener('click', function(){
+    $('ep-src').value = 'gamma'; $('ep-dest').value = 'present'; $('ep-pri-edit').checked = true;
+    ['ep1-fb','ep2-fb','ep3-fb'].forEach(function(id){ $(id).textContent = ''; });
+    epUpdate();
+  });
+  epUpdate();
+
+  /* Missions */
+  var MISSIONS = {
+    tc1: function(){ var s = tcState(); return s.data === 'id' ? [true, 'Privacy caused the Stop. Names, grades, and IDs are FERPA-protected records, and privacy is a gate that overrides every other criterion.'] : [false, 'Not yet. Change the student information setting. Which kind of data turns a tool from “Go” into “Stop”?']; },
+    tc2: function(){ var s = tcState(); return (s.task === 'visual' && s.budget === 'free' && s.edit === 'yes') ? [true, 'The export condition appears: Napkin.ai’s free plan exports only PNG and PDF, so you cannot edit the diagram in another tool. Keep your source text or budget for a paid plan.'] : [false, 'Not yet. Choose the diagram task, Free plans only, and “I must edit it in another tool.”']; },
+    tc3: function(){ var s = tcState(); return s.task === 'host' ? [true, 'With GitHub Pages you publish your own HTML, SVG, and PDF files, so they are already in standard formats you control.'] : [false, 'Not yet. Which task publishes files you already own instead of creating them inside a tool?']; },
+    ep1: function(){ var P = epUpdate(); return ($('ep-src').value === 'napkin' && $('ep-dest').value === 'web' && P.fmt === 'SVG') ? [true, 'SVG is a vector format, so the diagram stays sharp at 400 percent zoom and can carry a title and description. Note that SVG export needs a paid Napkin.ai plan.'] : [false, 'Not yet. Choose Napkin.ai diagram and A public website, then read the recommended format.']; },
+    ep2: function(){ var P = epUpdate(); return ($('ep-src').value === 'gamma' && $('ep-dest').value === 'present' && P.fmt === 'PPTX') ? [true, 'PPTX keeps the deck editable in PowerPoint. Warn your colleague that some cards will need layout fixes.'] : [false, 'Not yet. Choose Gamma deck, the slides destination, and Keep it editable.']; },
+    ep3: function(){ var P = epUpdate(); return P.fmt.indexOf('PDF') === 0 || P.fmt.indexOf('Copy into a document') === 0 ? [true, 'PDF keeps the exact look on every screen and printer. You give up easy editing, so keep an editable master copy too.'] : [false, 'Not yet. Try a printed handout, or choose Keep the exact look.']; }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mission]'), function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-mission'), r = MISSIONS[id]();
+      $(id + '-fb').textContent = (r[0] ? '✓ Mission complete. ' : '✗ Not quite. ') + r[1];
+    });
+  });
+
+  /* Practice activity: triage (Objective 5) */
+  var CHOICES = ['Release', 'Fix first', 'Stop'];
+  var TRIAGE = [
+    { t: 'He built a NotebookLM notebook from a public infection-control guideline and checked three citations against the source.', a: 0, why: ['The source is public, and he verified citations. This part is ready.', 'Nothing needs fixing: the source is allowed and the citations were checked.', 'No privacy or copyright problem exists here, so there is no reason to stop.'] },
+    { t: 'To make “personalized” study guides, he uploaded a spreadsheet of student names and quiz scores to NotebookLM on his personal Google account.', a: 2, why: ['Student names and scores are FERPA-protected records. A personal account is not approved for them.', 'This cannot be fixed after the fact by editing; the upload itself is the problem. Stop, delete the notebook, and talk with your privacy office.', 'Correct to stop: identifiable student records went into an unapproved account.'] },
+    { t: 'His Napkin.ai diagram is posted as a PNG with no alt text.', a: 1, why: ['A screen reader user would get nothing from the image, so it is not ready.', 'Add alt text that states what the diagram shows. Then it is ready.', 'There is no privacy or rights problem, so stopping is too strong; a quick fix solves it.'] },
+    { t: 'His Gamma deck exists only as a share link. He has no PDF or PPTX copy.', a: 1, why: ['It works today, but one plan change could remove his only copy.', 'Export a PPTX master and a PDF, and store them outside Gamma. That removes the lock-in risk.', 'Nothing harmful has happened, so a fix is enough.'] },
+    { t: 'He posted an Audio Overview in the LMS without a transcript.', a: 1, why: ['Students who are deaf or hard of hearing cannot use audio alone, so it is not ready.', 'Post a reviewed transcript next to the audio. Then it is ready.', 'A transcript fixes the barrier, so stopping is too strong.'] },
+    { t: 'His GitHub repository README names his sources, lists the AI tools he used, and states a CC BY 4.0 license.', a: 0, why: ['This is good practice: clear sources, disclosure, and an open license.', 'Nothing is missing for release.', 'There is no reason to stop; the README reduces risk.'] }
+  ];
+  var tl = $('triage-list');
+  tl.innerHTML = TRIAGE.map(function(it, i){
+    var h = '<fieldset class="triage-item"><legend>Item ' + (i + 1) + '</legend><p>' + it.t + '</p><div class="triage-choices">';
+    CHOICES.forEach(function(c, j){ var id = 'tr' + i + '-' + j; h += '<div class="choice"><input type="radio" name="tr' + i + '" id="' + id + '" value="' + j + '"><label for="' + id + '">' + c + '</label></div>'; });
+    return h + '</div><p class="fb" id="tr' + i + '-fb"></p></fieldset>';
+  }).join('');
+  function triageScore(){
+    var answered = 0, right = 0;
+    TRIAGE.forEach(function(it, i){ var v = radio('tr' + i); if (v !== null) { answered++; if (+v === it.a) right++; } });
+    return [answered, right];
+  }
+  Array.prototype.forEach.call(tl.querySelectorAll('input'), function(inp){
+    inp.addEventListener('change', function(){
+      var i = +inp.name.slice(2), j = +inp.value, it = TRIAGE[i], ok = j === it.a, fb = $('tr' + i + '-fb');
+      fb.classList.remove('ok','no'); fb.classList.add(ok ? 'ok' : 'no');
+      fb.innerHTML = '<strong>' + (ok ? '✓ Correct.' : '✗ Not quite.') + '</strong> ' + it.why[j] + (ok ? '' : ' The best call is “' + CHOICES[it.a] + '.”');
+      var sc = triageScore();
+      $('triage-status').textContent = 'Item ' + (i + 1) + ': ' + (ok ? 'correct' : 'not quite') + '. ' + sc[1] + ' of ' + TRIAGE.length + ' correct so far, ' + sc[0] + ' answered.';
+    });
+  });
+  $('triage-reset').addEventListener('click', function(){
+    Array.prototype.forEach.call(tl.querySelectorAll('input'), function(x){ x.checked = false; });
+    TRIAGE.forEach(function(it, i){ var fb = $('tr' + i + '-fb'); fb.textContent = ''; fb.classList.remove('ok','no'); });
+    $('triage-status').textContent = 'Cleared. All items are unanswered.';
+  });
+
+  /* Glossary flip cards */
+  var GLOSSARY = [
+    ['General concepts', 'Specialist AI tool', 'An application built for one narrow job, such as making slides, diagrams, or research summaries, unlike a general-purpose chatbot.'],
+    ['General concepts', 'Tool-selection criteria', 'The factors used to compare tools: fit to the task, cost, data privacy, export options, accessibility, and how long the work stays usable.'],
+    ['General concepts', 'Export', 'Saving work out of a platform in a standard format (PDF, PPTX, PNG, SVG, HTML) so it can be used elsewhere.'],
+    ['General concepts', 'Vendor lock-in', 'Depending on one platform so heavily that moving your content out becomes hard or impossible.'],
+    ['General concepts', 'Interoperability', 'How easily content made in one tool can be used in another.'],
+    ['General concepts', 'Deployment', 'Putting finished content where learners can reach it, such as an LMS, a public link, an embed, or a hosted website.'],
+    ['General concepts', 'Embed code', 'An HTML snippet that shows outside content inside another page or LMS module.'],
+    ['General concepts', 'Freemium tier', 'A free plan with limits on features, exports, or usage. Paid tiers lift those limits.'],
+    ['NotebookLM', 'Source-grounded AI', 'An AI that answers only from documents you upload, which lowers the risk of made-up answers.'],
+    ['NotebookLM', 'Notebook', 'A workspace holding a set of sources plus the notes and outputs created from them.'],
+    ['NotebookLM', 'Citation linking', 'Answers that point back to the exact passage in your sources that supports them.'],
+    ['NotebookLM', 'Audio Overview', 'A podcast-style spoken summary generated from the sources in a notebook.'],
+    ['NotebookLM', 'Study guide / briefing doc', 'Structured summaries generated automatically from your sources.'],
+    ['Napkin.ai', 'Text-to-visual generation', 'Turning a passage of text into a diagram, flowchart, or infographic.'],
+    ['Napkin.ai', 'Visual variant', 'One of several alternative designs the tool offers for the same text.'],
+    ['Napkin.ai', 'Vector format (SVG)', 'An image format that scales to any size without losing quality. It is best for diagrams.'],
+    ['Gamma', 'AI-generated deck', 'A presentation built from a prompt, an outline, or pasted text.'],
+    ['Gamma', 'Card', 'Gamma’s flexible unit of content, which works as a slide, a document section, or a web block.'],
+    ['Gamma', 'Theme', 'A preset visual style applied across a whole deck or document.'],
+    ['Canva', 'Template', 'A pre-designed layout you customize with your own content.'],
+    ['Canva', 'Brand Kit', 'Saved institutional colors, fonts, and logos, applied the same way across designs.'],
+    ['Canva', 'Magic Studio', 'Canva’s set of AI features for writing, image generation, and design editing.'],
+    ['GitHub', 'Repository (repo)', 'A project folder that tracks every version of its files.'],
+    ['GitHub', 'Commit', 'A saved snapshot of changes, with a message describing what changed.'],
+    ['GitHub', 'GitHub Pages', 'Free hosting that turns a repository into a public website.'],
+    ['GitHub', 'README', 'The main description file of a repository, which also serves as its landing page.'],
+    ['GitHub', 'Open Educational Resource (OER) licensing', 'Attaching an open license, such as Creative Commons, so others can reuse your materials.'],
+    ['Responsible use', 'FERPA', 'The Family Educational Rights and Privacy Act, a U.S. law that protects students’ education records, such as grades and IDs.'],
+    ['Responsible use', 'Accessibility Conformance Report (VPAT)', 'A vendor’s report on how well its product meets accessibility standards, often built on the Voluntary Product Accessibility Template.']
+  ];
+  var g = $('glossary');
+  g.innerHTML = GLOSSARY.map(function(x, i){
+    return '<li><button type="button" class="flip" aria-expanded="false" id="gl' + i + '"><span class="group-label">' + x[0] + '</span><span class="term">' + x[1] + '</span><span class="flip-hint">Select to show definition</span><span class="def" hidden>' + x[2] + '</span></button></li>';
+  }).join('');
+  function setCard(btn, open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.def').hidden = !open;
+    btn.querySelector('.flip-hint').textContent = open ? 'Select to hide definition' : 'Select to show definition';
+  }
+  var cards = g.querySelectorAll('.flip');
+  Array.prototype.forEach.call(cards, function(btn){
+    btn.addEventListener('click', function(){ setCard(btn, btn.getAttribute('aria-expanded') !== 'true'); });
+  });
+  $('show-all').addEventListener('click', function(){
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    this.textContent = on ? 'Hide all definitions' : 'Show all definitions';
+    Array.prototype.forEach.call(cards, function(c){ setCard(c, on); });
+    $('gloss-status').textContent = on ? 'All ' + cards.length + ' definitions shown.' : 'All definitions hidden.';
+  });
+
+  /* Self-check: 10 questions, each mapped to one objective */
+  var QUIZ = [
+    { obj: 1, q: '1. A culinary instructor wants students to ask questions that are answered only from the program’s food-safety manual, with a link to the supporting passage. Which tool fits best?', options: [
+      { t: 'NotebookLM', ok: true, why: 'It is source-grounded and links each answer to the passage that supports it.' },
+      { t: 'Napkin.ai', ok: false, why: 'It turns text into diagrams; it does not answer questions from a manual.' },
+      { t: 'Gamma', ok: false, why: 'It drafts decks and pages, not grounded question answering.' },
+      { t: 'Canva', ok: false, why: 'It is a design tool for templates and branding.' } ] },
+    { obj: 1, q: '2. Which statement best compares Gamma and Canva for building a lecture deck?', options: [
+      { t: 'Gamma drafts a deck fast from a prompt or outline; Canva adds polish with templates and a Brand Kit', ok: true, why: 'This matches each tool’s main strength, and it is why many faculty draft in one and polish in the other.' },
+      { t: 'Canva can only open files made in Gamma', ok: false, why: 'Canva works on its own and can import common files such as PPTX.' },
+      { t: 'Gamma has a Brand Kit and Canva does not', ok: false, why: 'The Brand Kit is a Canva feature; Gamma uses themes.' },
+      { t: 'Both answer only from your uploaded sources, with citations', ok: false, why: 'That describes source-grounded tools such as NotebookLM.' } ] },
+    { obj: 2, q: '3. An automotive instructor needs a diagram of the brake hydraulic system from one paragraph, for a printed handout. The budget is free plans only. What is the best plan?', options: [
+      { t: 'Use Napkin.ai and export a PDF or PNG on the free plan, keeping the source paragraph as the master', ok: true, why: 'Napkin.ai fits the task, its free plan exports PDF and PNG, and keeping the paragraph protects against lock-in.' },
+      { t: 'Ask a general chatbot to describe the diagram in words', ok: false, why: 'That gives text, not a diagram, so it fails task fit.' },
+      { t: 'Use NotebookLM to make an Audio Overview', ok: false, why: 'Audio does not produce a printed diagram.' },
+      { t: 'Buy a paid plan to export SVG for printing', ok: false, why: 'SVG is not needed for print, so paying fails the cost criterion here.' } ] },
+    { obj: 2, q: '4. Two tools both make good decks. Tool A is free, exports only a share link, and has no accessibility report. Tool B is approved by your college, exports PDF and PPTX, and publishes an accessibility report. Which should you choose?', options: [
+      { t: 'Tool B, because export and accessibility outweigh a small cost difference', ok: true, why: 'Tool B passes privacy, export, and accessibility. Tool A’s low cost does not make up for lock-in and unknown accessibility.' },
+      { t: 'Tool A, because free always wins', ok: false, why: 'Cost is only one of five criteria.' },
+      { t: 'Tool A, because a share link is easier for students', ok: false, why: 'A share link-only tool creates lock-in and gives no file you control.' },
+      { t: 'Either one, because both make good decks', ok: false, why: 'Task fit alone does not decide; the other criteria separate them.' } ] },
+    { obj: 3, q: '5. A process diagram will appear on your GitHub Pages site, and it must stay sharp when students zoom to 400 percent. Which format should you export?', options: [
+      { t: 'SVG, with a title and description', ok: true, why: 'Vector images stay sharp at any size and can carry text alternatives.' },
+      { t: 'PNG', ok: false, why: 'Raster images blur or show steps when zoomed far in.' },
+      { t: 'JPG', ok: false, why: 'JPG is also raster and adds compression blur to lines and text.' },
+      { t: 'PPTX', ok: false, why: 'A slide file is not a web image.' } ] },
+    { obj: 3, q: '6. A colleague will revise your Gamma deck in PowerPoint next term. What should you hand over?', options: [
+      { t: 'A PPTX export, with a note that some cards need layout fixes', ok: true, why: 'PPTX keeps it editable in PowerPoint, and the note warns about card-to-slide changes.' },
+      { t: 'A PDF export', ok: false, why: 'A PDF keeps the look but is hard to edit.' },
+      { t: 'One PNG per card', ok: false, why: 'Images cannot be edited as slides.' },
+      { t: 'The share link only', ok: false, why: 'Your colleague cannot open a share link in PowerPoint, and the link depends on Gamma.' } ] },
+    { obj: 4, q: '7. Your LMS shows a blank box where an embedded deck should be. What is the best response?', options: [
+      { t: 'Add a clearly labeled direct link to the deck under the embed, and keep a PDF in the module', ok: true, why: 'A direct link and a file copy give every student a working route.' },
+      { t: 'Delete the module page', ok: false, why: 'That removes the content instead of fixing access.' },
+      { t: 'Change the frame size', ok: false, why: 'Size does not fix a blocked embed.' },
+      { t: 'Ask students to find the deck on the vendor’s website', ok: false, why: 'Students should not have to search outside the course for required material.' } ] },
+    { obj: 4, q: '8. Your GitHub account is rgarcia-mvcc. You turned on GitHub Pages for a public repository named hvac-unit. What address will students use?', options: [
+      { t: 'https://rgarcia-mvcc.github.io/hvac-unit/', ok: true, why: 'Project sites follow the pattern username.github.io/repository-name.' },
+      { t: 'https://github.com/rgarcia-mvcc/hvac-unit', ok: false, why: 'That is the repository’s code page, not the published website.' },
+      { t: 'https://hvac-unit.github.com/', ok: false, why: 'GitHub Pages addresses start with your username and use github.io.' },
+      { t: 'https://pages.github.com/hvac-unit', ok: false, why: 'That is not how GitHub Pages builds addresses.' } ] },
+    { obj: 5, q: '9. A colleague plans to upload a spreadsheet of student names and grades to NotebookLM on a personal account to write individual feedback. What is the best judgment?', options: [
+      { t: 'Stop: those are FERPA-protected records, and a personal account is not an approved tool for them', ok: true, why: 'Privacy is a gate. Use an approved tool or remove all identifying data.' },
+      { t: 'Go ahead, because NotebookLM only answers from uploaded sources', ok: false, why: 'Being source-grounded is about accuracy, not privacy approval.' },
+      { t: 'Go ahead, as long as the notebook is not shared', ok: false, why: 'Uploading the records to an unapproved account is the problem, shared or not.' },
+      { t: 'Go ahead, but delete the notebook afterward', ok: false, why: 'Deleting later does not undo an unapproved disclosure.' } ] },
+    { obj: 5, q: '10. Which change most reduces vendor lock-in across your whole workflow?', options: [
+      { t: 'Keep your source text and export master copies (PPTX, PDF, SVG, HTML) to storage you control', ok: true, why: 'If any tool changes, you can still open, edit, and redeploy your work.' },
+      { t: 'Pay for premium plans on every tool', ok: false, why: 'Paying lifts limits but still leaves your only copy inside each tool.' },
+      { t: 'Use one tool for every task', ok: false, why: 'That concentrates the risk in one vendor.' },
+      { t: 'Share everything by link', ok: false, why: 'Links depend on the vendor, which is lock-in.' } ] }
+  ];
+  var qi = $('quiz-items');
+  qi.innerHTML = QUIZ.map(function(q, i){
+    return '<div class="quiz-q">' + renderChoices(q, 'q' + i) + '<p class="sr-only">Tests objective ' + q.obj + '.</p><div class="q-feedback fb" id="q' + i + '-fb"></div></div>';
+  }).join('');
+  $('quiz').addEventListener('submit', function(e){
+    e.preventDefault();
+    var right = 0, answered = 0;
+    QUIZ.forEach(function(q, i){
+      var v = radio('q' + i), fb = $('q' + i + '-fb');
+      fb.classList.remove('ok','no');
+      if (v === null) { fb.classList.add('no'); fb.innerHTML = '<strong>✗ Not answered.</strong> Here is why each choice is right or wrong:' + explainAll(q, -1); return; }
+      answered++;
+      var ok = q.options[+v].ok; if (ok) right++;
+      fb.classList.add(ok ? 'ok' : 'no');
+      fb.innerHTML = '<strong>' + (ok ? '✓ Correct.' : '✗ Not quite.') + '</strong> (Objective ' + q.obj + ')' + explainAll(q, +v);
+    });
+    $('quiz-score').textContent = 'You scored ' + right + ' of ' + QUIZ.length + (answered < QUIZ.length ? ' (' + (QUIZ.length - answered) + ' unanswered)' : '') + '. Review the feedback under each question. This score is not recorded.';
+  });
+  $('quiz-reset').addEventListener('click', function(){
+    $('quiz').reset();
+    QUIZ.forEach(function(q, i){ var fb = $('q' + i + '-fb'); fb.textContent = ''; fb.classList.remove('ok','no'); });
+    $('quiz-score').textContent = 'Cleared. All 10 questions are ready for another try.';
+  });
+})();
+</script>
+</body>
+</html>
