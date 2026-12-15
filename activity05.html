@@ -1509,11 +1509,11 @@ window.ACTIVITY = (function(){
     var pct = renderResults();
     state.lastPct = pct;
     state.savedAt = state.gradedAt;
-    var r = persist(staleArmed);
+    var r = persist(false);
     if (r === true) { staleArmed = false; dirty = false; refresh(); say('Graded: ' + pct + ' percent. Your work is saved.'); }
     else {
       state.savedAt = prev.s; dirty = true; refresh();
-      if (r === 'stale') { staleArmed = true; say('Graded: ' + pct + ' percent, but it was not saved. ' + STALE_MSG); }
+      if (r === 'stale') { staleArmed = true; say('Graded: ' + pct + ' percent, but it was not saved. Another tab or window saved newer work for this activity. Reload this page to see that work, or select Save to replace it with the work on this page.'); }
       else say('Graded: ' + pct + ' percent, but this browser blocked saving. Print your work instead.');
     }
     var hd = $('results-title'); hd.focus();
