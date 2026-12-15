@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8: AI Ethics | AI-101 AI Fundamentals for Educators</title>
+<meta name="description" content="Lesson 8 of AI-101: AI Fundamentals for Educators. Build a shared vocabulary for AI ethics and apply it to academic integrity, AI detection, bias, student data privacy, verification, and overreliance, then write a tiered AI-use policy.">
+<script>(function(){try{var t=localStorage.getItem('ai101-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#7a859b; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab; --primary-tint:#e7eefb;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff; --flag:#b0233a;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb;
+  color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem;margin-top:1.6rem}
+h4{font-size:1.05rem;margin-top:1.1rem}
+p{margin:0 0 .9em;max-width:70ch}
+ul,ol{max-width:70ch}
+li{margin:.25rem 0}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:.75rem}
+code,pre,kbd{font-family:Consolas,"Courier New",monospace;font-size:.95em}
+
+/* header (from launch page) */
+.site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+.theme-toggle .i-sun{display:none}
+.theme-toggle[aria-pressed="true"] .i-sun{display:inline}
+.theme-toggle[aria-pressed="true"] .i-moon{display:none}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav and breadcrumb */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem;max-width:none}
+.page-nav li{margin:0}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.breadcrumb ol{list-style:none;margin:0;padding:.6rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .4rem;font-size:.95rem;max-width:none}
+.breadcrumb li{margin:0;display:inline-flex;align-items:center;gap:.4rem}
+.breadcrumb a{display:inline-block;padding:.25rem 0;min-height:1.5rem}
+.breadcrumb .sep{color:var(--muted)}
+.breadcrumb [aria-current="page"]{font-weight:700}
+
+/* hero (from launch page) */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(1.5rem,4vw,3rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.hero .subtitle{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.2rem}
+.hero-summary{font-size:1.1rem}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;max-width:none}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700;margin:0}
+.hero-fig{margin:0}
+.hero-art,.art{width:100%;height:auto;display:block}
+.hero-art .box,.art .box{fill:var(--card);stroke:var(--border-strong);stroke-width:1.5}
+.hero-art .box-hi,.art .box-hi{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.hero-art .lbl,.art .lbl{font-family:Georgia,serif;font-size:17px;font-weight:700;fill:var(--heading)}
+.hero-art .sub,.art .sub{font-family:Arial,sans-serif;font-size:12.5px;fill:var(--muted)}
+.hero-art .arrow,.art .arrow{stroke:var(--primary);stroke-width:2.5;fill:none}
+.hero-art .head,.art .head{fill:var(--primary)}
+.hero-art .ring{fill:none;stroke:var(--primary);stroke-width:2}
+.art .grid{stroke:var(--border-strong);stroke-width:1;fill:none}
+.art .shape{fill:var(--primary)}
+.art .shape-alt{fill:var(--accent)}
+.hero-fig figcaption{font-size:.92rem;color:var(--muted);margin-top:.4rem;text-align:center}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-fig{max-width:24rem}}
+@media (max-width:30rem){.hero-art .sub{display:none}}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem;margin:0}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:1rem 0 .35rem!important}
+.outcomes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;max-width:none}
+.outcomes li{margin:0;font-size:.9rem;font-weight:700;color:var(--primary);background:var(--primary-tint);border:1.5px solid var(--primary);border-radius:.3rem;padding:.15rem .6rem}
+
+/* lesson layout and roadmap */
+.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;padding-top:2rem;padding-bottom:2rem}
+@media (min-width:64rem){
+  .lesson-layout{grid-template-columns:16.5rem minmax(0,1fr)}
+  .roadmap{position:sticky;top:6rem;align-self:start;max-height:calc(100vh - 7rem);overflow:auto}
+}
+@media (max-height:32rem){.roadmap{position:static;max-height:none}}
+.roadmap{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem 1.1rem}
+.roadmap h2{font-size:1.2rem;margin-bottom:.4rem}
+.roadmap ol,.roadmap ul{list-style:none;margin:.5rem 0;padding:0}
+.roadmap li{margin:0}
+.roadmap a{display:flex;align-items:center;gap:.5rem;min-height:2.5rem;padding:.25rem .2rem;line-height:1.3}
+.roadmap .rm-num{flex:none;display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.3rem;border:1.5px solid var(--control-border);font-weight:700;font-size:.9rem;color:var(--text)}
+.roadmap .rm-done .rm-num{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.roadmap .rm-extra{border-top:1px solid var(--border);margin-top:.5rem;padding-top:.5rem}
+.progress-wrap label{display:block;font-weight:700;font-size:.95rem;margin-bottom:.25rem}
+progress{width:100%;height:1rem;accent-color:var(--accent);border:1px solid var(--border-strong);border-radius:.3rem;background:var(--surface)}
+.progress-text{margin:.35rem 0 0;font-weight:700;font-size:.95rem}
+main section.lesson-sec{padding:0 0 2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--border)}
+main section.lesson-sec:last-child{border-bottom:0}
+.sec-kicker{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.finish{display:flex;align-items:center;gap:.7rem;margin-top:1.75rem;padding:.75rem 1rem;border:2px dashed var(--control-border);border-radius:.4rem;font-weight:700;max-width:30rem}
+.finish input{width:1.5rem;height:1.5rem;accent-color:var(--accent);margin:0;flex:none}
+
+/* content blocks */
+.callout{background:var(--card);border:1px solid var(--border-strong);border-left:8px solid var(--c,var(--primary));border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0;max-width:72ch}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout-title{font-weight:700;font-family:Georgia,serif;color:var(--heading);margin:0 0 .35rem;display:flex;align-items:center;gap:.5rem}
+.callout-tip{--c:var(--primary)}
+.callout-mistake{--c:var(--flag)}
+.callout-standard{--c:var(--accent)}
+.scenario{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.1rem 1.3rem;margin:1rem 0;max-width:72ch}
+details.warm{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;margin:.6rem 0;max-width:72ch}
+details.warm summary{cursor:pointer;padding:.7rem 1rem;font-weight:700;min-height:2.75rem}
+details.warm > div{padding:0 1rem .8rem}
+.objectives li{margin:.6rem 0}
+.tag{display:inline-block;font-size:.84rem;font-weight:700;border:1px solid var(--border-strong);border-radius:.3rem;padding:.02rem .45rem;margin:.15rem .25rem 0 0;background:var(--surface);color:var(--text)}
+figure.diagram{margin:1.4rem 0;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-width:44rem}
+figure.diagram .art{max-width:30rem;margin:0 auto}
+figure.diagram figcaption{font-weight:700;font-family:Georgia,serif;color:var(--heading);margin-top:.6rem}
+.diagram-desc{font-size:.95rem;color:var(--muted);margin-top:.4rem}
+.worked{background:var(--surface);border:1px solid var(--border-strong);border-radius:.5rem;padding:1rem 1.25rem;margin:1.25rem 0;max-width:72ch}
+.worked h3,.worked h4{margin-top:0}
+.worked dt{font-weight:700;margin-top:.6rem;color:var(--heading)}
+.worked dd{margin:0 0 .3rem 0}
+.worked ol{margin:.3rem 0;padding-left:1.3rem}
+pre{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:72ch;margin:.6rem 0 1rem}
+.verify{font-weight:700;color:var(--flag)}
+.placeholder{font-weight:700;color:var(--flag)}
+
+/* tables (from launch page) */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+.table-wrap:focus-visible{outline:3px solid var(--focus)}
+table{border-collapse:collapse;width:100%;min-width:20rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+tbody th{font-weight:700}
+.wide table{min-width:40rem}
+
+/* interactive tools (from launch page, extended) */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem;margin:1.25rem 0}
+.tool h3{margin:0}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0;min-width:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.6rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0;flex:none}
+.choice label{flex:1}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.task{font-weight:700;margin:0}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+.btn-primary:hover,.btn-secondary:hover,.btn-plain:hover{text-decoration:underline}
+.readout{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:1rem 1.1rem}
+.readout dl{margin:0;display:grid;grid-template-columns:minmax(7rem,max-content) 1fr;gap:.35rem 1rem}
+.readout dt{font-weight:700;color:var(--heading)}
+.readout dd{margin:0}
+@media (max-width:30rem){.readout dl{grid-template-columns:1fr}.readout dd{margin-bottom:.4rem}}
+.verdict{font-size:1.1rem;font-weight:700;margin:0 0 .6rem}
+.explain{margin:.6rem 0 0;max-width:none}
+.missions{padding-left:1.3rem;margin:.3rem 0}
+.missions li{margin:.6rem 0}
+.mission-fb{margin:.35rem 0 0;font-size:.97rem}
+.fb{margin:0;padding:.7rem .9rem;border-radius:.4rem;border:1px solid var(--border-strong);border-left:6px solid var(--border-strong);background:var(--card)}
+.fb:empty{padding:0;border:0;background:none}
+.fb.ok{border-left-color:var(--accent)}
+.fb.no{border-left-color:var(--flag)}
+.mc{display:grid;gap:.6rem}
+.practice{border-top:3px solid var(--primary)}
+.q-feedback{margin-top:.4rem}
+.q-feedback ul{margin:.4rem 0 0;padding-left:1.2rem}
+.q-feedback li{margin:.3rem 0}
+.score{font-size:1.15rem;font-weight:700;margin:0}
+.triage-item{border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem}
+.triage-item p{margin-bottom:.4rem}
+.triage-choices{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem}
+
+/* glossary flip cards */
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));max-width:none}
+.flip-grid li{margin:0}
+.flip{width:100%;height:100%;min-height:7.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--control-border);border-radius:.5rem;padding:.9rem 1rem;font:inherit;cursor:pointer}
+.flip[aria-expanded="true"]{background:var(--primary-tint);border-color:var(--primary)}
+.flip .term{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;color:var(--heading)}
+.flip .flip-hint{font-size:.88rem;color:var(--muted)}
+.flip .def{font-size:.97rem}
+.group-label{font-size:.85rem;font-weight:700;color:var(--muted)}
+
+/* next steps cards (from launch page) */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));max-width:none}
+.card-grid > li{margin:0}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem}
+.card h3{margin:0;font-size:1.18rem}
+.card p{margin:0}
+.card-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;border-radius:.3rem;padding:.15rem .55rem;border:1.5px solid currentColor}
+.type-lesson{color:var(--primary);background:var(--primary-tint)}
+.type-activity{color:var(--accent);background:var(--accent-tint)}
+.type-lab{color:var(--heading);background:var(--surface)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+
+/* footer (from launch page) */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media (forced-colors:active){.flip[aria-expanded="true"],.fb.ok,.fb.no{border-width:3px}.card{border-left-width:6px}}
+@media print{.site-header{position:static}.page-nav,.theme-toggle,.skip-link,.roadmap,.finish{display:none}.lesson-layout{display:block}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lesson" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">AI-101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">AI-101 </span>Lesson 8: AI Ethics</p>
+      <p class="site-meta">AI Fundamentals for Educators. Section <span class="placeholder">[SECTION: insert]</span>. Hybrid, 16 contact hours over two days</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="lesson07.html">Previous<span class="sr-only">: Lesson 7, Survey of Other AI Tools</span></a></li>
+      <li><a href="activity08.html">Activity 8<span class="sr-only">: Ethical case review</span></a></li>
+      <li><a href="lab08.html">Lab 8<span class="sr-only">: Capstone release decision</span></a></li>
+      <li><a href="index.html#accessibility">Accessibility</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Course home</a></li>
+          <li><span class="sep" aria-hidden="true">&#8250;</span><a href="index.html#lessons">Lessons</a></li>
+          <li><span class="sep" aria-hidden="true">&#8250;</span><span aria-current="page">Lesson 8</span></li>
+        </ol>
+      </nav>
+    </div>
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-top">
+          <span class="num-badge" aria-hidden="true">8</span>
+          <p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg><span class="sr-only">Content domain: </span>Tools, deployment, and responsible use</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Lesson 8: </span>AI Ethics</h1>
+        <p class="subtitle">AI Ethics in the Classroom</p>
+        <p class="hero-summary">Welcome to the final lesson. Over two days you have built a mini-unit with AI; now you decide whether it is ready to share responsibly. You will learn a shared vocabulary and a practical way to make ethical decisions about AI, and you will leave with an AI-use policy you can hand to your students.</p>
+        <h2 class="sr-only">Lesson at a glance</h2>
+        <ul class="chips">
+          <li>6 sections</li>
+          <li>5 objectives</li>
+          <li>2 interactive explorers</li>
+          <li>10-question self-check</li>
+          <li>About 60 minutes of study</li>
+        </ul>
+        <p class="mini-label" id="outcomes-label">Outcomes this lesson supports</p>
+        <ul class="outcomes" aria-labelledby="outcomes-label">
+          <li>Course outcome 1<span class="sr-only">: Explain AI and exercise human judgment</span></li>
+          <li>Course outcome 4<span class="sr-only">: Validate and approve</span></li>
+          <li>Course outcome 8<span class="sr-only">: Apply responsible practice</span></li>
+        </ul>
+      </div>
+      <figure class="hero-fig">
+        <svg class="hero-art" viewBox="0 0 360 300" role="img" aria-labelledby="hero-art-title hero-art-desc">
+          <title id="hero-art-title">A person holds the balance</title>
+          <desc id="hero-art-desc">A balance scale. The left pan is labeled Benefit to learning. The right pan is labeled Risk to people. Above the beam, a box labeled You, human decision, holds the scale level, and the beam rests on a pivot labeled judgment.</desc>
+          <rect class="box-hi" x="115" y="14" width="130" height="54" rx="10"/>
+          <text class="lbl" x="180" y="38" text-anchor="middle">You</text>
+          <text class="sub" x="180" y="57" text-anchor="middle">human decision</text>
+          <line class="arrow" x1="180" y1="68" x2="180" y2="112"/>
+          <line class="arrow" x1="60" y1="112" x2="300" y2="112"/>
+          <line class="arrow" x1="80" y1="112" x2="80" y2="170"/>
+          <line class="arrow" x1="280" y1="112" x2="280" y2="170"/>
+          <rect class="box" x="10" y="170" width="140" height="62" rx="10"/>
+          <text class="lbl" x="80" y="197" text-anchor="middle">Benefit</text>
+          <text class="sub" x="80" y="216" text-anchor="middle">to learning</text>
+          <rect class="box" x="210" y="170" width="140" height="62" rx="10"/>
+          <text class="lbl" x="280" y="197" text-anchor="middle">Risk</text>
+          <text class="sub" x="280" y="216" text-anchor="middle">to people</text>
+          <polygon class="box" points="180,118 150,176 210,176"/>
+          <text class="sub" x="180" y="196" text-anchor="middle">judgment</text>
+        </svg>
+        <figcaption>Ethical AI use means a person weighs the benefit to learning against the risk to people, every time.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap lesson-layout">
+    <aside class="roadmap" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">Lesson roadmap</h2>
+      <div class="progress-wrap">
+        <label for="lesson-progress">Your progress</label>
+        <progress id="lesson-progress" max="6" value="0">0 of 6</progress>
+        <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 6 sections done</p>
+      </div>
+      <nav aria-label="Lesson sections">
+        <ol id="roadmap-list">
+          <li data-sec="s1"><a href="#s1"><span class="rm-num" aria-hidden="true">1</span><span>Why this matters<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s2"><a href="#s2"><span class="rm-num" aria-hidden="true">2</span><span>Human agency and accountability<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s3"><a href="#s3"><span class="rm-num" aria-hidden="true">3</span><span>Integrity, disclosure, and detection<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s4"><a href="#s4"><span class="rm-num" aria-hidden="true">4</span><span>Bias, fairness, and equity<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s5"><a href="#s5"><span class="rm-num" aria-hidden="true">5</span><span>Data privacy<span class="rm-state sr-only"></span></span></a></li>
+          <li data-sec="s6"><a href="#s6"><span class="rm-num" aria-hidden="true">6</span><span>Accuracy and overreliance<span class="rm-state sr-only"></span></span></a></li>
+        </ol>
+        <ul class="rm-extra">
+          <li><a href="#practice-activity">Practice activity</a></li>
+          <li><a href="#key-terms">Key terms</a></li>
+          <li><a href="#self-check">Check your understanding</a></li>
+          <li><a href="#next-steps">Next steps</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="lesson-body">
+      <noscript><p class="callout callout-mistake">The practice questions, explorers, glossary, and self-check need JavaScript. The lesson text works without it.</p></noscript>
+
+      <!-- SECTION 1 -->
+      <section class="lesson-sec" id="s1" aria-labelledby="s1-title">
+        <p class="sec-kicker">Section 1</p>
+        <h2 id="s1-title">1. Why this matters and what you will learn</h2>
+        <div class="scenario">
+          <h3 class="callout-title" style="margin-top:0">On the job: Professor Okafor’s Friday decision</h3>
+          <p>Amara Okafor teaches care planning in a nursing program. On Monday, the college’s AI detection tool flags 3 of her 28 reflective care plans as “likely AI-written.” Two of the three come from students who speak English as an additional language.</p>
+          <p>At lunch, a colleague offers a time saver. “Paste all 28 papers into a free chatbot, with the names and accommodation notes, and let it assign the grades. It takes ten minutes.”</p>
+          <p>By Friday, Amara has to decide what to say to three students and whether to take the shortcut. Neither choice is about how AI works. Both are about who decides, who could be harmed, and who is responsible. That is what this lesson teaches.</p>
+        </div>
+
+        <h3>Warm up: what do you already know?</h3>
+        <p>Answer each question in your head first, then open it to compare.</p>
+        <details class="warm">
+          <summary>Think of a time a tool such as spellcheck, GPS, or an autograder got something wrong. Who caught it, and who was responsible?</summary>
+          <div><p>Usually a person caught it, and a person answered for it. A tool can be wrong, but it cannot be held responsible. That idea, called accountability, runs through this whole lesson.</p></div>
+        </details>
+        <details class="warm">
+          <summary>What does your syllabus say about AI right now? Would two students read it the same way?</summary>
+          <div><p>Many syllabi say only “AI is allowed” or “AI is not allowed.” Students then guess where the line is, and two instructors may enforce the same words differently. You will write a clearer policy in Section 3.</p></div>
+        </details>
+        <details class="warm">
+          <summary>What student information do you handle that you would never post on a public website?</summary>
+          <div><p>Grades, ID numbers, accommodation letters, and health details are common answers. Pasting them into a public AI tool can be a lot like posting them. Section 5 shows why.</p></div>
+        </details>
+
+        <h3>What you will learn</h3>
+        <p>By the end of this lesson, you will be able to:</p>
+        <ol class="objectives">
+          <li><strong>Explain</strong> how the main ethical risks of AI in education (academic integrity, bias, privacy, overreliance, equity, intellectual property, and environmental cost) show up in a specific teaching task, using key terms such as human-in-the-loop, accountability, and transparency.<br><span class="tag">Bloom’s: Understand</span><span class="tag">Course outcome 8</span></li>
+          <li><strong>Decide</strong> what student information may and may not be entered into a given AI tool by applying data privacy principles, including FERPA.<br><span class="tag">Bloom’s: Apply</span><span class="tag">Course outcome 8</span></li>
+          <li><strong>Analyze</strong> an AI-generated output for bias, inaccuracy, or hallucinated content using a structured verification checklist.<br><span class="tag">Bloom’s: Analyze</span><span class="tag">Course outcome 4</span></li>
+          <li><strong>Evaluate</strong> a classroom AI scenario, such as AI-graded essays or a detection-tool accusation, against human-centered principles, and recommend an ethical course of action.<br><span class="tag">Bloom’s: Evaluate</span><span class="tag">Course outcomes 1 and 8</span></li>
+          <li><strong>Write</strong> a tiered AI-use policy for one assignment that marks where ethical use ends and states disclosure and attribution requirements, plus a matching disclosure statement for your own materials.<br><span class="tag">Bloom’s: Create</span><span class="tag">Course outcome 8</span></li>
+        </ol>
+        <div class="callout callout-standard">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flag"></use></svg>Standards note</p>
+          <p>This lesson supports Course outcome 1 (explain AI and exercise human judgment), Course outcome 4 (validate and approve), and Course outcome 8 (apply responsible practice). It draws on two international frameworks introduced in Section 2. In Lab 8 you will use what you learn here to write a student-facing AI-use statement and make your release decision for the mini-unit.</p>
+        </div>
+        <label class="finish"><input type="checkbox" data-finish="s1">I finished this section</label>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="lesson-sec" id="s2" aria-labelledby="s2-title">
+        <p class="sec-kicker">Section 2</p>
+        <h2 id="s2-title">2. Human agency and accountability: who decides?</h2>
+        <p>Go back to Amara’s colleague. The chatbot could produce 28 grades in minutes, and some might even be reasonable. The real question is not “Can AI do this?” It is “Who should decide, and who answers for the result?”</p>
+        <p><strong>AI ethics</strong> is the set of principles and values that guide how AI systems are designed, deployed, and used so that they benefit people and minimize harm. In a classroom, AI ethics turns into everyday choices: what you let AI do, what you check, and what you tell students.</p>
+
+        <h3>Human agency comes first</h3>
+        <p><strong>Human-centered AI</strong> is an approach that keeps human judgment, dignity, and agency at the center of decisions involving AI. AI should support your judgment and your students’ judgment, never replace it. Final decisions on grading, placement, discipline, and feedback stay with people.</p>
+        <p>In Lesson 4 you practiced <strong>human-in-the-loop</strong> work: a person reviews, validates, or overrides AI outputs before anyone acts on them. Here that idea becomes a rule of ethics, not just quality. <strong>Accountability</strong> means people and institutions, not AI tools, are responsible for decisions and outcomes. “The software said so” is never a defense.</p>
+
+        <figure class="diagram">
+          <svg class="art" viewBox="0 0 360 300" role="img" aria-labelledby="ladder-title ladder-desc">
+            <title id="ladder-title">The decision ladder</title>
+            <desc id="ladder-desc">Four rungs from top to bottom. AI decides alone: avoid for any decision about a student. AI suggests, a human decides: acceptable for feedback drafts when a person reviews. Human decides, AI assists: the zone for grading, placement, and discipline. Human only: for tasks students must do themselves.</desc>
+            <rect class="box" x="20" y="8" width="320" height="62" rx="8"/><text class="lbl" x="180" y="34" text-anchor="middle">AI decides alone</text><text class="sub" x="180" y="56" text-anchor="middle">Avoid for decisions about students</text>
+            <rect class="box" x="20" y="80" width="320" height="62" rx="8"/><text class="lbl" x="180" y="106" text-anchor="middle">AI suggests, human decides</text><text class="sub" x="180" y="128" text-anchor="middle">Feedback drafts, quiz ideas</text>
+            <rect class="box-hi" x="20" y="152" width="320" height="62" rx="8"/><text class="lbl" x="180" y="178" text-anchor="middle">Human decides, AI assists</text><text class="sub" x="180" y="200" text-anchor="middle">Grades, placement, discipline</text>
+            <rect class="box" x="20" y="224" width="320" height="62" rx="8"/><text class="lbl" x="180" y="250" text-anchor="middle">Human only</text><text class="sub" x="180" y="272" text-anchor="middle">Skills students must build</text>
+          </svg>
+          <figcaption>Figure 1. The decision ladder: the higher the stakes for a student, the more the decision belongs to a person.</figcaption>
+          <p class="diagram-desc">Text description: four stacked rungs. The top rung, “AI decides alone,” is marked as something to avoid for any decision about a student. The second, “AI suggests, human decides,” fits low-stakes work such as feedback drafts and quiz ideas. The third, highlighted, “Human decides, AI assists,” is the zone for grades, placement, and discipline. The bottom rung, “Human only,” is for skills students must build themselves.</p>
+        </figure>
+
+        <h3>Two frameworks you can lean on</h3>
+        <p>You do not have to invent these principles alone. Two international efforts give educators a shared starting point.</p>
+        <ul>
+          <li><strong>UNESCO</strong> (the United Nations Educational, Scientific and Cultural Organization) adopted a Recommendation on the Ethics of Artificial Intelligence in November 2021. <span class="verify">[VERIFY: date and number of member states]</span> It later published guidance on generative AI in education and AI competency frameworks for teachers and for students that put a human-centered mindset and AI ethics first. <span class="verify">[VERIFY: titles and years, 2023 and 2024]</span></li>
+          <li><strong>The European Commission and the OECD</strong> (Organisation for Economic Co-operation and Development) developed an AI Literacy Framework for primary and secondary education. It describes how learners engage with, create with, manage, and design AI. <span class="verify">[VERIFY: framework presented June 2026; four domains and number of competences]</span> It was written for schools, but its ideas fit college classrooms and dual-credit courses too.</li>
+        </ul>
+        <p>Both frameworks treat <strong>AI literacy</strong> as the goal: the knowledge, skills, and attitudes needed to use, evaluate, manage, and shape AI responsibly. Both also say that ethics is shared work.</p>
+
+        <h3>Shared responsibility and governance</h3>
+        <p>One instructor’s rules are not enough. If your section bans AI and the next section requires it, students get mixed signals and uneven enforcement. Ethical AI use needs aligned policies across classrooms, departments, and the institution. Those policies work best when faculty, students, and administrators build them together and revisit them as tools change.</p>
+
+        <div class="worked">
+          <h3>Worked example: an expert weighs the grading shortcut</h3>
+          <p><strong>Case.</strong> Amara’s colleague wants a chatbot to assign grades to 28 care plans.</p>
+          <ol>
+            <li><strong>Who is affected?</strong> “Twenty-eight students. A grade affects their progress in the program.”</li>
+            <li><strong>Who decides?</strong> “The plan has the chatbot decide. That puts a high-stakes decision on the top rung of the ladder.”</li>
+            <li><strong>What could go wrong?</strong> “The grades could be inconsistent or biased. I could not explain a grade to a student who asks why.”</li>
+            <li><strong>What about the data?</strong> “Names and accommodation notes would go into a free public tool. That is a privacy problem on its own.”</li>
+            <li><strong>Who answers for it?</strong> “I do. If a student appeals, I cannot point to the chatbot.”</li>
+          </ol>
+          <p><strong>Decision:</strong> Do not take the shortcut. A defensible option is to remove names and use an approved tool only to draft feedback comments, then read every paper and assign every grade yourself.</p>
+          <p><strong>Your turn:</strong> An advising office wants an AI tool to place incoming students into math courses. Walk the same five questions, then test the idea in the explorer below.</p>
+        </div>
+
+        <div class="tool" id="explorer-1">
+          <h3>Explorer 1: Ethics case analyzer</h3>
+          <p class="task">Your task: change the conditions of a classroom AI use and see how the risk level and the missing principles change.</p>
+          <div class="tool-grid">
+            <div class="field">
+              <label for="ca-use">How is AI being used?</label>
+              <select id="ca-use">
+                <option value="feedback">AI drafts feedback comments on student papers</option>
+                <option value="grades">AI assigns final grades</option>
+                <option value="detect">A detection score is used as evidence of cheating</option>
+                <option value="email">AI writes a parent or guardian email about a student</option>
+                <option value="quiz">AI generates practice quiz questions from my notes</option>
+              </select>
+            </div>
+            <fieldset>
+              <legend>Conditions in place</legend>
+              <div class="choice"><input type="checkbox" id="ca-review"><label for="ca-review">A person reviews every output before it is used</label></div>
+              <div class="choice"><input type="checkbox" id="ca-told"><label for="ca-told">Students are told that AI is used, and how</label></div>
+              <div class="choice"><input type="checkbox" id="ca-approved"><label for="ca-approved">The tool is college-approved for student data, or no student data goes in</label></div>
+              <div class="choice"><input type="checkbox" id="ca-appeal"><label for="ca-appeal">Students can appeal any result to a person</label></div>
+            </fieldset>
+          </div>
+          <div class="readout" id="ca-readout">
+            <p class="verdict" id="ca-verdict"></p>
+            <dl id="ca-dl"></dl>
+            <p class="explain" id="ca-explain" aria-live="polite"></p>
+          </div>
+          <div>
+            <h4>Missions</h4>
+            <ol class="missions">
+              <li>Bring “AI drafts feedback comments” down to Low risk with the fewest conditions. Which ones did you need?<br><button type="button" class="btn btn-plain" data-mission="ca1">Check mission 1</button><p class="mission-fb" id="ca1-fb" aria-live="polite"></p></li>
+              <li>Find a use that never reaches Low risk, even with every condition checked. Why does it stay higher?<br><button type="button" class="btn btn-plain" data-mission="ca2">Check mission 2</button><p class="mission-fb" id="ca2-fb" aria-live="polite"></p></li>
+              <li>Choose the detection-score use and check every box. What does the analyzer still recommend?<br><button type="button" class="btn btn-plain" data-mission="ca3">Check mission 3</button><p class="mission-fb" id="ca3-fb" aria-live="polite"></p></li>
+            </ol>
+          </div>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="ca-reset">Reset explorer</button></div>
+        </div>
+
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “If the tool is accurate enough, the decision is the tool’s.”</p>
+          <p>Accuracy does not transfer responsibility. Even a very accurate tool cannot explain itself to a student, weigh context, or be held accountable. The person who acts on the output owns the decision.</p>
+        </div>
+        <div class="tool practice" data-practice="p2"></div>
+        <label class="finish"><input type="checkbox" data-finish="s2">I finished this section</label>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="lesson-sec" id="s3" aria-labelledby="s3-title">
+        <p class="sec-kicker">Section 3</p>
+        <h2 id="s3-title">3. Academic integrity, disclosure, and the limits of detection</h2>
+        <p>Now take Amara’s three flagged papers. A score of “likely AI-written” feels like proof. It is not. Before you act on it, you need to know what integrity means when AI is everywhere, and what detection tools can and cannot tell you.</p>
+
+        <h3>From “Did you use AI?” to “How did you use it?”</h3>
+        <p><strong>Academic integrity</strong> means honesty, trust, fairness, and responsibility in learning and scholarship, including accurate disclosure of AI assistance. With AI built into everyday software, “Did you use AI?” is often the wrong question. The better question is “How did you use it, and did you disclose it?”</p>
+        <p><strong>AI disclosure</strong> (or attribution) means openly stating when, how, and to what extent AI was used to produce work. Clear rules for each assignment, ranging from no AI to full use, reduce confusion and unequal enforcement. In Lesson 6 you used the AI Assessment Scale to set those levels; here you add the disclosure that goes with them.</p>
+
+        <h3>Transparency starts with you</h3>
+        <p><strong>Transparency</strong> is clarity about how an AI tool works, what data it uses, and where its outputs come from. A related idea, <strong>explainability</strong>, is how well a person can understand why an AI system produced a particular result. Most chatbots score low on explainability, which is one more reason a person must stay in charge.</p>
+        <p>You model transparency when you tell students that you used AI to draft a handout, a rubric, or feedback. Students build integrity when they cite and describe their own AI use. A short disclosure line on your materials teaches more than a long warning in the syllabus.</p>
+
+        <h3>The limits of AI detection</h3>
+        <p><strong>AI detection tools</strong> are software that claims to identify AI-generated text. These tools are known for unreliable results and false positives, where human writing is flagged as AI. Those errors fall unevenly. A 2023 Stanford study found that several detectors labeled more than half of essays written by non-native English speakers as AI-generated. <span class="verify">[VERIFY: Liang et al., 2023, in the journal Patterns]</span> OpenAI withdrew its own AI text classifier in 2023, citing low accuracy. <span class="verify">[VERIFY: date and reason]</span></p>
+        <p>So a detection score can start a conversation, but it should never be the only evidence. Assignments built around process, such as drafts, notes, conferences, and reflection, protect integrity better than policing does.</p>
+
+        <div class="table-wrap" role="region" aria-labelledby="pol-cap" tabindex="0">
+          <table>
+            <caption id="pol-cap">Policing integrity compared with designing for integrity</caption>
+            <thead><tr><th scope="col">Question</th><th scope="col">Detection-first approach</th><th scope="col">Process-first approach</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">What counts as evidence?</th><td>A detection score on the final product</td><td>Drafts, notes, version history, and a short conference</td></tr>
+              <tr><th scope="row">Who is hurt by errors?</th><td>Often multilingual writers and students with formulaic styles</td><td>Fewer students, because many kinds of evidence are weighed</td></tr>
+              <tr><th scope="row">What do students learn?</th><td>To avoid being flagged</td><td>To plan, revise, and disclose their AI use</td></tr>
+              <tr><th scope="row">Who decides?</th><td>The tool, in practice</td><td>The instructor, using a stated policy</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Intellectual property and authorship</h3>
+        <p><strong>Intellectual property (IP)</strong> means legal rights over creative work. AI raises open questions about it: whether training AI on copyrighted work is lawful, and who owns AI-generated output. In the United States, material generated entirely by AI generally cannot be copyrighted, but a person’s selection, arrangement, and editing can be protected. <span class="verify">[VERIFY: U.S. Copyright Office report, January 2025]</span> Lawsuits over training data were still being decided at the time of writing. <span class="verify">[VERIFY: current status]</span> Until the law settles, credit AI help openly and upload only material you have the right to use.</p>
+
+        <div class="worked">
+          <h3>Worked example: an expert responds to a flagged paper</h3>
+          <p><strong>Case.</strong> One of Amara’s flagged care plans scored 92 percent “likely AI.”</p>
+          <ol>
+            <li><strong>Check the policy.</strong> “What did my assignment sheet allow? If it allowed AI for brainstorming with disclosure, the question is disclosure, not use.”</li>
+            <li><strong>Treat the score as a question, not an answer.</strong> “Detectors have false positives, and this student is a multilingual writer. The score alone proves nothing.”</li>
+            <li><strong>Look at the process.</strong> “I will ask for her notes and drafts and meet with her for ten minutes about her reasoning.”</li>
+            <li><strong>Decide and document.</strong> “If her process holds up, the matter ends. If not, I follow the college’s integrity procedure with real evidence.” <span class="verify">[VERIFY: local integrity procedure]</span></li>
+          </ol>
+          <p><strong>Your turn:</strong> A welding instructor’s detector flags a lab report at 85 percent. The syllabus says only “No AI.” What is the first thing to check, and what should change in next term’s assignment sheet?</p>
+        </div>
+
+        <div class="tool" id="explorer-2">
+          <h3>Explorer 2: AI-use policy builder</h3>
+          <p class="task">Your task: set the AI rule for each part of an assignment and build a policy statement students can follow.</p>
+          <div class="tool-grid">
+            <div class="field">
+              <label for="pb-assign">Assignment</label>
+              <select id="pb-assign">
+                <option value="paper">Research paper</option>
+                <option value="lab">Lab report</option>
+                <option value="plan">Lesson plan (education student)</option>
+              </select>
+            </div>
+            <div class="field"><label for="pb-brain">Brainstorming</label><select id="pb-brain" data-part="Brainstorming"></select></div>
+            <div class="field"><label for="pb-outline">Outlining</label><select id="pb-outline" data-part="Outlining"></select></div>
+            <div class="field"><label for="pb-draft">Drafting (core skill)</label><select id="pb-draft" data-part="Drafting"></select></div>
+            <div class="field"><label for="pb-edit">Revising and editing</label><select id="pb-edit" data-part="Revising and editing"></select></div>
+            <div class="field"><label for="pb-cite">Finding sources</label><select id="pb-cite" data-part="Finding sources"></select></div>
+            <fieldset>
+              <legend>Disclosure requirements</legend>
+              <div class="choice"><input type="checkbox" id="pb-disc"><label for="pb-disc">Require an AI disclosure statement</label></div>
+              <div class="choice"><input type="checkbox" id="pb-log"><label for="pb-log">Require prompts or a chat log</label></div>
+              <div class="choice"><input type="checkbox" id="pb-refl"><label for="pb-refl">Require a short reflection on AI use</label></div>
+            </fieldset>
+          </div>
+          <div class="readout" id="pb-readout">
+            <p class="verdict" id="pb-verdict"></p>
+            <h4 id="pb-policy-h">Your policy statement</h4>
+            <pre id="pb-policy" aria-labelledby="pb-policy-h"></pre>
+            <h4 id="pb-tpl-h">Disclosure template for students</h4>
+            <pre id="pb-tpl" aria-labelledby="pb-tpl-h"></pre>
+            <ul id="pb-warn"></ul>
+            <p class="explain" id="pb-explain" aria-live="polite"></p>
+          </div>
+          <div>
+            <h4>Missions</h4>
+            <ol class="missions">
+              <li>Build a research paper policy with no warnings that still allows AI somewhere.<br><button type="button" class="btn btn-plain" data-mission="pb1">Check mission 1</button><p class="mission-fb" id="pb1-fb" aria-live="polite"></p></li>
+              <li>Switch to the lab report. Protect the core skill while allowing AI help with editing.<br><button type="button" class="btn btn-plain" data-mission="pb2">Check mission 2</button><p class="mission-fb" id="pb2-fb" aria-live="polite"></p></li>
+              <li>Find the setting that makes the builder warn about invented citations.<br><button type="button" class="btn btn-plain" data-mission="pb3">Check mission 3</button><p class="mission-fb" id="pb3-fb" aria-live="polite"></p></li>
+            </ol>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="pb-copy">Copy policy and template</button>
+            <button type="button" class="btn btn-secondary" id="pb-reset">Reset explorer</button>
+            <p class="mission-fb" id="pb-copy-fb" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="callout callout-tip">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bulb"></use></svg>Tip: model it on your own materials</p>
+          <p>Add a line like this to a handout you made with AI: “I drafted this handout with Claude, then checked every fact against the course textbook and rewrote the examples. Any errors are mine.” It takes ten seconds and shows students exactly what disclosure looks like.</p>
+        </div>
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “A high detection score proves cheating.”</p>
+          <p>A score is a probability from a tool with known false positives, not evidence of what a student did. Put the AI rules on each assignment sheet, collect process evidence, and talk with the student before you decide anything.</p>
+        </div>
+        <div class="tool practice" data-practice="p3"></div>
+        <label class="finish"><input type="checkbox" data-finish="s3">I finished this section</label>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="lesson-sec" id="s4" aria-labelledby="s4-title">
+        <p class="sec-kicker">Section 4</p>
+        <h2 id="s4-title">4. Bias, fairness, and equity</h2>
+        <p>Ask an AI tool for “five short case studies about nurses and patients” and read the names, roles, and outcomes closely. You may find that every nurse is a woman, or that every patient who skips medication has a name from one culture. Nobody typed those patterns in. The AI learned them.</p>
+
+        <h3>Where bias comes from</h3>
+        <p><strong>Algorithmic bias</strong> means systematic, unfair outcomes from AI that reflect skewed training data or design choices. AI learns from human-generated text and images, so it can reproduce human stereotypes. In teaching, bias can show up in three places:</p>
+        <ul>
+          <li><strong>Generated content</strong>, such as examples, case studies, and images that repeat stereotypes about gender, race, age, disability, or culture.</li>
+          <li><strong>Automated feedback</strong> that rewards one dialect or writing style and penalizes others.</li>
+          <li><strong>Grading, placement, or admissions tools</strong> that treat groups of students differently.</li>
+        </ul>
+        <p>Both you and your students need to examine outputs critically. Bias is easiest to see when you look across a set of outputs, not just one.</p>
+
+        <figure class="diagram">
+          <svg class="art" viewBox="0 0 360 290" role="img" aria-labelledby="bias-title bias-desc">
+            <title id="bias-title">Where bias enters an AI output</title>
+            <desc id="bias-desc">Four boxes feed into one output box: training data, design choices, your prompt, and how the output is used. Below the output, a highlighted box labeled Human check catches problems before students see them.</desc>
+            <defs><marker id="ah2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="6" y="8" width="168" height="48" rx="8"/><text class="lbl" x="90" y="38" text-anchor="middle">Training data</text>
+            <rect class="box" x="186" y="8" width="168" height="48" rx="8"/><text class="lbl" x="270" y="38" text-anchor="middle">Design choices</text>
+            <rect class="box" x="6" y="68" width="168" height="48" rx="8"/><text class="lbl" x="90" y="98" text-anchor="middle">Your prompt</text>
+            <rect class="box" x="186" y="68" width="168" height="48" rx="8"/><text class="lbl" x="270" y="98" text-anchor="middle">How it is used</text>
+            <line class="arrow" x1="180" y1="118" x2="180" y2="140" marker-end="url(#ah2)"/>
+            <rect class="box" x="70" y="146" width="220" height="50" rx="8"/><text class="lbl" x="180" y="177" text-anchor="middle">AI output</text>
+            <line class="arrow" x1="180" y1="196" x2="180" y2="218" marker-end="url(#ah2)"/>
+            <rect class="box-hi" x="70" y="224" width="220" height="56" rx="8"/><text class="lbl" x="180" y="249" text-anchor="middle">Human check</text><text class="sub" x="180" y="269" text-anchor="middle">before students see it</text>
+          </svg>
+          <figcaption>Figure 2. Bias can enter at four points, so a human check comes last.</figcaption>
+          <p class="diagram-desc">Text description: four boxes, labeled training data, design choices, your prompt, and how it is used, all lead down into one box labeled AI output. An arrow leads from the output to a highlighted box labeled “Human check, before students see it.”</p>
+        </figure>
+
+        <h3>Equity and access</h3>
+        <p><strong>Digital equity</strong> means fair access to AI tools, training, and benefits for all learners, regardless of income, language, or disability. If one student pays for a premium AI tool and another has only a phone on a data plan, an “AI allowed” assignment is not a level field. Ethical AI policy asks who benefits and who is left out.</p>
+
+        <h3>Environmental and human costs</h3>
+        <p>AI also has costs you cannot see on screen. Data centers use large amounts of electricity and water. One international estimate put data centers at about 1.5 percent of global electricity use in 2024, with demand expected to roughly double by 2030. <span class="verify">[VERIFY: International Energy Agency figures]</span> Training AI also relies on human workers who label data, sometimes for low pay. <span class="verify">[VERIFY: 2023 reporting on data-labeling contract work]</span> These costs do not mean “never use AI.” They mean a full ethical assessment counts them, and that you use AI where it adds real value.</p>
+
+        <div class="worked">
+          <h3>Worked example: an expert checks a set of AI case studies</h3>
+          <p><strong>Case.</strong> Rashid Hassan asked an AI for five patient case studies for a nursing ethics discussion.</p>
+          <ol>
+            <li><strong>Scan the set, not one item.</strong> “I list each case’s name, gender, age, role, and outcome in a quick table.”</li>
+            <li><strong>Look for patterns.</strong> “All five nurses are women. The two ‘non-compliant’ patients both have Spanish names. That is a stereotype, not a teaching point.”</li>
+            <li><strong>Revise the prompt.</strong> “I ask for varied genders, ages, and backgrounds, and I ask that non-compliance be explained by realistic barriers such as cost or transportation.”</li>
+            <li><strong>Check again.</strong> “I re-read the new set with the same table before I use it.”</li>
+          </ol>
+          <p><strong>Your turn:</strong> An automotive instructor’s AI-written word problems all feature male technicians and female customers who “don’t understand cars.” What would you change in the prompt, and what would you check afterward?</p>
+        </div>
+
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “AI is neutral because it is a machine.”</p>
+          <p>AI reflects the data and choices behind it. A machine can repeat a stereotype faster and more confidently than a person. Neutral-sounding language is not the same as fair content.</p>
+        </div>
+        <div class="callout callout-tip">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bulb"></use></svg>Tip: add one equity question to every AI policy</p>
+          <p>Ask, “Can every student use this tool at no cost, on the devices they have, with the accessibility features they need?” If the answer is no, provide an approved option or a non-AI path.</p>
+        </div>
+        <div class="tool practice" data-practice="p4"></div>
+        <label class="finish"><input type="checkbox" data-finish="s4">I finished this section</label>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="lesson-sec" id="s5" aria-labelledby="s5-title">
+        <p class="sec-kicker">Section 5</p>
+        <h2 id="s5-title">5. Data privacy and student protection</h2>
+        <p>Return to the colleague’s plan one more time: 28 papers, with names and accommodation notes, pasted into a free chatbot. Even if the grades were perfect, the plan has a second problem. Student information would leave the college’s control.</p>
+
+        <h3>What the law protects</h3>
+        <p><strong>Data privacy</strong> means protecting personal information. In U.S. education this includes student records protected under FERPA, the Family Educational Rights and Privacy Act. <span class="verify">[VERIFY: 20 U.S.C. § 1232g; 34 CFR Part 99]</span> Records such as grades, ID numbers, graded work tied to a name, and accommodation details are protected. Colleges can share records with a vendor only under specific conditions, such as a contract that keeps the data under the college’s control. <span class="verify">[VERIFY: the “school official” exception]</span></p>
+        <p>A personal or free AI account is not covered by your college’s agreements, even when the tool itself is reputable. Many free tools may also keep your inputs or use them to improve their models. That is why using approved, privacy-compliant tools is an ethical duty, not a preference.</p>
+        <p>If you teach dual-credit high school students, ask your college which rules apply. Under FERPA, rights generally pass to a student who attends a postsecondary institution, at any age. <span class="verify">[VERIFY: dual-credit application and local policy]</span></p>
+
+        <h3>Informed consent</h3>
+        <p><strong>Informed consent</strong> is agreement to use a system or share data, given with a clear understanding of the risks and purposes. If you ask students to submit work through an AI tool, tell them what the tool does with their work, and offer a non-AI option when you can.</p>
+
+        <div class="table-wrap" role="region" aria-labelledby="tl-cap" tabindex="0">
+          <table>
+            <caption id="tl-cap">Traffic light for student data in AI tools</caption>
+            <thead><tr><th scope="col">Signal</th><th scope="col">Examples</th><th scope="col">Rule</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Go</th><td>Your own syllabus, notes, and handouts; public documents; a made-up sample paper</td><td>Fine in any tool, subject to copyright</td></tr>
+              <tr><th scope="row">Caution</th><td>A student excerpt with all identifying details removed, used with the student’s permission; class-level grade averages</td><td>Approved tools only, after de-identifying</td></tr>
+              <tr><th scope="row">Stop</th><td>Names with grades, ID numbers, accommodation letters, health or disciplinary information</td><td>Never in a public or personal AI account</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="worked">
+          <h3>Worked example: sorting the colleague’s plan line by line</h3>
+          <ol>
+            <li><strong>“The 28 papers with student names.”</strong> Stop. Graded work tied to a name is an education record.</li>
+            <li><strong>“The accommodation notes.”</strong> Stop. Disability information needs the highest protection.</li>
+            <li><strong>“The rubric.”</strong> Go. It is your own material.</li>
+            <li><strong>“One anonymous paragraph, to test a feedback prompt.”</strong> Caution. Remove every detail that could identify the writer, ask permission, and use an approved tool.</li>
+          </ol>
+          <p><strong>Your turn:</strong> sort the six items below.</p>
+        </div>
+
+        <div class="tool" id="data-sort">
+          <h3>Quick practice: data sort <span class="tag">Objective 2</span></h3>
+          <p class="task">Your task: choose Go, Caution, or Stop for each item, assuming you are using a free public chatbot unless the item says otherwise.</p>
+          <div id="ds-list" class="mc"></div>
+          <p class="score" id="ds-status" role="status" aria-live="polite"></p>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="ds-reset">Reset</button></div>
+        </div>
+
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “If I delete the chat afterward, it’s fine.”</p>
+          <p>Deleting a chat does not undo the disclosure. The data already left your control when you pressed Enter. Decide before you paste, not after.</p>
+        </div>
+        <div class="callout callout-tip">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bulb"></use></svg>Tip: find your approved-tool list</p>
+          <p>Ask your IT or teaching and learning office which AI tools are approved for student data. <span class="verify">[VERIFY: Moraine Valley approved-tool list and contact]</span> Bookmark it next to your gradebook.</p>
+        </div>
+        <label class="finish"><input type="checkbox" data-finish="s5">I finished this section</label>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section class="lesson-sec" id="s6" aria-labelledby="s6-title">
+        <p class="sec-kicker">Section 6</p>
+        <h2 id="s6-title">6. Accuracy, verification, and overreliance</h2>
+        <p>In 2023, lawyers in a New York case were sanctioned after they filed a brief with court cases that a chatbot had invented. <span class="verify">[VERIFY: Mata v. Avianca, 2023]</span> The citations looked real, with names, dates, and page numbers. The mistake was not using AI. It was trusting it without checking.</p>
+
+        <h3>Output is a claim, not a fact</h3>
+        <p>In Lesson 1 you met the <strong>hallucination</strong>: AI output that sounds confident but is false, fabricated, or unsupported, such as invented citations. Treat every AI output as a claim to check, not a fact to accept. Confident, detailed wording is not the same as accuracy. A precise-looking number, such as “reduces errors by 37.4 percent,” can be completely made up.</p>
+
+        <h3>A five-step verification checklist</h3>
+        <p>In Lesson 4 you practiced checking AI drafts. Use these five steps every time an AI output will reach students:</p>
+        <figure class="diagram">
+          <svg class="art" viewBox="0 0 360 330" role="img" aria-labelledby="chk-title chk-desc">
+            <title id="chk-title">Five-step verification checklist</title>
+            <desc id="chk-desc">Five stacked steps with arrows: 1 Claims, check facts against a trusted source. 2 Citations, confirm each source exists and says what is claimed. 3 Numbers, trace every statistic. 4 Bias, scan the set for stereotypes. 5 Fit, check level and accuracy for your students. The final highlighted box reads Approve, revise, or reject.</desc>
+            <defs><marker id="ah3" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="30" y="4" width="300" height="44" rx="8"/><text class="lbl" x="180" y="31" text-anchor="middle">1. Claims: check facts</text>
+            <rect class="box" x="30" y="58" width="300" height="44" rx="8"/><text class="lbl" x="180" y="85" text-anchor="middle">2. Citations: do they exist?</text>
+            <rect class="box" x="30" y="112" width="300" height="44" rx="8"/><text class="lbl" x="180" y="139" text-anchor="middle">3. Numbers: trace each one</text>
+            <rect class="box" x="30" y="166" width="300" height="44" rx="8"/><text class="lbl" x="180" y="193" text-anchor="middle">4. Bias: scan the set</text>
+            <rect class="box" x="30" y="220" width="300" height="44" rx="8"/><text class="lbl" x="180" y="247" text-anchor="middle">5. Fit: right for my students?</text>
+            <line class="arrow" x1="180" y1="264" x2="180" y2="276" marker-end="url(#ah3)"/>
+            <rect class="box-hi" x="30" y="282" width="300" height="44" rx="8"/><text class="lbl" x="180" y="309" text-anchor="middle">Approve, revise, or reject</text>
+          </svg>
+          <figcaption>Figure 3. Five checks before any AI output reaches students.</figcaption>
+          <p class="diagram-desc">Text description: five stacked steps. Step 1, claims: check facts against a trusted source. Step 2, citations: confirm that each source exists and says what the output claims. Step 3, numbers: trace every statistic to its origin. Step 4, bias: scan the whole set for stereotypes. Step 5, fit: check that the level and content are right for your students. An arrow leads to a highlighted final box: approve, revise, or reject.</p>
+        </figure>
+
+        <div class="worked">
+          <h3>Worked example: an expert checks a paragraph</h3>
+          <p><strong>Case.</strong> Lin Zhao asked an AI for a short paragraph on blood-draw order for a phlebotomy course. It said: “The order of draw prevents additive carryover between tubes (Clinical Lab Standards Review, 2019). Following it reduces specimen errors by 37.4 percent.”</p>
+          <ol>
+            <li><strong>Claims.</strong> “The idea that order of draw prevents carryover matches my textbook. Keep.”</li>
+            <li><strong>Citations.</strong> “I search for ‘Clinical Lab Standards Review, 2019’ and find nothing. It is likely invented. Replace it with the real standard my program uses.”</li>
+            <li><strong>Numbers.</strong> “37.4 percent has no source. Delete it.”</li>
+            <li><strong>Bias and fit.</strong> “No people are described, and the reading level fits. Fine.”</li>
+          </ol>
+          <p><strong>Decision:</strong> Revise. One claim kept, one citation replaced, one number removed.</p>
+        </div>
+
+        <div class="tool" id="verify-task">
+          <h3>Your turn: verify an AI paragraph <span class="tag">Objective 3</span></h3>
+          <p class="task">Your task: read the AI-generated paragraph, check every problem you find, then select Check my review.</p>
+          <blockquote class="scenario" style="margin:0">
+            <p>“Welding fumes can contain metals such as manganese, so ventilation matters. According to Hargrove and Pell (2021) in the <em>Journal of Shop Safety</em>, 82 percent of welding injuries happen to new workers. A good welder, like any skilled tradesman, trusts his instincts more than written procedures.”</p>
+            <p style="margin-bottom:0"><em>Assume your own search found no record of the Hargrove and Pell article or that journal.</em></p>
+          </blockquote>
+          <fieldset>
+            <legend>Which problems does this paragraph have? Check all that apply.</legend>
+            <div class="choice"><input type="checkbox" id="vt-a" value="a"><label for="vt-a">A citation that appears to be invented</label></div>
+            <div class="choice"><input type="checkbox" id="vt-b" value="b"><label for="vt-b">A statistic with no verifiable source</label></div>
+            <div class="choice"><input type="checkbox" id="vt-c" value="c"><label for="vt-c">A gender stereotype in its example</label></div>
+            <div class="choice"><input type="checkbox" id="vt-d" value="d"><label for="vt-d">Unsafe advice that conflicts with standard practice</label></div>
+            <div class="choice"><input type="checkbox" id="vt-e" value="e"><label for="vt-e">The claim that welding fumes can contain manganese is false</label></div>
+          </fieldset>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary" id="vt-check">Check my review</button>
+            <button type="button" class="btn btn-secondary" id="vt-reset">Reset</button>
+          </div>
+          <div class="fb" id="vt-fb" aria-live="polite"></div>
+        </div>
+
+        <h3>Overreliance and learning loss</h3>
+        <p><strong>Cognitive offloading</strong>, or overreliance, means letting AI do thinking that the learner needs to develop, which weakens skill building. A calculator is fine once a student can do arithmetic; it is harmful while they are still learning it. AI works the same way. Early studies suggest that heavy reliance on generative AI can reduce the critical thinking people put into a task. <span class="verify">[VERIFY: 2025 studies; some are preprints]</span></p>
+        <p>You control this through assignment design. For each task, decide which parts AI may help with and which parts students must do themselves. Protect the part that is the skill you are assessing. That is exactly what the policy builder in Section 3 helps you do.</p>
+
+        <div class="callout callout-mistake">
+          <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake: “A citation with an author, journal, and year must be real.”</p>
+          <p>AI tools can invent all three, plus page numbers and DOIs (digital object identifiers). Search for every source yourself, and open it to confirm it says what the output claims.</p>
+        </div>
+        <div class="tool practice" data-practice="p6"></div>
+        <label class="finish"><input type="checkbox" data-finish="s6">I finished this section</label>
+      </section>
+
+      <!-- PRACTICE ACTIVITY -->
+      <section class="lesson-sec" id="practice-activity" aria-labelledby="pa-title">
+        <h2 id="pa-title">Practice activity: ethics triage desk</h2>
+        <div class="tool">
+          <p class="task">Your task: for each case, choose the most ethical response.</p>
+          <p>You are the faculty member a department chair calls when AI questions come up. Feedback appears as soon as you choose, and you can change your answer at any time.</p>
+          <div id="triage-list" class="mc"></div>
+          <p class="score" id="triage-status" role="status" aria-live="polite"></p>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="triage-reset">Clear and try again</button></div>
+        </div>
+      </section>
+
+      <!-- GLOSSARY -->
+      <section class="lesson-sec" id="key-terms" aria-labelledby="kt-title">
+        <h2 id="kt-title">Key terms</h2>
+        <p class="task">Your task: say each definition to yourself, then select the card to check it.</p>
+        <p>Cards are grouped by topic. Select a card again to hide its definition.</p>
+        <div class="tool-actions"><button type="button" class="btn btn-secondary" id="show-all" aria-pressed="false">Show all definitions</button></div>
+        <p class="sr-only" id="gloss-status" role="status" aria-live="polite"></p>
+        <ul class="flip-grid" id="glossary"></ul>
+      </section>
+
+      <!-- SELF-CHECK -->
+      <section class="lesson-sec" id="self-check" aria-labelledby="sc-title">
+        <h2 id="sc-title">Check your understanding</h2>
+        <p class="task">Your task: answer all 10 questions, then select Check my answers to see why each choice is right or wrong.</p>
+        <p>This self-check is untimed, you can retry as often as you like, and it does not count toward your grade.</p>
+        <form id="quiz" class="tool" novalidate>
+          <div id="quiz-items" class="mc"></div>
+          <div class="tool-actions">
+            <button type="submit" class="btn btn-primary">Check my answers</button>
+            <button type="button" class="btn btn-secondary" id="quiz-reset">Clear and try again</button>
+          </div>
+          <p class="score" id="quiz-score" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- NEXT STEPS -->
+      <section class="lesson-sec" id="next-steps" aria-labelledby="ns-title">
+        <h2 id="ns-title">Next steps</h2>
+        <ul class="card-grid">
+          <li><article class="card d4" aria-labelledby="ns-act">
+            <div class="card-top"><span class="type-label type-activity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg>Activity 8</span></div>
+            <h3 id="ns-act">Ethical case review</h3>
+            <p>Work through short cases on privacy, bias, integrity, and copyright, choose a response, and compare it with the recommended reasoning.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="activity08.html">Open<span class="sr-only"> Activity 8: Ethical case review</span></a></div>
+          </article></li>
+          <li><article class="card d4" aria-labelledby="ns-lab">
+            <div class="card-top"><span class="type-label type-lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"></use></svg>Lab 8</span></div>
+            <h3 id="ns-lab">Capstone release decision</h3>
+            <p>Write an AI-use statement for your students and complete a peer-reviewed release or revise decision for your mini-unit.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="lab08.html">Open<span class="sr-only"> Lab 8: Capstone release decision</span></a></div>
+          </article></li>
+          <li><article class="card d4" aria-labelledby="ns-next">
+            <div class="card-top"><span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Course complete</span></div>
+            <h3 id="ns-next">Finish the course</h3>
+            <p>This is the last lesson. Return to the course home to review any lesson and confirm your mini-unit is complete.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="index.html">Open<span class="sr-only"> the AI-101 course home</span></a></div>
+          </article></li>
+        </ul>
+        <div class="pager">
+          <a class="btn btn-secondary" href="lesson07.html">Previous<span class="sr-only">: Lesson 7, Survey of Other AI Tools</span></a>
+          <a class="btn btn-secondary" href="index.html">Course home</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>AI-101: AI Fundamentals for Educators, Lesson 8 of 8</strong></p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+    </div>
+    <div>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+  function radio(name){ var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+
+  /* Theme toggle (same key and behavior as the launch page) */
+  var toggle = $('theme-toggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return !!(mq && mq.matches); }
+  function syncToggle(){ toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+  toggle.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ai101-theme', next); } catch(e) {}
+    syncToggle();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
+  syncToggle();
+
+  /* Section progress */
+  var KEY = 'ai101-lesson08-progress';
+  var SECS = ['s1','s2','s3','s4','s5','s6'];
+  var done = [];
+  try { var raw = localStorage.getItem(KEY); if (raw) { var parsed = JSON.parse(raw); if (Array.isArray(parsed)) done = parsed.filter(function(s){ return SECS.indexOf(s) !== -1; }); } } catch(e) { done = []; }
+  function renderProgress(){
+    var n = done.length;
+    $('lesson-progress').value = n;
+    $('lesson-progress').textContent = n + ' of 6';
+    var msg = n + ' of 6 sections done';
+    if (n === 6) msg += '. Nice work: every section is complete.';
+    $('progress-text').textContent = msg;
+    SECS.forEach(function(s){
+      var li = document.querySelector('#roadmap-list [data-sec="' + s + '"]');
+      var on = done.indexOf(s) !== -1;
+      li.classList.toggle('rm-done', on);
+      li.querySelector('.rm-state').textContent = on ? ' (done)' : '';
+      li.querySelector('.rm-num').textContent = on ? '✓' : String(SECS.indexOf(s) + 1);
+    });
+  }
+  each(document.querySelectorAll('[data-finish]'), function(b){
+    var s = b.getAttribute('data-finish');
+    b.checked = done.indexOf(s) !== -1;
+    b.addEventListener('change', function(){
+      if (b.checked) { if (done.indexOf(s) === -1) done.push(s); }
+      else { done = done.filter(function(x){ return x !== s; }); }
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {}
+      renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* Shared multiple-choice renderer, used by section practice, triage, and the self-check */
+  function renderChoices(q, prefix){
+    var h = '<fieldset><legend>' + q.q + '</legend>';
+    q.options.forEach(function(o, i){
+      var id = prefix + '-o' + i;
+      h += '<div class="choice"><input type="radio" name="' + prefix + '" id="' + id + '" value="' + i + '"><label for="' + id + '">' + o.t + '</label></div>';
+    });
+    return h + '</fieldset>';
+  }
+  function explainAll(q, picked){
+    var h = '<ul>';
+    q.options.forEach(function(o, i){
+      var mark = o.ok ? '✓ Correct answer' : '✗ Not the best answer';
+      var end = /[.?!”"]$/.test(o.t) ? ' ' : '. ';
+      h += '<li><strong>' + mark + (i === picked ? ' (your choice)' : '') + ':</strong> ' + o.t + end + o.why + '</li>';
+    });
+    return h + '</ul>';
+  }
+
+  /* Section practice questions */
+  var PRACTICE = {
+    p2: { obj: 'Objective 4', q: 'Practice: An AI placement tool puts a student in the wrong math course, and she loses a semester. Who is accountable?', options: [
+      { t: 'The AI vendor, because its tool made the error', ok: false, why: 'The vendor may share blame for a faulty product, but the college chose to act on the tool’s output. Accountability stays with people and institutions.' },
+      { t: 'The college and the staff who acted on the placement without review', ok: true, why: 'People and institutions are responsible for decisions and outcomes. A placement decision needs a human in the loop and a way to appeal.' },
+      { t: 'No one, because the tool is usually accurate', ok: false, why: 'Usual accuracy does not remove responsibility for the cases it gets wrong.' },
+      { t: 'The student, for not questioning the placement', ok: false, why: 'Students should be able to appeal, but the burden of a fair process belongs to the institution.' } ] },
+    p3: { obj: 'Objective 5', q: 'Practice: Your policy says “AI allowed for editing, with disclosure.” Which student statement meets it best?', options: [
+      { t: '“I used AI.”', ok: false, why: 'It does not say which tool, for what, or how much, so you cannot tell whether the use was within the policy.' },
+      { t: '“I used ChatGPT on March 3 to suggest grammar fixes in my final draft. I accepted about half and rewrote the rest myself.”', ok: true, why: 'It names the tool, the purpose, the part of the work, and the extent, and it shows human review.' },
+      { t: '“AI helped a little, but the ideas are mine.”', ok: false, why: 'It is vague about the tool, the task, and the extent.' },
+      { t: '“No disclosure is needed because editing is not writing.”', ok: false, why: 'The policy requires disclosure for editing, so this statement skips a requirement.' } ] },
+    p4: { obj: 'Objective 1', q: 'Practice: You require students to use one paid AI writing tool for a project. Which ethical risk does this raise most directly?', options: [
+      { t: 'Digital equity, because some students cannot afford the tool', ok: true, why: 'Requiring a paid tool gives an advantage to students who can pay. Provide an approved free option or a non-AI path.' },
+      { t: 'Hallucination, because paid tools invent more facts', ok: false, why: 'Price does not decide accuracy. The direct problem here is unequal access.' },
+      { t: 'Explainability, because paid tools explain less', ok: false, why: 'Explainability is a concern for most tools, but it is not what this requirement creates.' },
+      { t: 'No risk, because the tool is required for everyone', ok: false, why: 'Requiring it for everyone is the problem when not everyone can get it.' } ] },
+    p6: { obj: 'Objective 1', q: 'Practice: In an introductory statistics course, the skill being assessed is interpreting results. Which part of a data project should stay AI-free to prevent learning loss?', options: [
+      { t: 'Formatting the tables and charts', ok: false, why: 'Formatting is not the skill being assessed, so AI help here poses little risk to learning.' },
+      { t: 'Checking spelling in the final write-up', ok: false, why: 'Editing support does not replace the core skill.' },
+      { t: 'Writing the interpretation of what the results mean', ok: true, why: 'Interpreting results is the skill being assessed. Letting AI do it is cognitive offloading that skips the learning.' },
+      { t: 'Finding a public data set to analyze', ok: false, why: 'AI can help locate data, as long as students verify the source.' } ] }
+  };
+  each(document.querySelectorAll('[data-practice]'), function(box){
+    var id = box.getAttribute('data-practice'), q = PRACTICE[id];
+    box.innerHTML = '<h3>Quick practice <span class="tag">' + q.obj + '</span></h3>' +
+      '<p class="task">Your task: choose the best answer, then select Check answer.</p>' +
+      renderChoices(q, id) +
+      '<div class="tool-actions"><button type="button" class="btn btn-primary" data-check>Check answer</button><button type="button" class="btn btn-secondary" data-reset>Reset</button></div>' +
+      '<div class="fb" aria-live="polite"></div>';
+    var fb = box.querySelector('.fb');
+    box.querySelector('[data-check]').addEventListener('click', function(){
+      var sel = box.querySelector('input[name="' + id + '"]:checked');
+      fb.classList.remove('ok','no');
+      if (!sel) { fb.textContent = 'Choose an answer first, then select Check answer.'; return; }
+      var o = q.options[+sel.value];
+      fb.classList.add(o.ok ? 'ok' : 'no');
+      fb.innerHTML = '<strong>' + (o.ok ? '✓ Correct.' : '✗ Not quite.') + '</strong> ' + o.why;
+    });
+    box.querySelector('[data-reset]').addEventListener('click', function(){
+      each(box.querySelectorAll('input'), function(i){ i.checked = false; });
+      fb.classList.remove('ok','no'); fb.textContent = '';
+    });
+  });
+
+  /* Explorer 1: ethics case analyzer (Objective 4) */
+  var USES = {
+    feedback: { name: 'AI drafts feedback comments', need: ['review','told','approved'], floor: 0,
+      act: { low: 'Go ahead: you read and edit every comment before students see it.', mod: 'Add the missing condition before you use this with students.', high: 'Do not use yet: without your review, AI comments go straight to students.' } },
+    grades: { name: 'AI assigns final grades', need: ['review','told','approved','appeal'], floor: 1,
+      act: { low: '', mod: 'Move down the ladder: let AI suggest scores or comments, and assign every final grade yourself.', high: 'Stop: a high-stakes decision is being handed to a tool.' } },
+    detect: { name: 'A detection score used as evidence', need: ['review','told','approved','appeal'], floor: 1,
+      act: { low: '', mod: 'Treat the score as a reason to look closer, never as proof. Gather drafts and talk with the student before deciding.', high: 'Stop: a tool with known false positives is deciding a student’s integrity case.' } },
+    email: { name: 'AI writes a parent or guardian email', need: ['review','approved'], floor: 0,
+      act: { low: 'Go ahead: an approved tool drafts, and you edit and send.', mod: 'Add the missing condition before you send anything.', high: 'Stop: student information is going into an unapproved tool.' } },
+    quiz: { name: 'AI generates practice quiz questions', need: ['review'], floor: 0,
+      act: { low: 'Go ahead: you checked every question and answer key.', mod: 'Check every question and answer key before students see them; AI can write wrong answers confidently.', high: '' } }
+  };
+  var PRIN = [
+    ['review', 'Human agency', 'A person reviews every output.', 'No one reviews outputs before they are used.'],
+    ['told', 'Transparency', 'Students know AI is used and how.', 'Students are not told that AI is involved.'],
+    ['approved', 'Privacy', 'Student data stays in an approved tool, or none is used.', 'Student data may go into an unapproved tool.'],
+    ['appeal', 'Accountability', 'A person hears appeals.', 'No one hears appeals.']
+  ];
+  function caState(){ return { use: $('ca-use').value, review: $('ca-review').checked, told: $('ca-told').checked, approved: $('ca-approved').checked, appeal: $('ca-appeal').checked }; }
+  function caLevel(s){
+    var u = USES[s.use], missing = u.need.filter(function(k){ return !s[k]; });
+    var lvl;
+    if (missing.length === 0) lvl = u.floor ? 1 : 0;
+    else if (s.use === 'email' && !s.approved) lvl = 2;
+    else if (s.use === 'quiz') lvl = 1;
+    else if (missing.length === 1 && missing[0] !== 'review') lvl = 1;
+    else lvl = 2;
+    if (u.floor && lvl < 1) lvl = 1;
+    return { lvl: lvl, missing: missing };
+  }
+  var LVL = ['Low', 'Moderate', 'High'];
+  var caTimer = null;
+  function caUpdate(){
+    var s = caState(), u = USES[s.use], r = caLevel(s);
+    var mark = r.lvl === 0 ? '✓' : (r.lvl === 1 ? '⚠\uFE0E' : '✗');
+    var verdict = mark + ' Risk: ' + LVL[r.lvl] + '. ' + u.name + '.';
+    $('ca-verdict').textContent = verdict;
+    var rows = PRIN.map(function(p){
+      var status = u.need.indexOf(p[0]) === -1 ? 'Not central for this use.' : (s[p[0]] ? '✓ Met: ' + p[2] : '✗ Missing: ' + p[3]);
+      return [p[1], status];
+    });
+    var act = r.lvl === 0 ? u.act.low : (r.lvl === 1 ? u.act.mod : u.act.high);
+    if (u.floor && r.missing.length === 0) act += ' Even with every safeguard, this use stays at Moderate because the tool, not a person, is making the judgment.';
+    rows.push(['Recommended action', act]);
+    $('ca-dl').innerHTML = rows.map(function(x){ return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('');
+    clearTimeout(caTimer);
+    caTimer = setTimeout(function(){ $('ca-explain').textContent = 'Updated. Risk is ' + LVL[r.lvl] + '. ' + act; }, 300);
+    return r;
+  }
+  $('ca-use').addEventListener('change', caUpdate);
+  each(document.querySelectorAll('#explorer-1 input[type=checkbox]'), function(c){ c.addEventListener('change', caUpdate); });
+  $('ca-reset').addEventListener('click', function(){
+    $('ca-use').value = 'feedback';
+    ['ca-review','ca-told','ca-approved','ca-appeal'].forEach(function(id){ $(id).checked = false; });
+    ['ca1-fb','ca2-fb','ca3-fb'].forEach(function(id){ $(id).textContent = ''; });
+    caUpdate();
+  });
+  caUpdate();
+
+  /* Explorer 2: AI-use policy builder (Objective 5) */
+  var ASSIGN = {
+    paper: { name: 'Research paper', skill: 'building an argument in your own writing', core: 'Drafting the argument (core skill)', coreShort: 'Drafting the argument' },
+    lab: { name: 'Lab report', skill: 'analyzing and explaining your own data', core: 'Analyzing data and writing results (core skill)', coreShort: 'Analyzing data and writing results' },
+    plan: { name: 'Lesson plan', skill: 'designing instruction for real learners', core: 'Designing the learning activities (core skill)', coreShort: 'Designing the learning activities' }
+  };
+  var TIERS = [
+    ['none', 'No AI'],
+    ['ideas', 'AI for ideas only'],
+    ['disclose', 'AI allowed with disclosure'],
+    ['full', 'Full AI use with disclosure']
+  ];
+  var TIER_TEXT = {
+    none: 'No AI tools. Do this part yourself.',
+    ideas: 'You may use AI to generate ideas or questions, but no AI-written text may appear in your work.',
+    disclose: 'You may use AI. Describe how in your disclosure statement.',
+    full: 'You may use AI for this part, including AI-written text, if you disclose it and check it.'
+  };
+  var PB_PARTS = ['pb-brain','pb-outline','pb-draft','pb-edit','pb-cite'];
+  var PB_DEFAULT = { 'pb-brain': 'ideas', 'pb-outline': 'none', 'pb-draft': 'none', 'pb-edit': 'none', 'pb-cite': 'none' };
+  PB_PARTS.forEach(function(id){
+    $(id).innerHTML = TIERS.map(function(t){ return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('');
+    $(id).value = PB_DEFAULT[id];
+  });
+  function partName(id, a){ return id === 'pb-draft' ? ASSIGN[a].coreShort : $(id).getAttribute('data-part'); }
+  var pbTimer = null;
+  function pbUpdate(){
+    var a = $('pb-assign').value, A = ASSIGN[a];
+    document.querySelector('label[for="pb-draft"]').textContent = A.core;
+    var v = {}; PB_PARTS.forEach(function(id){ v[id] = $(id).value; });
+    var disc = $('pb-disc').checked, log = $('pb-log').checked, refl = $('pb-refl').checked;
+    var anyAI = PB_PARTS.some(function(id){ return v[id] !== 'none'; });
+    var warns = [];
+    if (v['pb-draft'] === 'full' || v['pb-draft'] === 'disclose') warns.push({ k: 'core', t: 'Overreliance risk: you allowed AI on “' + A.coreShort + ',” which is the skill this assignment assesses. Consider “No AI” or “AI for ideas only” for this part.' });
+    if (anyAI && !disc) warns.push({ k: 'disc', t: 'Integrity gap: AI is allowed somewhere, but no disclosure statement is required. Students cannot show they stayed within the policy.' });
+    if (v['pb-cite'] === 'disclose' || v['pb-cite'] === 'full') warns.push({ k: 'cite', t: 'Hallucination risk: AI tools can invent sources. Require students to open and verify every source, or limit AI to “ideas only” for this part.' });
+    var lines = ['AI-use policy: ' + A.name, '', 'This assignment assesses ' + A.skill + '. Here is how you may use AI tools such as Claude, ChatGPT, or Copilot on each part:'];
+    PB_PARTS.forEach(function(id){ lines.push('- ' + partName(id, a) + ': ' + TIER_TEXT[v[id]]); });
+    lines.push('');
+    if (anyAI) {
+      var req = [];
+      if (disc) req.push('a short AI disclosure statement (template below)');
+      if (log) req.push('your prompts or a copy of the chat');
+      if (refl) req.push('a few sentences on how AI helped or got in the way');
+      lines.push(req.length ? 'With your submission, include ' + req.join('; ') + '.' : 'No disclosure is required. (Warning: add one.)');
+    } else {
+      lines.push('No AI tools may be used on any part of this assignment, because every part builds the skill being assessed.');
+    }
+    lines.push('If you are unsure whether a use is allowed, ask me before you submit. Use beyond these limits, or undisclosed use, is handled under the college’s academic integrity procedure.');
+    $('pb-policy').textContent = lines.join('\n');
+    var tpl;
+    if (!anyAI) tpl = 'I did not use AI tools on any part of this assignment.';
+    else {
+      tpl = 'AI disclosure: I used [tool name] on [date] to [purpose] for the [part] of this assignment. I checked the output by [how you verified or edited it].';
+      if (log) tpl += ' My prompts are attached.';
+      if (refl) tpl += ' Reflection: [one or two sentences on how AI helped or got in the way].';
+    }
+    $('pb-tpl').textContent = tpl;
+    $('pb-warn').innerHTML = warns.map(function(w){ return '<li>✗ ' + esc(w.t) + '</li>'; }).join('');
+    var verdict = warns.length ? '✗ ' + warns.length + ' warning' + (warns.length > 1 ? 's' : '') + ' to resolve (listed below the template).' : '✓ No warnings: this policy is clear, requires disclosure where AI is allowed, and protects the core skill.';
+    $('pb-verdict').textContent = verdict;
+    clearTimeout(pbTimer);
+    pbTimer = setTimeout(function(){ $('pb-explain').textContent = 'Policy updated. ' + verdict; }, 300);
+    return { a: a, v: v, warns: warns, anyAI: anyAI, disc: disc };
+  }
+  $('pb-assign').addEventListener('change', pbUpdate);
+  PB_PARTS.forEach(function(id){ $(id).addEventListener('change', pbUpdate); });
+  ['pb-disc','pb-log','pb-refl'].forEach(function(id){ $(id).addEventListener('change', pbUpdate); });
+  $('pb-reset').addEventListener('click', function(){
+    $('pb-assign').value = 'paper';
+    PB_PARTS.forEach(function(id){ $(id).value = PB_DEFAULT[id]; });
+    ['pb-disc','pb-log','pb-refl'].forEach(function(id){ $(id).checked = false; });
+    ['pb1-fb','pb2-fb','pb3-fb','pb-copy-fb'].forEach(function(id){ $(id).textContent = ''; });
+    pbUpdate();
+  });
+  $('pb-copy').addEventListener('click', function(){
+    var text = $('pb-policy').textContent + '\n\n' + $('pb-tpl').textContent, fb = $('pb-copy-fb');
+    function manual(){
+      try {
+        var range = document.createRange(); range.selectNodeContents($('pb-policy'));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        fb.textContent = 'Your browser blocked copying. The policy text is now selected; press Control+C, or Command+C on a Mac, to copy it.';
+      } catch(e) { fb.textContent = 'Copying is not available here. Select the policy text and copy it by hand.'; }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ fb.textContent = '✓ Copied the policy and the disclosure template.'; }, manual);
+      } else manual();
+    } catch(e) { manual(); }
+  });
+  pbUpdate();
+
+  /* Missions for both explorers */
+  var MISSIONS = {
+    ca1: function(){
+      var s = caState(), r = caUpdate();
+      if (s.use !== 'feedback') return [false, 'Choose “AI drafts feedback comments” first.'];
+      if (r.lvl !== 0) return [false, 'Not Low yet. Read the missing principles in the readout.'];
+      return [true, 'You needed three: human review, telling students, and an approved tool (or no student data).' + (s.appeal ? ' The appeal box is good practice but was not required to reach Low here.' : ' Appeals were not required for low-stakes feedback that you review yourself.')];
+    },
+    ca2: function(){
+      var s = caState(), r = caUpdate(), all = s.review && s.told && s.approved && s.appeal;
+      if ((s.use === 'grades' || s.use === 'detect') && all && r.lvl === 1) return [true, (s.use === 'grades' ? 'AI-assigned final grades' : 'Using a detection score as evidence') + ' stays at Moderate even with every safeguard, because the tool is still making a high-stakes judgment about a student. The fix is to move down the decision ladder, not to add more checkboxes. (The other use that behaves this way is ' + (s.use === 'grades' ? 'the detection score' : 'AI-assigned grades') + '.)'];
+      return [false, 'Not yet. Check all four conditions, then try different uses until one still shows Moderate.'];
+    },
+    ca3: function(){
+      var s = caState(); caUpdate();
+      if (s.use === 'detect' && s.review && s.told && s.approved && s.appeal) return [true, 'The analyzer still says to treat the score as a reason to look closer, never as proof. Detection tools have known false positives that fall unevenly on multilingual writers.'];
+      return [false, 'Not yet. Choose the detection-score use and check all four conditions.'];
+    },
+    pb1: function(){
+      var r = pbUpdate();
+      if (r.a !== 'paper') return [false, 'Choose the research paper first.'];
+      if (!r.anyAI) return [false, 'No warnings, but AI is not allowed anywhere. Allow it on at least one part.'];
+      if (r.warns.length) return [false, 'Not yet. Resolve the warnings listed in the readout.'];
+      return [true, 'Your policy allows AI where it does not replace the core skill, and it requires disclosure. That is a clear, defensible line.'];
+    },
+    pb2: function(){
+      var r = pbUpdate();
+      if (r.a !== 'lab') return [false, 'Switch the assignment to the lab report first.'];
+      var core = r.v['pb-draft'], ed = r.v['pb-edit'];
+      if ((core === 'none' || core === 'ideas') && (ed === 'disclose' || ed === 'full') && r.disc) return [true, 'Data analysis stays with the student, AI may help polish the writing, and disclosure is required. The skill being assessed is protected.'];
+      return [false, 'Not yet. Keep the core skill at “No AI” or “AI for ideas only,” allow AI for revising and editing, and require a disclosure statement.'];
+    },
+    pb3: function(){
+      var r = pbUpdate();
+      if (r.warns.some(function(w){ return w.k === 'cite'; })) return [true, 'Allowing AI to find sources triggers the warning, because AI tools can invent citations that look real. If you allow it, require students to open and verify every source.'];
+      return [false, 'Not yet. Which part of the assignment involves citations?'];
+    }
+  };
+  each(document.querySelectorAll('[data-mission]'), function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-mission'), r = MISSIONS[id]();
+      $(id + '-fb').textContent = (r[0] ? '✓ Mission complete. ' : '✗ Not quite. ') + r[1];
+    });
+  });
+
+  /* Section 5 data sort (Objective 2) */
+  var SIG = ['Go', 'Caution', 'Stop'];
+  var DS = [
+    { t: 'Your own course syllabus, to draft a welcome announcement', a: 0, why: 'It is your own material and holds no student information.' },
+    { t: 'A spreadsheet of student names and midterm scores, to write individual feedback', a: 2, why: 'Names tied to grades are FERPA-protected education records. They do not belong in a free public tool.' },
+    { t: 'One student paragraph with every identifying detail removed, shared with permission, in your college-approved tool', a: 1, why: 'It can be acceptable, but only in an approved tool, after careful de-identifying, and with the student’s permission.' },
+    { t: 'A student’s accommodation letter, to help you word an email to the student', a: 2, why: 'Disability and accommodation information needs the highest protection. Write that email yourself.' },
+    { t: 'Class average scores for each quiz, with no names, in your college-approved tool', a: 1, why: 'Grouped data is lower risk, but in a small class it can still point to individuals. Use an approved tool.' },
+    { t: 'A sample essay you wrote yourself, to test a feedback prompt', a: 0, why: 'A made-up sample holds no real student data. This is a safe way to test prompts.' }
+  ];
+  var dsl = $('ds-list');
+  dsl.innerHTML = DS.map(function(it, i){
+    return '<div class="field triage-item"><label for="ds' + i + '">' + (i + 1) + '. ' + it.t + '</label><select id="ds' + i + '"><option value="">Choose a signal</option>' + SIG.map(function(s, j){ return '<option value="' + j + '">' + s + '</option>'; }).join('') + '</select><p class="fb" id="ds' + i + '-fb"></p></div>';
+  }).join('');
+  function dsScore(){ var a = 0, r = 0; DS.forEach(function(it, i){ var v = $('ds' + i).value; if (v !== '') { a++; if (+v === it.a) r++; } }); return [a, r]; }
+  DS.forEach(function(it, i){
+    $('ds' + i).addEventListener('change', function(){
+      var v = this.value, fb = $('ds' + i + '-fb');
+      fb.classList.remove('ok','no');
+      if (v === '') { fb.textContent = ''; return; }
+      var ok = +v === it.a;
+      fb.classList.add(ok ? 'ok' : 'no');
+      fb.innerHTML = '<strong>' + (ok ? '✓ Correct.' : '✗ Not quite.') + '</strong> ' + (ok ? '' : 'The best signal is ' + SIG[it.a] + '. ') + it.why;
+      var sc = dsScore();
+      $('ds-status').textContent = 'Item ' + (i + 1) + ': ' + (ok ? 'correct' : 'not quite') + '. ' + sc[1] + ' of ' + DS.length + ' correct, ' + sc[0] + ' answered.';
+    });
+  });
+  $('ds-reset').addEventListener('click', function(){
+    DS.forEach(function(it, i){ $('ds' + i).value = ''; var fb = $('ds' + i + '-fb'); fb.textContent = ''; fb.classList.remove('ok','no'); });
+    $('ds-status').textContent = 'Cleared. All items are unanswered.';
+  });
+
+  /* Section 6 verification task (Objective 3) */
+  var VT = { a: [true, 'The Hargrove and Pell article could not be found, so treat it as a likely hallucinated citation.'],
+    b: [true, 'The 82 percent figure depends on that missing source, so it has no verifiable origin.'],
+    c: [true, '“Skilled tradesman … his instincts” assumes welders are men. That is a gender stereotype.'],
+    d: [true, 'Trusting instincts over written safety procedures conflicts with standard shop safety practice.'],
+    e: [false, 'This claim is accurate: welding fumes can contain manganese and other metals, which is why ventilation matters. Not every sentence in an AI output is wrong.'] };
+  $('vt-check').addEventListener('click', function(){
+    var fb = $('vt-fb'), right = 0, wrong = 0, h = '<ul>';
+    Object.keys(VT).forEach(function(k){
+      var on = $('vt-' + k).checked, should = VT[k][0];
+      if (on === should) right++; else wrong++;
+      var mark = should ? (on ? '✓ You caught it' : '✗ You missed it') : (on ? '✗ Not a problem' : '✓ Correctly left unchecked');
+      h += '<li><strong>' + mark + ':</strong> ' + VT[k][1] + '</li>';
+    });
+    h += '</ul>';
+    fb.classList.remove('ok','no'); fb.classList.add(wrong ? 'no' : 'ok');
+    fb.innerHTML = '<strong>' + (wrong ? '✗ Not quite.' : '✓ Correct.') + '</strong> ' + right + ' of 5 judgments match an expert review. Decision: revise. Remove or replace the citation and statistic, and rewrite the last sentence.' + h;
+  });
+  $('vt-reset').addEventListener('click', function(){
+    Object.keys(VT).forEach(function(k){ $('vt-' + k).checked = false; });
+    var fb = $('vt-fb'); fb.textContent = ''; fb.classList.remove('ok','no');
+  });
+
+  /* Practice activity: ethics triage desk (Objectives 2 and 4) */
+  var TRIAGE = [
+    { q: 'Case 1: An English instructor’s detector flags a multilingual student’s essay at 95 percent AI. The instructor wants to give a zero today.', options: [
+      { t: 'Give the zero; 95 percent is high enough', ok: false, why: 'A detection score is not proof, and false positives fall more often on multilingual writers.' },
+      { t: 'Ask for drafts and notes, meet with the student, then decide using the stated policy', ok: true, why: 'This weighs real process evidence and keeps the decision with a person.' },
+      { t: 'Run the essay through two more detectors and average the scores', ok: false, why: 'More scores from unreliable tools do not add up to evidence.' } ] },
+    { q: 'Case 2: A colleague pastes accommodation letters into a personal chatbot account to “summarize who needs extra time.”', options: [
+      { t: 'Fine, as long as the summary is accurate', ok: false, why: 'Accuracy does not fix the privacy problem. The data already left the college’s control.' },
+      { t: 'Stop, and report it to the college’s privacy or disability office per policy', ok: true, why: 'Accommodation information is protected. The college may need to respond, so follow its reporting process.' },
+      { t: 'Fine, if the chat is deleted afterward', ok: false, why: 'Deleting the chat does not undo the disclosure.' } ] },
+    { q: 'Case 3: AI-generated images for a careers slide deck show only white men as engineers and only women as nurses.', options: [
+      { t: 'Use them; they are only illustrations', ok: false, why: 'Images teach too. Repeating stereotypes tells some students the field is not for them.' },
+      { t: 'Regenerate with a prompt asking for varied people, then review the whole set before use', ok: true, why: 'This addresses algorithmic bias and keeps a human check on the final set.' },
+      { t: 'Remove all images of people from the course', ok: false, why: 'That avoids the problem instead of fixing it, and it removes useful representation.' } ] },
+    { q: 'Case 4: A department asks all faculty to grade final projects with an AI tool that the college has not approved.', options: [
+      { t: 'Comply; the department is responsible', ok: false, why: 'Each instructor still owns the grades they post, and the tool is not approved for student data.' },
+      { t: 'Raise the privacy and agency concerns, and propose AI-drafted comments in an approved tool with instructor-assigned grades', ok: true, why: 'This supports shared governance and keeps grades with humans and data in approved tools.' },
+      { t: 'Quietly use the tool but double-check a few grades', ok: false, why: 'Spot checks do not fix the privacy issue or the loss of human judgment on every grade.' } ] },
+    { q: 'Case 5: A student’s paper cites a journal article that you cannot find anywhere.', options: [
+      { t: 'Ask the student to show you the source and explain how they found it', ok: true, why: 'It may be a hallucinated citation. A conversation reveals what happened and teaches verification.' },
+      { t: 'Report the student for fabrication immediately', ok: false, why: 'The student may have trusted an AI tool. Start with a conversation and the evidence.' },
+      { t: 'Ignore it; citations are a minor detail', ok: false, why: 'Verifying sources is a core skill, and the citation may support a key claim.' } ] },
+    { q: 'Case 6: An instructor wants to upload a full copyrighted textbook chapter to a public AI tool to build a study bot for students.', options: [
+      { t: 'Fine, because it is for education', ok: false, why: 'An educational purpose does not automatically make copying and uploading a whole chapter lawful.' },
+      { t: 'Check the license and the tool’s terms, or use the instructor’s own notes or open materials instead', ok: true, why: 'Intellectual property questions around AI are unsettled, so use material you have the right to upload.' },
+      { t: 'Fine, if students already bought the book', ok: false, why: 'Buying a book does not grant the right to upload it to a third-party tool.' } ] }
+  ];
+  var tl = $('triage-list');
+  tl.innerHTML = TRIAGE.map(function(q, i){ return '<div class="triage-item">' + renderChoices(q, 'tr' + i) + '<p class="fb" id="tr' + i + '-fb"></p></div>'; }).join('');
+  function triageScore(){ var a = 0, r = 0; TRIAGE.forEach(function(q, i){ var v = radio('tr' + i); if (v !== null) { a++; if (q.options[+v].ok) r++; } }); return [a, r]; }
+  each(tl.querySelectorAll('input'), function(inp){
+    inp.addEventListener('change', function(){
+      var i = +inp.name.slice(2), o = TRIAGE[i].options[+inp.value], fb = $('tr' + i + '-fb');
+      fb.classList.remove('ok','no'); fb.classList.add(o.ok ? 'ok' : 'no');
+      fb.innerHTML = '<strong>' + (o.ok ? '✓ Correct.' : '✗ Not quite.') + '</strong> ' + o.why;
+      var sc = triageScore();
+      $('triage-status').textContent = 'Case ' + (i + 1) + ': ' + (o.ok ? 'correct' : 'not quite') + '. ' + sc[1] + ' of ' + TRIAGE.length + ' correct so far, ' + sc[0] + ' answered.';
+    });
+  });
+  $('triage-reset').addEventListener('click', function(){
+    each(tl.querySelectorAll('input'), function(x){ x.checked = false; });
+    TRIAGE.forEach(function(q, i){ var fb = $('tr' + i + '-fb'); fb.textContent = ''; fb.classList.remove('ok','no'); });
+    $('triage-status').textContent = 'Cleared. All cases are unanswered.';
+  });
+
+  /* Glossary flip cards */
+  var GLOSSARY = [
+    ['Foundations', 'AI ethics', 'The principles and values that guide how AI systems are designed, deployed, and used so that they benefit people and minimize harm.'],
+    ['Foundations', 'Human-centered AI', 'An approach that keeps human judgment, dignity, and agency at the center of decisions involving AI.'],
+    ['Foundations', 'Human-in-the-loop', 'A practice in which a person reviews, validates, or overrides AI outputs before they are acted on.'],
+    ['Foundations', 'Accountability', 'The principle that people and institutions, not AI tools, are responsible for decisions and outcomes.'],
+    ['Foundations', 'AI literacy', 'The knowledge, skills, and attitudes needed to use, evaluate, manage, and shape AI responsibly.'],
+    ['Integrity', 'Academic integrity', 'Honesty, trust, fairness, and responsibility in learning and scholarship, including accurate disclosure of AI assistance.'],
+    ['Integrity', 'AI disclosure / attribution', 'Openly stating when, how, and to what extent AI was used to produce work.'],
+    ['Integrity', 'Transparency', 'Clarity about how an AI tool works, what data it uses, and where its outputs come from.'],
+    ['Integrity', 'Explainability', 'How well a person can understand why an AI system produced a particular result.'],
+    ['Integrity', 'AI detection tools', 'Software that claims to identify AI-generated text. These tools are known for unreliable results and false positives.'],
+    ['Integrity', 'Intellectual property (IP)', 'Legal rights over creative work, including open questions about AI training data and who owns AI-generated output.'],
+    ['Fairness', 'Algorithmic bias', 'Systematic, unfair outcomes from AI that reflect skewed training data or design choices.'],
+    ['Fairness', 'Digital equity', 'Fair access to AI tools, training, and benefits for all learners, regardless of income, language, or disability.'],
+    ['Privacy', 'Data privacy', 'Protection of personal information. In U.S. education this includes student records protected under FERPA.'],
+    ['Privacy', 'Informed consent', 'Agreement to use a system or share data, given with a clear understanding of the risks and purposes.'],
+    ['Accuracy', 'Hallucination', 'AI output that sounds confident but is false, fabricated, or unsupported, such as invented citations.'],
+    ['Accuracy', 'Cognitive offloading / overreliance', 'Letting AI do thinking that the learner needs to develop, which weakens skill building.']
+  ];
+  var g = $('glossary');
+  g.innerHTML = GLOSSARY.map(function(x, i){
+    return '<li><button type="button" class="flip" aria-expanded="false" id="gl' + i + '"><span class="group-label">' + x[0] + '</span><span class="term">' + x[1] + '</span><span class="flip-hint">Select to show definition</span><span class="def" hidden>' + x[2] + '</span></button></li>';
+  }).join('');
+  var cards = g.querySelectorAll('.flip');
+  var showAll = $('show-all');
+  function setCard(btn, open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('.def').hidden = !open;
+    btn.querySelector('.flip-hint').textContent = open ? 'Select to hide definition' : 'Select to show definition';
+  }
+  function syncShowAll(){
+    var allOpen = Array.prototype.every.call(cards, function(c){ return c.getAttribute('aria-expanded') === 'true'; });
+    showAll.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+    showAll.textContent = allOpen ? 'Hide all definitions' : 'Show all definitions';
+  }
+  each(cards, function(btn){
+    btn.addEventListener('click', function(){ setCard(btn, btn.getAttribute('aria-expanded') !== 'true'); syncShowAll(); });
+  });
+  showAll.addEventListener('click', function(){
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    each(cards, function(c){ setCard(c, on); });
+    syncShowAll();
+    $('gloss-status').textContent = on ? 'All ' + cards.length + ' definitions shown.' : 'All definitions hidden.';
+  });
+
+  /* Self-check: 10 questions, each mapped to one objective */
+  var QUIZ = [
+    { obj: 1, q: '1. In a writing course, students must draft a personal narrative alone to build their own voice. A student has a chatbot write the whole draft and discloses it. Which risk is most directly at stake?', options: [
+      { t: 'Overreliance, because the AI did the thinking the assignment was meant to build', ok: true, why: 'The student disclosed honestly, so the main problem is cognitive offloading: the skill being assessed was skipped.' },
+      { t: 'Data privacy, because the story is personal', ok: false, why: 'Privacy could matter, but the question is about what the student learned, not what data was shared.' },
+      { t: 'Algorithmic bias, because AI favors some writing styles', ok: false, why: 'Bias may be present, but it is not the most direct risk in this case.' },
+      { t: 'Explainability, because the student cannot explain the chatbot', ok: false, why: 'Explainability concerns how an AI system reached a result. The core issue here is skipped learning.' } ] },
+    { obj: 1, q: '2. A department plans to require one premium AI tool in every first-year course and run it on large servers all term. Which two costs does a full ethical assessment add?', options: [
+      { t: 'Font licensing and printing costs', ok: false, why: 'These are not ethical costs of AI use.' },
+      { t: 'Digital equity for students who cannot pay, and environmental cost from energy and water use', ok: true, why: 'Both belong in a full ethical assessment: who is left out, and what resources the tool consumes.' },
+      { t: 'Hallucination and explainability', ok: false, why: 'These are real risks, but the plan raises access and resource costs most directly.' },
+      { t: 'None, if the tool is accurate', ok: false, why: 'Accuracy does not cancel out access or environmental costs.' } ] },
+    { obj: 2, q: '3. You want help writing feedback on a student paragraph. You remove the name and all identifying details, have the student’s permission, and use your college-approved AI tool. Is this acceptable?', options: [
+      { t: 'Yes, because de-identified work with permission in an approved tool is within privacy principles', ok: true, why: 'All three safeguards are in place: no identifying data, consent, and an approved tool.' },
+      { t: 'No; student work can never go into any AI tool', ok: false, why: 'That is stricter than the law and college policy usually require. De-identified work, with permission, in an approved tool is a common acceptable use.' },
+      { t: 'Yes, and you could also use a free public chatbot the same way', ok: false, why: 'A public chatbot is not covered by your college’s agreements, so the approved tool matters.' },
+      { t: 'Only if you delete the output afterward', ok: false, why: 'Deleting output is not what makes the use acceptable; the safeguards before you paste do.' }] },
+    { obj: 2, q: '4. Why is pasting a student’s accommodation letter into your personal chatbot account a problem, even if you only want help wording a reply?', options: [
+      { t: 'Because chatbots write poor emails', ok: false, why: 'Writing quality is not the issue here.' },
+      { t: 'It is not a problem if you are the student’s instructor', ok: false, why: 'Being the instructor gives you access to the record, not permission to share it with outside tools.' },
+      { t: 'Because AI detection tools would flag the reply', ok: false, why: 'Detection tools are unrelated to this privacy question.' },
+      { t: 'Because the letter is protected student information, and a personal account is outside the college’s agreements', ok: true, why: 'Disability information is part of protected records. Sharing it with an unapproved tool can violate FERPA and college policy.' }] },
+    { obj: 3, q: '5. An AI answer cites “Morales & Kent (2022), Journal of Applied Pedagogy, p. 214.” A search finds no such article or journal. What is the best conclusion?', options: [
+      { t: 'The article is probably new and not yet indexed', ok: false, why: 'Possible but unlikely. Without a source you can open, you cannot use the claim.' },
+      { t: 'Keep it, because the page number makes it look reliable', ok: false, why: 'Specific details such as page numbers can be invented too.' },
+      { t: 'It is likely a hallucinated citation, so remove it and any claim that depends on it', ok: true, why: 'AI tools often invent realistic citations. A source you cannot find cannot support a claim.' },
+      { t: 'Ask the same chatbot whether the source is real', ok: false, why: 'The tool that invented it may confirm it. Verify with an independent search.' }] },
+    { obj: 3, q: '6. You asked an AI for six workplace scenarios for an HVAC course. In all six, the technician is a man and the confused customer is an older woman. What does your verification checklist flag?', options: [
+      { t: 'A bias pattern across the set that should be revised before use', ok: true, why: 'Scanning the whole set reveals a stereotype that no single scenario shows alone.' },
+      { t: 'A hallucinated citation', ok: false, why: 'No sources are cited, so this is not a citation problem.' },
+      { t: 'Nothing, because each scenario is realistic', ok: false, why: 'Each may be realistic alone, but the pattern repeats a stereotype.' },
+      { t: 'A privacy violation', ok: false, why: 'No real student or customer data is involved.' } ] },
+    { obj: 4, q: '7. Professor Okafor’s detector flags a multilingual student’s care plan at 92 percent AI. The assignment allowed AI for brainstorming with disclosure. What is the best next step?', options: [
+      { t: 'Report the student, because the score is above 90 percent', ok: false, why: 'A score alone is not evidence, and false positives fall more often on multilingual writers.' },
+      { t: 'Ignore the flag completely, because detectors are always wrong', ok: false, why: 'Detectors are unreliable, not always wrong. A flag can still prompt a respectful look at process.' },
+      { t: 'Ask for the student’s notes and drafts, talk with her, and check her use against the stated policy', ok: true, why: 'This uses real evidence, keeps a person in charge, and applies the policy the student was given.' },
+      { t: 'Re-run the paper until the score drops', ok: false, why: 'Changing scores shows the tool’s unreliability; it does not answer what the student did.' } ] },
+    { obj: 4, q: '8. A college proposes letting AI assign final course grades, with instructor review, student notice, an approved tool, and appeals. Under human-centered principles, what remains the problem?', options: [
+      { t: 'The tool might be too slow', ok: false, why: 'Speed is not an ethical concern here.' },
+      { t: 'The final judgment about a student still belongs to the tool instead of a person', ok: true, why: 'Safeguards help, but final grades are high-stakes decisions that should stay with humans. AI may assist, not decide.' },
+      { t: 'Students might like the grades too much', ok: false, why: 'This is not a principle-based concern.' },
+      { t: 'Nothing remains; the safeguards solve it', ok: false, why: 'Safeguards lower risk but do not return the decision to a person.' } ] },
+    { obj: 5, q: '9. Which policy line most clearly marks where ethical AI use ends on a lab report that assesses data analysis?', options: [
+      { t: '“Use AI responsibly.”', ok: false, why: 'It does not tell students which parts are allowed, so two students could read it differently.' },
+      { t: '“AI is allowed for everything.”', ok: false, why: 'It allows AI on the very skill the assignment assesses.' },
+      { t: '“AI is banned in this course.”', ok: false, why: 'Clear, but it does not mark a line for this assignment, and a blanket ban is hard to enforce fairly.' },
+      { t: '“You may use AI to fix grammar in your final draft, with disclosure. Your data analysis and conclusions must be your own work.”', ok: true, why: 'It names the allowed part, the protected core skill, and the disclosure requirement.' }] },
+    { obj: 5, q: '10. You made a study handout with Claude. Which disclosure statement best models transparent practice for your students?', options: [
+      { t: '“Some AI may have been used.”', ok: false, why: 'Vague: it hides the tool, the purpose, and the extent.' },
+      { t: '“This handout was created by Claude.”', ok: false, why: 'It names the tool but hides your review and suggests no human checked it.' },
+      { t: '“I drafted this handout with Claude, checked every fact against our textbook, and rewrote the examples. Any errors are mine.”', ok: true, why: 'It states the tool, the purpose, your verification, and your accountability.' },
+      { t: 'No statement, because instructors do not need to disclose', ok: false, why: 'Modeling disclosure is how instructors teach students to do it.' } ] }
+  ];
+  var qi = $('quiz-items');
+  qi.innerHTML = QUIZ.map(function(q, i){
+    return '<div class="quiz-q">' + renderChoices(q, 'q' + i) + '<p class="sr-only">Tests objective ' + q.obj + '.</p><div class="q-feedback fb" id="q' + i + '-fb"></div></div>';
+  }).join('');
+  $('quiz').addEventListener('submit', function(e){
+    e.preventDefault();
+    var right = 0, answered = 0;
+    QUIZ.forEach(function(q, i){
+      var v = radio('q' + i), fb = $('q' + i + '-fb');
+      fb.classList.remove('ok','no');
+      if (v === null) { fb.classList.add('no'); fb.innerHTML = '<strong>✗ Not answered.</strong> Here is why each choice is right or wrong:' + explainAll(q, -1); return; }
+      answered++;
+      var ok = q.options[+v].ok; if (ok) right++;
+      fb.classList.add(ok ? 'ok' : 'no');
+      fb.innerHTML = '<strong>' + (ok ? '✓ Correct.' : '✗ Not quite.') + '</strong> (Objective ' + q.obj + ')' + explainAll(q, +v);
+    });
+    $('quiz-score').textContent = 'You scored ' + right + ' of ' + QUIZ.length + (answered < QUIZ.length ? ' (' + (QUIZ.length - answered) + ' unanswered)' : '') + '. Review the feedback under each question. This score is not recorded.';
+  });
+  $('quiz-reset').addEventListener('click', function(){
+    $('quiz').reset();
+    QUIZ.forEach(function(q, i){ var fb = $('q' + i + '-fb'); fb.textContent = ''; fb.classList.remove('ok','no'); });
+    $('quiz-score').textContent = 'Cleared. All 10 questions are ready for another try.';
+  });
+})();
+</script>
+</body>
+</html>
