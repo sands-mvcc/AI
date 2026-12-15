@@ -410,6 +410,7 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:2rem}
 .viz .ok-line{stroke:var(--accent);stroke-width:4;fill:none}
 .viz .no-line{stroke:var(--flag);stroke-width:4;fill:none;stroke-dasharray:8 6}
 .viz .unk-line{stroke:var(--border-strong);stroke-width:3;fill:none;stroke-dasharray:2 5}
+.viz .pend-line{stroke:var(--primary);stroke-width:3;fill:none;stroke-dasharray:10 4}
 .viz .bar-fill{fill:var(--primary)}
 .viz .bar-fill2{fill:var(--accent)}
 .viz .bar-fill3{fill:var(--d3)}
@@ -1054,9 +1055,24 @@ window.ACTIVITY = (function(){
   var state = load() || fresh();
   var dirty = false;
   function ts(id){ if (!state.tasks[id] || typeof state.tasks[id] !== 'object') state.tasks[id] = {}; return state.tasks[id]; }
-  function persist(){
-    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch(e) { return false; }
+  /* Each write bumps a revision number. A write is refused as stale when another tab or window
+     saved this activity after this page last loaded or saved it, unless force is set. */
+  var knownRev = state.rev || 0;
+  function persist(force){
+    try {
+      var cur = load(), curRev = cur ? (cur.rev || 0) : 0;
+      if (!force && cur && curRev !== knownRev) return 'stale';
+      state.rev = Math.max(curRev, knownRev) + 1;
+      localStorage.setItem(KEY, JSON.stringify(state));
+      knownRev = state.rev;
+      return true;
+    } catch(e) { return false; }
   }
+  var staleArmed = false;
+  var STALE_MSG = 'Another tab or window saved newer work for this activity. Reload this page to see that work, or select Save again to replace it with the work on this page.';
+  window.addEventListener('storage', function(e){
+    if (e.key === KEY && state.started) say('This activity was changed in another tab or window. Reload this page to see that work.');
+  });
   var live = $('live');
   function say(msg){ live.textContent = ''; window.setTimeout(function(){ live.textContent = msg; }, 30); }
 
@@ -1439,7 +1455,7 @@ window.ACTIVITY = (function(){
     $('ring-bar').setAttribute('stroke-dashoffset', String(C * (1 - done / total)));
     $('ring-pct').textContent = pct + '%';
     $('ring-text').textContent = done + ' of ' + total + ' tasks done';
-    $('ring-sub').textContent = state.gradedAt ? 'Last grade: ' + state.lastPct + '% at ' + timeStr(state.gradedAt) : 'Not graded yet';
+    $('ring-sub').textContent = state.gradedAt ? 'Last grade: ' + state.lastPct + '% at ' + timeStr(state.gradedAt) + (state.gradeStale ? ' (answers changed since; grade again)' : '') : 'Not graded yet';
     var sl = '';
     rows.forEach(function(r, i){
       var cls = r.s.done ? 'st-done' : (r.s.started ? 'st-progress' : '');
@@ -1460,7 +1476,7 @@ window.ACTIVITY = (function(){
     if (wasHidden && !cel.hidden) say('All ' + total + ' tasks are done. Select Grade to see your score.');
     var bar = $('bar-progress'); if (bar) { bar.value = done; bar.max = total; }
   }
-  function changed(){ if (state.started) dirty = true; refresh(); }
+  function changed(){ if (state.started) { dirty = true; if (state.gradedAt) state.gradeStale = true; } refresh(); }
 
   /* ---------- Start ---------- */
   var namesIn = $('p-names'), dateIn = $('p-date'), startBtn = $('start-btn'), confirmBox = $('confirm-box');
@@ -1487,8 +1503,8 @@ window.ACTIVITY = (function(){
     state.date = dateIn.value;
     state.startedAt = new Date().toISOString();
     state.savedAt = state.startedAt;
-    persist();
-    dirty = false;
+    staleArmed = false;
+    dirty = persist(true) !== true;
     renderTasks();
     lock(false);
     confirmBox.hidden = true;
@@ -1510,8 +1526,12 @@ window.ACTIVITY = (function(){
   function needStart(){ say('Enter your names and the workshop date, then select Start the activity.'); namesIn.focus(); }
   $('save-btn').addEventListener('click', function(){
     if (!state.started) return needStart();
+    var prev = state.savedAt;
     state.savedAt = new Date().toISOString();
-    if (persist()) { dirty = false; refresh(); say('Saved in this browser at ' + timeStr(state.savedAt) + '.'); }
+    var r = persist(staleArmed);
+    if (r === true) { staleArmed = false; dirty = false; refresh(); say('Saved in this browser at ' + timeStr(state.savedAt) + '.'); return; }
+    state.savedAt = prev;
+    if (r === 'stale') { staleArmed = true; say(STALE_MSG); }
     else say('This browser blocked saving. Print your work instead.');
   });
 
@@ -1522,13 +1542,14 @@ window.ACTIVITY = (function(){
     return { t: 'Keep working', d: 'Finish the open tasks and use each task’s Review link to revisit the lesson.' };
   }
   function renderResults(){
+    var graded = !!state.gradedAt && !state.gradeStale;
     var rows = taskStatuses();
     var earned = 0, possible = 0;
     rows.forEach(function(r){ earned += r.pts; possible += r.w; });
     var pct = Math.round(100 * earned / possible);
     var b = band(pct);
     var h = '<div class="results-card"><div class="results-top"><p class="big-score">' + pct + '%</p><div><p class="band">' + b.t + '</p><p>' + b.d + '</p></div></div>' +
-      '<p><strong>Participants:</strong> ' + esc(state.names || 'not entered') + '<br><strong>Workshop date:</strong> ' + esc(dateStr(state.date) || 'not entered') + '<br><strong>Graded:</strong> ' + new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) + '</p>' +
+      '<p><strong>Participants:</strong> ' + esc(state.names || 'not entered') + '<br><strong>Workshop date:</strong> ' + esc(dateStr(state.date) || 'not entered') + '<br>' + (graded ? '<strong>Graded:</strong> ' + new Date(state.gradedAt).toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) : '<strong>Score preview (not graded):</strong> ' + new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) + (state.gradedAt ? '. Answers changed after the last grade (' + state.lastPct + '%), so select Grade to update it.' : '. Select Grade to record a grade.')) + '</p>' +
       '<div class="table-wrap" tabindex="0" role="region" aria-label="Score by task"><table><caption>Score by task</caption><thead><tr><th scope="col">Task</th><th scope="col">Status</th><th scope="col">Detail</th><th scope="col">Points</th></tr></thead><tbody>';
     rows.forEach(function(r, i){
       var detail = r.s.completion ? (r.s.done ? 'Complete' : 'Incomplete') : (r.s.score + ' of ' + r.s.max + ' correct');
@@ -1542,13 +1563,19 @@ window.ACTIVITY = (function(){
   $('grade-btn').addEventListener('click', function(){
     if (!state.started) return needStart();
     comps.forEach(function(c){ c.reveal(); });
-    var pct = renderResults();
+    var prev = { g: state.gradedAt, p: state.lastPct, s: state.savedAt, st: state.gradeStale };
     state.gradedAt = new Date().toISOString();
+    state.gradeStale = false;
+    var pct = renderResults();
     state.lastPct = pct;
     state.savedAt = state.gradedAt;
-    persist(); dirty = false;
-    refresh();
-    say('Graded: ' + pct + ' percent. Your work is saved.');
+    var r = persist(staleArmed);
+    if (r === true) { staleArmed = false; dirty = false; refresh(); say('Graded: ' + pct + ' percent. Your work is saved.'); }
+    else {
+      state.savedAt = prev.s; dirty = true; refresh();
+      if (r === 'stale') { staleArmed = true; say('Graded: ' + pct + ' percent, but it was not saved. ' + STALE_MSG); }
+      else say('Graded: ' + pct + ' percent, but this browser blocked saving. Print your work instead.');
+    }
     var hd = $('results-title'); hd.focus();
   });
 
