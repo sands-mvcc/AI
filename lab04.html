@@ -1688,12 +1688,12 @@ window.LAB = (function(){
     state.date = dateIn.value;
     state.startedAt = new Date().toISOString();
     state.savedAt = state.startedAt;
-    var r = persist(expectRev);
+    var cur0 = load(), r = (cur0 ? (cur0.rev || 0) : 0) === expectRev ? persist(expectRev) : 'stale';
     if (r === 'stale') {
       state = prevState;
       var now = load(); confirmRev = now ? (now.rev || 0) : 0;
       confirmBox.hidden = false; $('confirm-yes').focus();
-      say('Nothing was cleared. Another tab or window just saved work for this lab. Select Yes again to clear it and start over, or No to keep it.');
+      say('Nothing was cleared. Work for this lab was saved after you selected Start. Select Yes again to clear it and start over, or No to keep it.');
       return;
     }
     staleArmed = false;
