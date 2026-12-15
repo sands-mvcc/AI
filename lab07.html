@@ -591,6 +591,10 @@ input[type="url"],select{font:inherit;color:var(--text);background:var(--input-b
 .cm-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .cm-stack > *{min-width:0}
 .cm-stack .panel{max-width:34rem}
+.start-fields{border:0;margin:0;padding:0;min-width:0}
+@media print{
+  :root,html[data-theme="dark"]{--heading:#111;--text:#000;--muted:#333;--card:#fff;--surface:#fff;--border:#999;--border-strong:#666;--accent:#0a6b3d;--flag:#a3122a;--primary:#0b4aa2;--accent-tint:#fff;--primary-tint:#fff}
+}
 
 </style>
 </head>
@@ -724,7 +728,9 @@ input[type="url"],select{font:inherit;color:var(--text);background:var(--input-b
       <section class="start-card" aria-labelledby="start-title">
         <h2 id="start-title">Start the lab</h2>
         <p>Enter your name and the date of the class, then select <strong>Start the lab</strong>. Starting clears any earlier answers on this page, so you begin fresh. Your work is saved only in this browser on this device: select <strong>Save</strong> often, and use <strong>Print</strong> to turn it in.</p>
-        <form id="start-form" novalidate>
+        <form id="start-form" action="#" novalidate>
+          <fieldset class="start-fields" id="start-fields" disabled>
+          <legend class="sr-only">Your details</legend>
           <div class="start-grid">
             <div class="field">
               <label for="p-names">Your name</label>
@@ -741,6 +747,7 @@ input[type="url"],select{font:inherit;color:var(--text);background:var(--input-b
           <div class="start-actions">
             <button type="submit" class="btn btn-accent" id="start-btn">Start the lab</button>
           </div>
+          </fieldset>
           <div class="confirm-box" id="confirm-box" hidden>
             <p><strong>Start fresh?</strong> This clears every answer on this page and starts a new attempt under the name and date above.</p>
             <div class="check-row">
@@ -1036,17 +1043,20 @@ window.LAB = (function(){
   /* Each write bumps a revision number. A write is refused as stale when another tab or window
      saved this lab after this page last loaded or saved it, unless force is set. */
   var knownRev = state.rev || 0;
+  /* force === true always writes (a confirmed new start). A number writes only if the stored
+     revision is still the one the participant was warned about. */
   function persist(force){
     try {
       var cur = load(), curRev = cur ? (cur.rev || 0) : 0;
-      if (!force && cur && curRev !== knownRev) return 'stale';
+      var ok = force === true || (typeof force === 'number' && force === curRev);
+      if (!ok && cur && curRev !== knownRev) { staleRev = curRev; return 'stale'; }
       state.rev = Math.max(curRev, knownRev) + 1;
       localStorage.setItem(KEY, JSON.stringify(state));
       knownRev = state.rev;
       return true;
     } catch(e) { return false; }
   }
-  var staleArmed = false;
+  var staleArmed = false, staleRev = null;
   var STALE_MSG = 'Another tab or window saved newer work for this lab. Reload this page to see that work, or select Save again to replace it with the work on this page.';
   window.addEventListener('storage', function(e){
     if (e.key === KEY && state.started) say('This lab was changed in another tab or window. Reload this page to see that work.');
@@ -1126,6 +1136,7 @@ window.LAB = (function(){
         st.a[it] = r.value;
         var d = wrap.querySelector('[data-item="' + it + '"]');
         d.classList.remove('right','wrong'); d.querySelector('.item-fb').innerHTML = '';
+        cr.score.textContent = '';
         drawBins(); changed();
       });
     });
@@ -1170,6 +1181,7 @@ window.LAB = (function(){
         var qid = r.name.slice(id.length + 1);
         st.a[qid] = +r.value;
         wrap.querySelector('[data-q="' + qid + '"] .q-fb').innerHTML = '';
+        cr.score.textContent = '';
         if (cfg.onPick) cfg.onPick(qid, +r.value);
         changed();
       });
@@ -1395,7 +1407,7 @@ window.LAB = (function(){
   /* ---------- Lab additions: records, checklist, rubric, pick, prompt box, parts ---------- */
   function strip(h){ return String(h == null ? '' : h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
   function clip(v, n){ v = String(v || '').trim(); n = n || 1500; return v.length > n ? v.slice(0, n) + '\n[… first ' + n.toLocaleString() + ' of ' + v.length.toLocaleString() + ' characters shown]' : v; }
-  function recText(v){ v = String(v || '').trim(); return v ? '<div class="rec-ans">' + esc(clip(v)) + '</div>' : '<p class="rec-empty">(no answer)</p>'; }
+  function recText(v){ v = String(v || '').trim(); return v ? '<div class="rec-ans">' + esc(v) + '</div>' : '<p class="rec-empty">(no answer)</p>'; }
   api.strip = strip; api.recText = recText; api.clip = clip;
   api.short = function(v, n){ v = String(v || '').replace(/\s+/g, ' ').trim(); return v.length > n ? v.slice(0, n - 1) + '…' : v; };
   var refreshers = [];
@@ -1650,6 +1662,7 @@ window.LAB = (function(){
 
   /* ---------- Start ---------- */
   var namesIn = $('p-names'), dateIn = $('p-date'), startBtn = $('start-btn'), confirmBox = $('confirm-box');
+  var startFields = $('start-fields'); if (startFields) startFields.disabled = false;
   function hasWork(){ return !!state.started; }
   function lock(on){
     tasksWrap.inert = on;
@@ -1686,10 +1699,11 @@ window.LAB = (function(){
   $('start-form').addEventListener('submit', function(e){
     e.preventDefault();
     if (!validate()) return;
-    if (state.started || hasWork()) { confirmBox.hidden = false; $('confirm-yes').focus(); return; }
+    var stored = load();
+    if (state.started || (stored && stored.started)) { confirmBox.hidden = false; $('confirm-yes').focus(); return; }
     doStart();
   });
-  $('confirm-yes').addEventListener('click', doStart);
+  $('confirm-yes').addEventListener('click', function(){ if (!validate()) { confirmBox.hidden = true; say('Nothing was cleared. Fix the name or class date first.'); return; } doStart(); });
   $('confirm-no').addEventListener('click', function(){ confirmBox.hidden = true; startBtn.focus(); say('Nothing was cleared.'); });
 
   /* ---------- Save ---------- */
@@ -1698,7 +1712,7 @@ window.LAB = (function(){
     if (!state.started) return needStart();
     var prev = state.savedAt;
     state.savedAt = new Date().toISOString();
-    var r = persist(staleArmed);
+    var r = persist(staleArmed ? staleRev : false);
     if (r === true) { staleArmed = false; dirty = false; refresh(); say('Saved in this browser at ' + timeStr(state.savedAt) + '.'); return; }
     state.savedAt = prev;
     if (r === 'stale') { staleArmed = true; say(STALE_MSG); }
@@ -1758,17 +1772,25 @@ window.LAB = (function(){
       var c = comps[i];
       h += '<section class="rec-task"><h3>Task ' + (i + 1) + ': ' + esc(r.task.title) + ' <span class="rec-pts">' + r.pts + ' / ' + r.w + ' points' + (r.s.done ? '' : ', ' + (r.s.started ? 'in progress' : 'not started')) + '</span></h3>' + (c && c.record ? c.record() : '<p class="rec-empty">(interactive task; see score)</p>') + '</section>';
     });
-    h += '<section class="rec-task rec-instructor"><h3>For the instructor</h3><p>Score: ________ / 100 &nbsp;&nbsp; Reviewed by: ____________________ &nbsp;&nbsp; Date: ____________</p><p>Comments:</p><div class="rec-lines"></div></section>';
+    var possible = rows.reduce(function(a, r){ return a + r.w; }, 0);
+    h += '<section class="rec-task rec-instructor"><h3>For the instructor</h3><p>Score: ________ / ' + possible + ' &nbsp;&nbsp; Reviewed by: ____________________ &nbsp;&nbsp; Date: ____________</p><p>Comments:</p><div class="rec-lines"></div></section>';
     return h;
   }
 
   /* ---------- Print ---------- */
-  $('print-btn').addEventListener('click', function(){
-    if (!state.started) return needStart();
+  function preparePrint(){
+    if (!state.started) { $('print-head').innerHTML = '<p><strong>' + esc(A.label) + '</strong>: not started. Enter your name and the class date and select Start the lab before printing.</p>'; $('print-record').innerHTML = ''; return; }
     renderResults();
     $('print-head').innerHTML = '<div class="rec-head"><p class="rec-title">Submission record: ' + esc(A.label) + '</p><table class="rec-meta"><tbody><tr><th scope="row">Participant</th><td>' + esc(state.names || '________________') + '</td><th scope="row">Class date</th><td>' + esc(dateStr(state.date) || '__________') + '</td></tr><tr><th scope="row">Started</th><td>' + (state.startedAt ? new Date(state.startedAt).toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) : '') + '</td><th scope="row">Printed</th><td>' + new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) + '</td></tr></tbody></table></div>';
     $('print-record').innerHTML = buildRecord();
-    each(document.querySelectorAll('details'), function(d){ d.setAttribute('data-was', d.open ? '1' : '0'); d.open = true; });
+  }
+  window.addEventListener('beforeprint', function(){
+    preparePrint();
+    each(document.querySelectorAll('details'), function(d){ if (!d.hasAttribute('data-was')) d.setAttribute('data-was', d.open ? '1' : '0'); d.open = true; });
+  });
+  $('print-btn').addEventListener('click', function(){
+    if (!state.started) return needStart();
+    preparePrint();
     window.print();
   });
   window.addEventListener('afterprint', function(){ each(document.querySelectorAll('details[data-was]'), function(d){ d.open = d.getAttribute('data-was') === '1'; d.removeAttribute('data-was'); }); });

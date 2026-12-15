@@ -591,6 +591,10 @@ input[type="url"],select{font:inherit;color:var(--text);background:var(--input-b
 .cm-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .cm-stack > *{min-width:0}
 .cm-stack .panel{max-width:34rem}
+.start-fields{border:0;margin:0;padding:0;min-width:0}
+@media print{
+  :root,html[data-theme="dark"]{--heading:#111;--text:#000;--muted:#333;--card:#fff;--surface:#fff;--border:#999;--border-strong:#666;--accent:#0a6b3d;--flag:#a3122a;--primary:#0b4aa2;--accent-tint:#fff;--primary-tint:#fff}
+}
 
 </style>
 </head>
@@ -728,7 +732,9 @@ input[type="url"],select{font:inherit;color:var(--text);background:var(--input-b
       <section class="start-card" aria-labelledby="start-title">
         <h2 id="start-title">Start the lab</h2>
         <p>Enter your name and the date of the class, then select <strong>Start the lab</strong>. Starting clears any earlier answers on this page, so you begin fresh. Your work is saved only in this browser on this device: select <strong>Save</strong> often, and use <strong>Print</strong> to turn it in.</p>
-        <form id="start-form" novalidate>
+        <form id="start-form" action="#" novalidate>
+          <fieldset class="start-fields" id="start-fields" disabled>
+          <legend class="sr-only">Your details</legend>
           <div class="start-grid">
             <div class="field">
               <label for="p-names">Your name</label>
@@ -745,6 +751,7 @@ input[type="url"],select{font:inherit;color:var(--text);background:var(--input-b
           <div class="start-actions">
             <button type="submit" class="btn btn-accent" id="start-btn">Start the lab</button>
           </div>
+          </fieldset>
           <div class="confirm-box" id="confirm-box" hidden>
             <p><strong>Start fresh?</strong> This clears every answer on this page and starts a new attempt under the name and date above.</p>
             <div class="check-row">
@@ -824,7 +831,7 @@ window.LAB = (function(){
   var CLAIMS = [
     { id: 'c1', chip: '1,240 users, 15.5%', t: 'In 2024–25, 1,240 Riverbend students used the Tutoring Center, about 15.5% of enrollment.', ans: 'sup', why: 'Source A, line 1: 1,240 ÷ 8,000 = 15.5%.' },
     { id: 'c2', chip: '“14% improvement”', t: 'Tutored students passed gateway math at 78%, compared with 64% for other students, a 14% improvement.', ans: 'con', why: '78 − 64 is 14 percentage points, not 14%. As a relative change it is about 22% (14 ÷ 64).' },
-    { id: 'c3', chip: '“Tutoring causes”', t: 'Tutoring causes students to pass math at higher rates.', ans: 'con', why: 'Source A, line 4 says the data show an association only, because students choose to attend.' },
+    { id: 'c3', chip: '“Tutoring causes”', t: 'Tutoring causes students to pass math at higher rates.', ans: 'unr', why: 'Source A, line 4 says the data show an association only, because students choose to attend. Neither source tests cause and effect, so the claim is unresolved: cut it or reword it as an association.' },
     { id: 'c4', chip: '26.5% growth', t: 'Tutoring use rose 26.5% from the year before.', ans: 'sup', why: '(1,240 − 980) ÷ 980 = 0.265, so 26.5%. It checks out.' },
     { id: 'c5', chip: '“9 in 10 students”', t: 'Nearly 9 in 10 students said tutoring helped them.', ans: 'con', why: 'The 87% is of the 312 survey respondents, about a quarter of tutored students, not of all students.' },
     { id: 'c6', chip: '“Most sessions online”', t: 'Most tutoring sessions now happen online.', ans: 'con', why: 'Source A, line 7: 40% online and 60% in person.' },
@@ -837,7 +844,7 @@ window.LAB = (function(){
     ['Calls the 14-point gap “percentage points”', function(t){ return /14\s*(percentage|%-?\s*point|pp\b)/i.test(t) || /percentage[- ]points?/i.test(t); }],
     ['Removes the cause-and-effect claim and says “associated” or similar', function(t){ return !/\bcause[sd]?\b/i.test(t.replace(/not (show|prove)[^.]*cause[^.]*\./ig, '')) && /(associat|correlat|linked|related)/i.test(t); }],
     ['Says the 87% is of survey respondents', function(t){ return /(87[^.]*(respond|survey))|((respond|survey)[^.]*87)/i.test(t); }],
-    ['Fixes the online share (40% online)', function(t){ return /40\s*(%|percent)/i.test(t) && !/most[^.]*online/i.test(t); }],
+    ['Fixes the online share (40% online)', function(t){ return /40\s*(%|percent)/i.test(t) && !t.split(/[.!?]+\s*/).some(function(x){ return /\bmost\b[^.]*\bonline\b/i.test(x) && !/in[- ]person/i.test(x) && !/\b(not|n[’']t)\b/i.test(x); }); }],
     ['Cuts or flags the unverified Hanson & Lee citation', function(t){ return !/hanson/i.test(t) || /(unverified|could not (verify|find)|not verified)/i.test(t); }],
     ['Cites the Riverbend report as the source', function(t){ return /riverbend[^.]{0,80}(report|update|20\d\d)/i.test(t); }],
     ['Updates to the 2025–26 figures (1,410 students; 76% and 65%)', function(t){ return /1,?410/.test(t) && /76\s*(%|percent)/i.test(t); }]
@@ -882,9 +889,9 @@ window.LAB = (function(){
           h += '</div></div>';
           body.insertAdjacentHTML('beforeend', h);
           var cr = document.createElement('div'); cr.className = 'check-row'; cr.innerHTML = '<button type="button" class="btn btn-primary">Check my numbers</button><p class="task-score" aria-live="polite"></p>'; body.appendChild(cr);
-          function ok(q){ var x = parseFloat(st.v[q[0]]); return !isNaN(x) && Math.abs(x - q[2]) <= q[3]; }
+          function ok(q){ var raw = String(st.v[q[0]] || '').replace(/,/g, '').trim(); var x = parseFloat(raw); if (isNaN(x)) return false; if (q[0] === 'n') return /^\d+$/.test(raw) && x === q[2]; return Math.abs(x - q[2]) <= q[3]; }
           function reveal(){ Q.forEach(function(q){ var m = body.querySelector('[data-m="' + q[0] + '"]'), w = body.querySelector('[data-w="' + q[0] + '"]'); var has = String(st.v[q[0]] || '').trim(); m.className = 'mark ' + (ok(q) ? 'ok' : 'no'); m.textContent = !has ? 'Not answered' : (ok(q) ? '✓ Correct' : '✗ Not quite'); w.textContent = has ? q[5] : ''; }); cr.querySelector('.task-score').textContent = Q.filter(ok).length + ' of 4 correct.'; }
-          Array.prototype.forEach.call(body.querySelectorAll('[data-k]'), function(inp){ inp.value = st.v[inp.getAttribute('data-k')] || ''; inp.addEventListener('input', function(){ st.v[inp.getAttribute('data-k')] = inp.value; st.checked = false; body.querySelector('[data-m="' + inp.getAttribute('data-k') + '"]').textContent = ''; body.querySelector('[data-w="' + inp.getAttribute('data-k') + '"]').textContent = ''; api.changed(); }); });
+          Array.prototype.forEach.call(body.querySelectorAll('[data-k]'), function(inp){ inp.value = st.v[inp.getAttribute('data-k')] || ''; inp.addEventListener('input', function(){ st.v[inp.getAttribute('data-k')] = inp.value; st.checked = false; cr.querySelector('.task-score').textContent = ''; body.querySelector('[data-m="' + inp.getAttribute('data-k') + '"]').textContent = ''; body.querySelector('[data-w="' + inp.getAttribute('data-k') + '"]').textContent = ''; api.changed(); }); });
           cr.querySelector('button').addEventListener('click', function(){ st.checked = true; reveal(); api.changed(); });
           if (st.checked) reveal();
           function status(){ var n = Q.filter(function(q){ return String(st.v[q[0]] || '').trim(); }).length; return { started: n > 0, done: n === 4 && !!st.checked, score: Q.filter(ok).length, max: 4 }; }
@@ -895,8 +902,8 @@ window.LAB = (function(){
         id: 't3', kind: 'parts', points: 20, short: 'Correct, cite, update',
         title: 'Manual review 3: correct, cite, and update the handout',
         lessonRef: { href: 'lesson04.html#s5', label: 'Lesson 4, Section 5' },
-        intro: '<p>Now rewrite the handout. Fix every contradicted claim, cut or flag the unresolved one, cite the Riverbend report, and update the figures to the 2025–26 numbers in Source B. The repair checker reads your draft as you type and ticks off each fix it can detect.</p>' + SOURCES,
-        task: 'rewrite the handout until the repair checker shows at least 6 of 7, then make your release decision.',
+        intro: '<p>Now rewrite the handout. Fix every contradicted claim, cut or reword the unresolved ones, cite the Riverbend report, and update the figures to the 2025–26 numbers in Source B. The repair checker reads your draft as you type and ticks off each fix it can detect. Treat it as hints: it matches wording, so it can miss a correct fix phrased differently. Your corrections log is the record your instructor grades.</p>' + SOURCES,
+        task: 'rewrite the handout, list every fix in your corrections log, then make your release decision.',
         parts: [
           { type: 'custom', key: 'ed', step: '1', title: 'Your corrected handout', build: function(h, st, api){
               var id = api.uid('ed');
@@ -907,9 +914,10 @@ window.LAB = (function(){
               ta.addEventListener('input', function(){ st.t = ta.value; draw(); api.changed(); });
               h.querySelector('.check-row button').addEventListener('click', function(){ if (ta.value.trim() && !window.confirm('Replace your text with the AI draft?')) return; ta.value = DRAFT; st.t = DRAFT; draw(); api.changed(); ta.focus(); });
               draw();
-              return { status: function(){ var n = st.n || 0; return { started: !!(st.t || '').trim(), done: n >= 6, score: n, max: REPAIRS.length, detail: 'Repair checker ' + n + ' of 7' }; }, reveal: function(){}, record: function(){ return '<p>Repair checker: ' + (st.n || 0) + ' of 7</p>' + api.recText(st.t); } };
+              return { status: function(){ var n = st.n || 0, len = (st.t || '').trim().length; return { started: len > 0, done: len >= 200, score: len >= 200 ? Math.max(n, 4) : n, max: REPAIRS.length, detail: 'Repair checker hints ' + n + ' of 7' }; }, reveal: function(){}, record: function(){ return '<p>Repair checker: ' + (st.n || 0) + ' of 7</p>' + api.recText(st.t); } };
             } },
-          { type: 'pick', key: 'dec', step: '2', title: 'Release decision', questions: [ { id: 'd', q: 'Your decision for the corrected handout', options: ['Release', 'Revise first', 'Hold'] } ] },
+          { type: 'text', key: 'log', step: '2', title: 'Corrections log', fields: [ { id: 'l', label: 'List each fix you made: the original claim, what you changed, and the source line that supports the change', rows: 7, min: 150 } ] },
+          { type: 'pick', key: 'dec', step: '3', title: 'Release decision', questions: [ { id: 'd', q: 'Your decision for the corrected handout', options: ['Release', 'Revise first', 'Hold'] } ] },
           { type: 'text', key: 'why', fields: [ { id: 'w', label: 'Why? Name the stakes and anything still unresolved.', min: 40 } ] }
         ]
       },
@@ -929,7 +937,7 @@ window.LAB = (function(){
               var viz = document.createElement('div'); h.appendChild(viz);
               function draw(){
                 var T = api.tasks(), mine = 0, ai = 0;
-                ERR.forEach(function(e){ var a = T.t1 && T.t1.a ? T.t1.a[e[0]] : null; var right = { c2: 'con', c3: 'con', c5: 'con', c6: 'con', c7: 'unr' }[e[0]]; if (a === right) mine++; if (st.p[e[0]] === 0) ai += 1; else if (st.p[e[0]] === 1) ai += 0.5; });
+                ERR.forEach(function(e){ var a = T.t1 && T.t1.a ? T.t1.a[e[0]] : null; var right = { c2: 'con', c3: 'unr', c5: 'con', c6: 'con', c7: 'unr' }[e[0]]; if (a === right) mine++; if (st.p[e[0]] === 0) ai += 1; else if (st.p[e[0]] === 1) ai += 0.5; });
                 viz.innerHTML = '<p class="hint"><strong>You vs. the AI reviewer</strong> on the five planted errors (your labels come from Task 1).</p>' + api.bars([{ label: 'You (Task 1)', value: mine, cls: 'bar-fill' }, { label: 'AI reviewer', value: ai, cls: 'bar-fill3' }], 5, 'Planted errors caught, out of 5', ' of 5', 120);
               }
               api.onRefresh(draw); draw();
@@ -1033,17 +1041,20 @@ window.LAB = (function(){
   /* Each write bumps a revision number. A write is refused as stale when another tab or window
      saved this lab after this page last loaded or saved it, unless force is set. */
   var knownRev = state.rev || 0;
+  /* force === true always writes (a confirmed new start). A number writes only if the stored
+     revision is still the one the participant was warned about. */
   function persist(force){
     try {
       var cur = load(), curRev = cur ? (cur.rev || 0) : 0;
-      if (!force && cur && curRev !== knownRev) return 'stale';
+      var ok = force === true || (typeof force === 'number' && force === curRev);
+      if (!ok && cur && curRev !== knownRev) { staleRev = curRev; return 'stale'; }
       state.rev = Math.max(curRev, knownRev) + 1;
       localStorage.setItem(KEY, JSON.stringify(state));
       knownRev = state.rev;
       return true;
     } catch(e) { return false; }
   }
-  var staleArmed = false;
+  var staleArmed = false, staleRev = null;
   var STALE_MSG = 'Another tab or window saved newer work for this lab. Reload this page to see that work, or select Save again to replace it with the work on this page.';
   window.addEventListener('storage', function(e){
     if (e.key === KEY && state.started) say('This lab was changed in another tab or window. Reload this page to see that work.');
@@ -1123,6 +1134,7 @@ window.LAB = (function(){
         st.a[it] = r.value;
         var d = wrap.querySelector('[data-item="' + it + '"]');
         d.classList.remove('right','wrong'); d.querySelector('.item-fb').innerHTML = '';
+        cr.score.textContent = '';
         drawBins(); changed();
       });
     });
@@ -1167,6 +1179,7 @@ window.LAB = (function(){
         var qid = r.name.slice(id.length + 1);
         st.a[qid] = +r.value;
         wrap.querySelector('[data-q="' + qid + '"] .q-fb').innerHTML = '';
+        cr.score.textContent = '';
         if (cfg.onPick) cfg.onPick(qid, +r.value);
         changed();
       });
@@ -1392,7 +1405,7 @@ window.LAB = (function(){
   /* ---------- Lab additions: records, checklist, rubric, pick, prompt box, parts ---------- */
   function strip(h){ return String(h == null ? '' : h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
   function clip(v, n){ v = String(v || '').trim(); n = n || 1500; return v.length > n ? v.slice(0, n) + '\n[… first ' + n.toLocaleString() + ' of ' + v.length.toLocaleString() + ' characters shown]' : v; }
-  function recText(v){ v = String(v || '').trim(); return v ? '<div class="rec-ans">' + esc(clip(v)) + '</div>' : '<p class="rec-empty">(no answer)</p>'; }
+  function recText(v){ v = String(v || '').trim(); return v ? '<div class="rec-ans">' + esc(v) + '</div>' : '<p class="rec-empty">(no answer)</p>'; }
   api.strip = strip; api.recText = recText; api.clip = clip;
   api.short = function(v, n){ v = String(v || '').replace(/\s+/g, ' ').trim(); return v.length > n ? v.slice(0, n - 1) + '…' : v; };
   var refreshers = [];
@@ -1647,6 +1660,7 @@ window.LAB = (function(){
 
   /* ---------- Start ---------- */
   var namesIn = $('p-names'), dateIn = $('p-date'), startBtn = $('start-btn'), confirmBox = $('confirm-box');
+  var startFields = $('start-fields'); if (startFields) startFields.disabled = false;
   function hasWork(){ return !!state.started; }
   function lock(on){
     tasksWrap.inert = on;
@@ -1683,10 +1697,11 @@ window.LAB = (function(){
   $('start-form').addEventListener('submit', function(e){
     e.preventDefault();
     if (!validate()) return;
-    if (state.started || hasWork()) { confirmBox.hidden = false; $('confirm-yes').focus(); return; }
+    var stored = load();
+    if (state.started || (stored && stored.started)) { confirmBox.hidden = false; $('confirm-yes').focus(); return; }
     doStart();
   });
-  $('confirm-yes').addEventListener('click', doStart);
+  $('confirm-yes').addEventListener('click', function(){ if (!validate()) { confirmBox.hidden = true; say('Nothing was cleared. Fix the name or class date first.'); return; } doStart(); });
   $('confirm-no').addEventListener('click', function(){ confirmBox.hidden = true; startBtn.focus(); say('Nothing was cleared.'); });
 
   /* ---------- Save ---------- */
@@ -1695,7 +1710,7 @@ window.LAB = (function(){
     if (!state.started) return needStart();
     var prev = state.savedAt;
     state.savedAt = new Date().toISOString();
-    var r = persist(staleArmed);
+    var r = persist(staleArmed ? staleRev : false);
     if (r === true) { staleArmed = false; dirty = false; refresh(); say('Saved in this browser at ' + timeStr(state.savedAt) + '.'); return; }
     state.savedAt = prev;
     if (r === 'stale') { staleArmed = true; say(STALE_MSG); }
@@ -1755,17 +1770,25 @@ window.LAB = (function(){
       var c = comps[i];
       h += '<section class="rec-task"><h3>Task ' + (i + 1) + ': ' + esc(r.task.title) + ' <span class="rec-pts">' + r.pts + ' / ' + r.w + ' points' + (r.s.done ? '' : ', ' + (r.s.started ? 'in progress' : 'not started')) + '</span></h3>' + (c && c.record ? c.record() : '<p class="rec-empty">(interactive task; see score)</p>') + '</section>';
     });
-    h += '<section class="rec-task rec-instructor"><h3>For the instructor</h3><p>Score: ________ / 100 &nbsp;&nbsp; Reviewed by: ____________________ &nbsp;&nbsp; Date: ____________</p><p>Comments:</p><div class="rec-lines"></div></section>';
+    var possible = rows.reduce(function(a, r){ return a + r.w; }, 0);
+    h += '<section class="rec-task rec-instructor"><h3>For the instructor</h3><p>Score: ________ / ' + possible + ' &nbsp;&nbsp; Reviewed by: ____________________ &nbsp;&nbsp; Date: ____________</p><p>Comments:</p><div class="rec-lines"></div></section>';
     return h;
   }
 
   /* ---------- Print ---------- */
-  $('print-btn').addEventListener('click', function(){
-    if (!state.started) return needStart();
+  function preparePrint(){
+    if (!state.started) { $('print-head').innerHTML = '<p><strong>' + esc(A.label) + '</strong>: not started. Enter your name and the class date and select Start the lab before printing.</p>'; $('print-record').innerHTML = ''; return; }
     renderResults();
     $('print-head').innerHTML = '<div class="rec-head"><p class="rec-title">Submission record: ' + esc(A.label) + '</p><table class="rec-meta"><tbody><tr><th scope="row">Participant</th><td>' + esc(state.names || '________________') + '</td><th scope="row">Class date</th><td>' + esc(dateStr(state.date) || '__________') + '</td></tr><tr><th scope="row">Started</th><td>' + (state.startedAt ? new Date(state.startedAt).toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) : '') + '</td><th scope="row">Printed</th><td>' + new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'}) + '</td></tr></tbody></table></div>';
     $('print-record').innerHTML = buildRecord();
-    each(document.querySelectorAll('details'), function(d){ d.setAttribute('data-was', d.open ? '1' : '0'); d.open = true; });
+  }
+  window.addEventListener('beforeprint', function(){
+    preparePrint();
+    each(document.querySelectorAll('details'), function(d){ if (!d.hasAttribute('data-was')) d.setAttribute('data-was', d.open ? '1' : '0'); d.open = true; });
+  });
+  $('print-btn').addEventListener('click', function(){
+    if (!state.started) return needStart();
+    preparePrint();
     window.print();
   });
   window.addEventListener('afterprint', function(){ each(document.querySelectorAll('details[data-was]'), function(d){ d.open = d.getAttribute('data-was') === '1'; d.removeAttribute('data-was'); }); });
