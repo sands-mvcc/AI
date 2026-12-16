@@ -294,6 +294,19 @@ input[type="range"]{width:100%;accent-color:var(--primary);min-height:2rem}
 .locked-note{display:flex;gap:.6rem;align-items:flex-start;padding:.8rem 1rem;border:2px dashed var(--control-border);border-radius:.4rem;font-weight:700;margin:0 0 1.5rem;max-width:none}
 .tasks-wrap[inert]{opacity:.55;filter:grayscale(.4)}
 
+/* handout card */
+.handout{display:grid;grid-template-columns:minmax(8rem,11rem) 1fr;gap:1.1rem;align-items:start;background:var(--card);border:1px solid var(--border-strong);border-left:8px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem;margin:1.25rem 0;max-width:72ch}
+.handout-thumb{display:block;border:1px solid var(--border-strong);border-radius:.3rem;overflow:hidden;background:var(--surface)}
+.handout-thumb img{display:block;width:100%;height:auto}
+.handout h3{margin:.1rem 0 .35rem;font-size:1.15rem}
+.handout p{margin:.2rem 0 .6rem}
+.handout .sec-kicker{margin:0}
+.handout-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 .2rem}
+.handout-text{margin-top:.6rem}
+.handout-text ul{margin:.3rem 0 .6rem;padding-left:1.15rem}
+@media (max-width:34rem){.handout{grid-template-columns:1fr}.handout-thumb{max-width:12rem}}
+@media print{.handout-actions,.handout-text{display:none!important}}
+
 /* mission brief and presenter guide */
 .brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin:1rem 0}
 .brief-card{background:var(--card);border:1px solid var(--border-strong);border-top:6px solid var(--c,var(--primary));border-radius:.45rem;padding:.9rem 1rem}
@@ -515,6 +528,8 @@ html.projector .tracker{font-size:.95rem}
   <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14.5 14.5c.8-.3 1.6-.5 2.5-.5 2.8 0 5 2.2 5 5"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
 </svg>
 
@@ -666,6 +681,36 @@ html.projector .tracker{font-size:.95rem}
           <li>Select <strong>Check</strong> in each task to read the feedback, and fix anything marked ✗.</li>
           <li>Select <strong>Grade</strong> when you finish, then <strong>Save</strong> or <strong>Print</strong> your results for your presentation.</li>
         </ul>
+        <aside class="handout" aria-labelledby="handout-title">
+          <a class="handout-thumb" href="handouts/types-of-ai-rule-based-to-generative.jpg" target="_blank" rel="noopener"><img src="handouts/types-of-ai-rule-based-to-generative-thumb.jpg" width="480" height="640" loading="lazy" alt="Preview of the handout Understanding Artificial Intelligence: Rule-Based to Generative AI. Part 1 shows four columns: rule-based automation, machine learning, deep learning, and generative AI. Part 2 shows three panels: classifying, predicting, and generating."><span class="sr-only"> (opens the full-size handout in a new tab)</span></a>
+          <div class="handout-body">
+            <p class="sec-kicker">Handout</p>
+            <h3 id="handout-title">Understanding AI: Rule-based to generative AI</h3>
+            <p>Keep this one-page infographic open while you work. Part 1 compares rule-based automation, machine learning, deep learning, and generative AI. Part 2 explains the three things AI does: classify, predict, and generate. It matches Tasks 1 and 2 and makes a good visual for your presentation.</p>
+            <div class="handout-actions">
+              <a class="btn btn-primary" href="handouts/types-of-ai-rule-based-to-generative.jpg" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg>Open handout<span class="sr-only">: Understanding AI: Rule-based to generative AI (opens in a new tab)</span></a>
+              <a class="btn btn-secondary" href="handouts/types-of-ai-rule-based-to-generative.jpg" download="Understanding-AI-Rule-Based-to-Generative-AI.jpg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>Download handout<span class="sr-only">: Understanding AI: Rule-based to generative AI</span></a>
+            </div>
+            <p class="hint">JPG image, about 2.5 MB. Opens in a new tab.</p>
+            <details class="warm handout-text">
+              <summary>Text version of the handout</summary>
+              <div><h4>Part 1: The evolution of automation and intelligence</h4>
+                <ul>
+                  <li><strong>Rule-based automation</strong> (deterministic, if-then logic). A human writes the rules, input runs through a fixed rule engine, and the output is predictable. It cannot learn or adapt and breaks with new variables. Examples: thermostats, spreadsheet macros, invoice approval thresholds, basic sorting.</li>
+                  <li><strong>Machine learning</strong> (pattern recognition, learns from data). A model learns patterns from historical, labeled data and outputs classifications and forecasts. It improves from structured data without explicit programming. Examples: spam filters, credit card fraud detection, recommendation engines, sales demand forecasting.</li>
+                  <li><strong>Deep learning</strong> (neural networks, unstructured data). Raw pixels, audio, or text pass through a multi-layer neural network that extracts features on its own. It needs massive data and high compute. Examples: computer vision for self-driving cars, facial recognition, speech translation, MRI diagnostics.</li>
+                  <li><strong>Generative AI</strong> (content creation). A prompt and context go to a foundation model, such as a transformer or diffusion model, which produces new text, images, code, or media from learned probabilities. Examples: ChatGPT, Midjourney, Claude, GitHub Copilot, synthetic drug molecule design.</li>
+                </ul>
+                <h4>Part 2: The three core capabilities of AI</h4>
+                <ul>
+                  <li><strong>Classifying</strong> answers “What is this?” It sorts and labels existing data into categories. Everyday uses: spam filters, medical imaging, sentiment analysis, product sorting.</li>
+                  <li><strong>Predicting</strong> answers “What will happen next?” It forecasts values or probabilities from historical patterns. Everyday uses: weather forecasts, market trends, predictive maintenance, supply chain planning.</li>
+                  <li><strong>Generating</strong> answers “Can you create something new?” It creates original content from learned context and prompts. Everyday uses: writing drafts, synthetic images, code autocompletion, concept design.</li>
+                </ul>
+                <p><strong>Key takeaway:</strong> Rules follow instructions, machine learning learns from structured data, deep learning extracts complex features, and generative AI creates original content. Classifying organizes the present, predicting forecasts the future, and generating makes something new.</p></div>
+            </details>
+          </div>
+        </aside>
         <details class="warm" id="presenter-guide">
           <summary>Presenter guide: who says what (8 minutes)</summary>
           <div>
