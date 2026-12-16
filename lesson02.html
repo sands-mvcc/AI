@@ -306,7 +306,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
       <ul>
         <li><a href="lesson01.html">‹ Previous: Lesson 1<span class="sr-only">, AI Fundamentals for Educators</span></a></li>
         <li><a href="activity02.html">Activity 2<span class="sr-only">: Comparing LLMs</span></a></li>
-        <li><a href="lab02.html">Lab 2<span class="sr-only">: Using prompts, Gems, and Projects</span></a></li>
+        <li><a href="lab02.html">Lab 2<span class="sr-only">: Navigate and compare ChatGPT, Claude, and Gemini</span></a></li>
         <li><a href="lesson03.html">Next: Lesson 3 ›<span class="sr-only">, Prompt Engineering</span></a></li>
       </ul>
     </nav>
@@ -322,7 +322,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
       </div>
       <h1 id="page-title"><span class="sr-only">Lesson 2: </span>Mastering Modern Large Language Models</h1>
       <p class="subtitle">What do I really need to know?</p>
-      <p class="hero-summary">Welcome back. ChatGPT, Claude, Copilot, Gemini, Grok, and Perplexity can look alike, but they differ in what they do well, what they cost, and how they treat your data. In this lesson you learn to pick the right one, set it up for repeat work, feed it your own sources, and decide which outside tools are safe to connect. Lab 2 then adds a reusable workspace to your mini-unit.</p>
+      <p class="hero-summary">Welcome back. ChatGPT, Claude, Copilot, Gemini, Grok, and Perplexity can look alike, but they differ in what they do well, what they cost, and how they treat your data. In this lesson you learn to pick the right one, set it up for repeat work, feed it your own sources, and decide which outside tools are safe to connect. Lab 2 then has you tour and compare ChatGPT, Claude, and Gemini and recommend one with evidence.</p>
       <ul class="chips" aria-label="Lesson facts">
         <li>9 sections</li>
         <li>5 objectives</li>
@@ -699,7 +699,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
         <li>Hold. The roster contains student names. Remove it; the workspace does not need it to write quiz items.</li>
       </ol>
     </details>
-    <p class="hint">Copying puts the text on your clipboard only. Nothing is sent anywhere. Paste it into Lab 2.</p>
+    <p class="hint">Copying puts the text on your clipboard only. Nothing is sent anywhere. Paste it into the instructions of a Project, Gem, or similar workspace.</p>
   </div>
 
   <div class="tool practice" data-practice="s4">
@@ -870,9 +870,9 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
     </article></li>
     <li><article class="card d1" aria-labelledby="nx-lab">
       <span class="type-label type-lab"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"></use></svg>Lab 2</span>
-      <h3 id="nx-lab">Using prompts, Gems, and Projects</h3>
-      <p>Build a reusable Project or Gem for one recurring task in your course, test it with your own source, and check the output.</p>
-      <div class="card-actions"><a class="btn btn-primary" href="lab02.html">Open<span class="sr-only"> Lab 2: Using prompts, Gems, and Projects</span></a></div>
+      <h3 id="nx-lab">Navigate and compare ChatGPT, Claude, and Gemini</h3>
+      <p>Tour ChatGPT, Claude, and Gemini, audit their settings, read the Artificial Analysis and LMArena leaderboards, and recommend an assistant with evidence.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lab02.html">Open<span class="sr-only"> Lab 2: Navigate and compare ChatGPT, Claude, and Gemini</span></a></div>
     </article></li>
     <li><article class="card d1" aria-labelledby="nx-les">
       <span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 3</span>
@@ -1227,7 +1227,7 @@ input[type="text"],select{width:100%;font:inherit;color:var(--text);background:v
     each($('wb-files').querySelectorAll('input'), function(c){ c.checked = c.value === 'syl'; });
     buildWB(false); $('wb-live').textContent = 'Explorer reset.';
   });
-  $('wb-copy').addEventListener('click', function(){ copyText(buildWB(false), $('wb-live'), 'Copied. Paste it into Lab 2.'); });
+  $('wb-copy').addEventListener('click', function(){ copyText(buildWB(false), $('wb-live'), 'Copied. Paste it into the instructions of a Project, Gem, or similar workspace.'); });
   buildWB(false);
 
   /* Glossary */
