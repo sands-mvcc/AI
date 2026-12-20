@@ -654,7 +654,7 @@ kbd{display:inline-flex;align-items:center;gap:.25rem;font:700 .9rem/1 Arial,Hel
   function vis(){
     var q = S.q.trim().toLowerCase();
     return D.filter(function(d){
-      var inP = S.p === 'all' || (S.p === 'fav' ? S.fav.indexOf(d.id) >= 0 : d.p === S.p);
+      var inP = inFilter(d);
       return inP && (!q || [d.a, d.g, d.n || '', P[d.p], plain(keysOf(d)), d.m, d.w || ''].join(' ').toLowerCase().indexOf(q) >= 0);
     });
   }
