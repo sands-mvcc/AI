@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude keyboard shortcuts | AI-101 AI Fundamentals for Educators</title>
+<meta name="description" content="AI-101 Lesson 2 reference: an interactive list of keyboard shortcuts for Claude Desktop, Claude Docs, Claude Code, and the claude.ai web app, with Mac and Windows keys, a drawn keyboard, a Try keys mode, and a self-quiz.">
+<script>(function(){try{var t=localStorage.getItem('ai101-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#7a859b; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab; --primary-tint:#e7eefb;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff; --flag:#b0233a;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb;
+  color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff; --primary-tint:#1a2a47;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6; --flag:#ff95a5;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245;
+  color-scheme:dark;}
+html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem;margin-top:1.6rem}
+h4{font-size:1.05rem;margin-top:1rem}
+p{margin:0 0 .9em;max-width:70ch}
+ul,ol{max-width:70ch}
+li{margin:.25rem 0}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:.75rem}
+
+/* header (from the launch page) */
+.site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+.theme-toggle .i-sun{display:none}
+.theme-toggle[aria-pressed="true"] .i-sun{display:inline}
+.theme-toggle[aria-pressed="true"] .i-moon{display:none}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav: breadcrumb and lesson links */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.page-nav ol,.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem;max-width:none}
+.page-nav li{margin:0}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs li+li::before{content:"\203A";margin-right:.6rem;color:var(--muted)}
+.crumbs [aria-current="page"]{display:inline-block;padding:.45rem .1rem;font-size:.95rem;color:var(--text)}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{padding-top:clamp(2rem,5vw,3.25rem);padding-bottom:clamp(2rem,5vw,3.25rem)}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.8rem}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.hero .subtitle{font-size:1.2rem;font-style:italic;color:var(--muted);margin-top:-.2rem}
+.hero-summary{font-size:1.1rem}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;max-width:none}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700;margin:0}
+
+/* layout with roadmap */
+.layout > *{min-width:0}
+.layout{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-top:2rem;padding-bottom:2rem}
+.roadmap{position:sticky;top:5.5rem;max-height:calc(100vh - 6.5rem);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem 1.1rem}
+.roadmap h2{font-size:1.15rem;margin-bottom:.6rem}
+.roadmap ol{list-style:none;margin:0;padding:0}
+.roadmap li{margin:.1rem 0}
+.roadmap a{display:flex;gap:.5rem;align-items:flex-start;padding:.35rem .25rem;min-height:2rem;font-size:.95rem;line-height:1.35}
+.roadmap .rm-num{flex:none;min-width:1.4rem;font-weight:700}
+.roadmap .rm-done{flex:none;margin-left:auto;font-weight:700;color:var(--accent)}
+.progress-wrap{margin-top:.9rem;border-top:1px solid var(--border);padding-top:.8rem}
+.progress-wrap label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.3rem}
+progress{width:100%;height:1rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.92rem;font-weight:700}
+@media (max-width:56rem){.layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}.roadmap{position:static;max-height:none}}
+@media (max-width:40rem),(max-height:32rem){.roadmap{top:1rem}}
+
+/* lesson sections */
+.lesson-section{padding:0 0 2.25rem;margin-bottom:2.25rem;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section:last-child{border-bottom:0}
+.sec-num{display:inline-grid;place-items:center;min-width:2rem;height:2rem;margin-right:.5rem;border-radius:.35rem;background:var(--primary-tint);color:var(--primary);font-size:1.05rem;border:1.5px solid var(--primary);vertical-align:.15em}
+.done-check{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--border);border-radius:.4rem;max-width:max-content;font-weight:700}
+.done-check input{width:1.5rem;height:1.5rem;accent-color:var(--accent);margin:0;flex:none}
+.lead{font-size:1.08rem}
+
+/* callouts */
+.callout{border:1px solid var(--border-strong);border-left:8px solid var(--primary);background:var(--card);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0;max-width:72ch}
+.callout p:last-child{margin-bottom:0}
+.callout .callout-title{font-weight:700;margin-bottom:.35rem;display:flex;align-items:center;gap:.45rem;color:var(--heading)}
+.callout.mistake{border-left-color:var(--flag)}
+.callout.field{border-left-color:var(--accent);background:var(--accent-tint)}
+.callout.tip{border-left-color:var(--d4)}
+.callout.job{border-left-color:var(--d3);background:var(--surface)}
+
+/* figures */
+figure{margin:1.25rem 0;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem}
+figure svg{width:100%;height:auto;display:block;max-width:44rem;margin:0 auto}
+.fig-scroll{overflow-x:auto}
+.fig-scroll:focus-visible{outline:3px solid var(--focus)}
+@media (max-width:40rem){.fig-scroll svg{min-width:34rem}}
+figcaption{font-size:.95rem;color:var(--muted);margin-top:.6rem}
+figcaption strong{color:var(--text)}
+.dg .box{fill:var(--card);stroke:var(--border-strong);stroke-width:1.5}
+.dg .box-a{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg .box-p{fill:var(--primary-tint);stroke:var(--primary);stroke-width:2}
+.dg .box-w{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.dg .lbl{font-family:Georgia,serif;font-size:16px;font-weight:700;fill:var(--heading)}
+.dg .sub{font-family:Arial,sans-serif;font-size:13px;fill:var(--muted)}
+.dg .arrow{stroke:var(--primary);stroke-width:2.5;fill:none}
+.dg .head{fill:var(--primary)}
+.dg .ring1{fill:var(--surface);stroke:var(--border-strong);stroke-width:2}
+.dg .ring2{fill:var(--primary-tint);stroke:var(--primary);stroke-width:2}
+.dg .ring3{fill:var(--accent-tint);stroke:var(--accent);stroke-width:2}
+.dg .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+details.desc{margin-top:.5rem}
+details.desc summary,details.warm summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center;color:var(--link)}
+details.warm{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.1rem 1rem;margin:.6rem 0;max-width:72ch}
+details.warm[open]{padding-bottom:.8rem}
+details.warm summary{color:var(--heading)}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+.table-wrap:focus-visible{outline:3px solid var(--focus)}
+table{border-collapse:collapse;width:100%;min-width:36rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+tbody th{font-weight:700}
+.placeholder,.verify{font-weight:700;color:var(--flag)}
+
+/* objectives */
+.objectives{padding-left:1.4rem}
+.objectives li{margin:.55rem 0}
+.bloom{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.02rem .45rem;border:1.5px solid var(--primary);color:var(--primary);background:var(--card);margin-left:.3rem;white-space:nowrap}
+
+/* interactive tools */
+.tool{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.5rem;padding:1.25rem;margin:1.5rem 0;display:grid;gap:1rem}
+.tool.practice{border-top-color:var(--accent)}
+.tool > h3,.tool > h4{margin:0}
+.task{font-weight:700;margin:0}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0;min-width:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:flex-start;gap:.6rem;padding:.35rem 0;min-height:2.5rem}
+.choice input{width:1.5rem;height:1.5rem;accent-color:var(--primary);margin:.15rem 0 0;flex:none}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="text"],select{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+.btn-primary:hover,.btn-secondary:hover,.btn-plain:hover{text-decoration:underline}
+.feedback{margin:0;padding:.7rem .9rem;border-radius:.4rem;border:1px solid var(--border);background:var(--surface);max-width:72ch}
+.feedback:empty{display:none}
+.feedback.ok{border-left:6px solid var(--accent)}
+.feedback.no{border-left:6px solid var(--flag)}
+.readout{display:grid;gap:.4rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.9rem 1rem}
+.readout p{margin:0}
+.readout dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}
+.readout dt{font-weight:700}
+.readout dd{margin:0}
+.train-list{list-style:none;padding:0;margin:0;display:grid;gap:.25rem;max-width:none}
+.train-list li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem;padding:.35rem .5rem;border:1px solid var(--border);border-radius:.35rem;margin:0}
+.train-list input{width:1.5rem;height:1.5rem;margin:.15rem 0 0;flex:none;accent-color:var(--primary)}
+.train-list .lab-tag{margin-left:auto;flex:none;font-size:.85rem;font-weight:700;border:1.5px solid currentColor;border-radius:.3rem;padding:0 .4rem}
+.lab-i{color:var(--primary)}
+.lab-p{color:var(--accent)}
+.missions{margin:0;padding-left:1.4rem}
+.status-pill{display:inline-block;font-weight:700;border-radius:.3rem;padding:.1rem .55rem;border:2px solid currentColor}
+.st-hold{color:var(--flag)}
+.st-revise{color:var(--d3)}
+.st-ready{color:var(--accent)}
+.flags{margin:.3rem 0 0;padding-left:1.2rem}
+.statement{font-style:italic}
+.source-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:.4rem;padding:.8rem 1rem;max-width:72ch}
+.source-box p:last-child,.source-box ol:last-child{margin-bottom:0}
+.steps{padding-left:1.4rem}
+.steps li{margin:.5rem 0}
+.claim{border:1px solid var(--border);border-radius:.4rem;padding:.7rem .9rem}
+
+/* practice queue and self-check */
+.q-block{border:1px solid var(--border);border-radius:.45rem;padding:1rem;display:grid;gap:.7rem;background:var(--card)}
+.q-block .q-meta{font-size:.85rem;color:var(--muted);margin:0}
+.q-why{margin:.3rem 0 0;padding-left:1.2rem}
+.score{font-size:1.1rem;font-weight:700}
+.not-graded{color:var(--muted)}
+
+/* glossary */
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));max-width:none}
+.flip-grid li{margin:0}
+.flip{width:100%;height:100%;min-height:7.5rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.4rem;text-align:left;font:inherit;color:var(--text);background:var(--card);border:2px solid var(--control-border);border-radius:.5rem;padding:.9rem 1rem;cursor:pointer}
+.flip .term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem;color:var(--heading)}
+.flip .def{font-size:.98rem;line-height:1.5}
+.flip .flip-hint{margin-top:auto;font-size:.88rem;font-weight:700;color:var(--link)}
+.flip[aria-expanded="true"]{background:var(--primary-tint);border-color:var(--primary)}
+
+/* next steps cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));max-width:none}
+.card-grid li{margin:0}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem}
+.card h3{margin:0;font-size:1.15rem}
+.card p{margin:0}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;font-weight:700;font-size:.92rem;border-radius:.3rem;padding:.15rem .55rem;border:1.5px solid currentColor}
+.type-lesson{color:var(--primary);background:var(--primary-tint)}
+.type-activity{color:var(--accent);background:var(--accent-tint)}
+.type-lab{color:var(--heading);background:var(--surface)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media (forced-colors:active){.flip[aria-expanded="true"],.filter-btn{border:2px solid CanvasText}.sec-num{border:1px solid CanvasText}}
+@media print{.site-header{position:static}.page-nav,.theme-toggle,.skip-link,.roadmap,.tool-actions,.done-check{display:none}.layout{display:block}.flip .def{display:block!important}}
+/* Keyboard shortcuts page additions */
+kbd{display:inline-flex;align-items:center;gap:.25rem;font:700 .9rem/1 Arial,Helvetica,sans-serif;color:var(--heading);padding:.35rem .5rem;border:1.5px solid var(--control-border);border-bottom-width:3px;border-radius:.35rem;background:var(--card);white-space:nowrap}
+.kjoin{font-style:normal;color:var(--muted);font-size:.85rem}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--control-border);border-radius:.4rem;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--text);font:inherit;font-weight:700;font-size:.95rem;padding:.5rem 1rem;min-height:2.75rem;cursor:pointer}
+.seg button+button{border-left:2px solid var(--control-border)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.btn-try[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip-btn{font:inherit;font-weight:700;font-size:.92rem;color:var(--text);background:var(--card);border:2px solid var(--control-border);border-radius:999px;padding:.35rem .9rem;min-height:2.75rem;cursor:pointer}
+.chip-btn .n{font-weight:400;color:var(--muted);margin-left:.3rem}
+.chip-btn[aria-pressed="true"]{background:var(--primary-tint);border-color:var(--primary);color:var(--heading)}
+.now{background:var(--surface);border:1px solid var(--border-strong);border-left:6px solid var(--primary);border-radius:.4rem;padding:.9rem 1.1rem;min-height:8rem}
+.now .now-meta{margin:0;font-size:.88rem;font-weight:700;color:var(--muted)}
+.now h4{font-size:1.35rem;margin:.25rem 0 .6rem}
+.now .keys{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.now .keys kbd{font-size:1.05rem;padding:.45rem .65rem}
+.now p.note{margin:.6rem 0 0;color:var(--text)}
+.kb-scroll{overflow-x:auto}
+.kb-scroll:focus-visible{outline:3px solid var(--focus)}
+.kb{min-width:34rem;display:grid;gap:.3rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:.6rem}
+.kb-row{display:flex;gap:.3rem}
+.key{flex:1 1 0;height:2.6rem;border-radius:.35rem;background:var(--surface);color:var(--muted);border:1px solid var(--border-strong);border-bottom-width:3px;display:flex;align-items:flex-end;padding:.2rem .4rem;font-size:.78rem;font-weight:700;transition:background .15s,color .15s,transform .15s}
+.key.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary);transform:translateY(2px)}
+.key.live{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.search-field input[type="search"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.sc-group{font-family:Georgia,serif;font-size:1.05rem;color:var(--heading);margin:1.4rem 0 .4rem;padding-top:.6rem;border-top:2px solid var(--primary)}
+.sc-list{list-style:none;margin:0;padding:0;max-width:none}
+.sc-item{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .5rem;align-items:center;border-bottom:1px solid var(--border);padding:.25rem 0}
+.sc-pick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;width:100%;text-align:left;font:inherit;color:var(--text);background:none;border:2px solid transparent;border-radius:.4rem;padding:.45rem .6rem;min-height:2.75rem;cursor:pointer}
+.sc-pick:hover{background:var(--surface)}
+.sc-pick[aria-pressed="true"]{background:var(--primary-tint);border-color:var(--primary)}
+.sc-pick .act{font-weight:700}
+.sc-pick .ks{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.sc-note{grid-column:1/-1;margin:0 0 .3rem .6rem;font-size:.92rem;color:var(--muted);max-width:none}
+.sc-acts{display:flex;gap:.15rem}
+.icon-btn{font:inherit;font-size:1.1rem;line-height:1;min-width:2.75rem;min-height:2.75rem;border-radius:.4rem;border:2px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.icon-btn:hover{border-color:var(--control-border);color:var(--text)}
+.icon-btn.fav{color:var(--d3)}
+.pill{font-size:.85rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;border:1.5px solid var(--border-strong);color:var(--muted)}
+.empty{color:var(--muted);padding:1rem 0}
+.quiz-score{display:flex;flex-wrap:wrap;gap:1.5rem}
+.quiz-score div{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;color:var(--heading);line-height:1}
+.quiz-score span{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.85rem;color:var(--muted);margin-top:.25rem}
+.q-meta-top{margin:0;font-size:.88rem;font-weight:700;color:var(--muted)}
+.q-action{font-family:Georgia,serif;font-size:1.25rem;color:var(--heading);margin:.2rem 0 .5rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}
+.opt{font:inherit;color:var(--text);background:var(--card);border:2px solid var(--control-border);border-radius:.4rem;padding:.6rem;min-height:3.25rem;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:center;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--accent);background:var(--accent-tint);border-width:3px}
+.opt.bad{border-color:var(--flag);border-style:dashed}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--heading);color:var(--bg);padding:.6rem 1.1rem;border-radius:.4rem;font-weight:700;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.key,.toast{transition:none}}
+@media (forced-colors:active){.key.on,.key.live,.seg button[aria-pressed="true"],.chip-btn[aria-pressed="true"],.sc-pick[aria-pressed="true"],.opt.ok{border:3px solid Highlight}}
+@media print{.ctrl-row,.chip-row,.search-field,.kb-scroll,.sc-acts,#quiz-tool,.toast{display:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-lesson" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">AI-101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">AI-101 </span>Claude keyboard shortcuts</p>
+      <p class="site-meta">Lesson 2 reference. Claude Desktop, Claude Docs, Claude Code, and the claude.ai web app</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>Dark theme</button>
+  </div>
+</header>
+
+<div class="page-nav">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="index.html">Course home</a></li>
+        <li><a href="lesson02.html">Lesson 2</a></li>
+        <li><span aria-current="page">Claude keyboard shortcuts</span></li>
+      </ol>
+    </nav>
+    <nav aria-label="Related pages">
+      <ul>
+        <li><a href="lesson02.html#s3">‹ Back to Lesson 2<span class="sr-only">, Navigating the interfaces and common settings</span></a></li>
+        <li><a href="activity02.html">Activity 2<span class="sr-only">: Comparing LLMs</span></a></li>
+        <li><a href="lab02.html">Lab 2<span class="sr-only">: Navigate and compare ChatGPT, Claude, and Gemini</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div class="hero-top">
+        <span class="num-badge" aria-hidden="true">2</span>
+        <span class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-keyboard"></use></svg>Reference</span>
+      </div>
+      <h1 id="page-title">Claude keyboard shortcuts</h1>
+      <p class="subtitle">Desktop, Docs, Code, and the web app in one place</p>
+      <p class="hero-summary">Section 3 of Lesson 2 showed that every assistant has the same core parts. Keyboard shortcuts get you to those parts faster. Pick Mac or Windows, search or filter the list, and choose any shortcut to light it up on the keyboard. Turn on Try keys to find a shortcut by pressing it, then quiz yourself.</p>
+      <ul class="chips" aria-label="Page facts">
+        <li><span id="fact-count">50</span> shortcuts</li>
+        <li>4 Claude products</li>
+        <li>Mac and Windows</li>
+        <li>Try keys mode</li>
+        <li>Self-quiz</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <aside class="roadmap" aria-labelledby="roadmap-title">
+      <nav aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">On this page</h2>
+        <ol>
+          <li><a href="#s1"><span class="rm-num">1</span><span>How to use this page</span></a></li>
+          <li><a href="#s2"><span class="rm-num">2</span><span>Shortcut explorer</span></a></li>
+          <li><a href="#s3"><span class="rm-num">3</span><span>Quiz yourself</span></a></li>
+          <li><a href="#s4"><span class="rm-num">4</span><span>Sources and updates</span></a></li>
+          <li><a href="#next"><span class="rm-num" aria-hidden="true">›</span><span>Back to the lesson</span></a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="content">
+
+<!-- SECTION 1 -->
+<section class="lesson-section" id="s1" aria-labelledby="s1-title">
+  <h2 id="s1-title"><span class="sec-num" aria-hidden="true">1</span><span class="sr-only">Section 1: </span>How to use this page</h2>
+  <p class="lead">You do not need to memorize all of these. Pick the three or four you will use every day, star them, and let the rest stay here for reference.</p>
+  <ol class="steps">
+    <li><strong>Choose your computer.</strong> Pick Mac or Windows. The page guesses from your browser, and you can change it any time.</li>
+    <li><strong>Find a shortcut.</strong> Filter by product, or search by action or keys, such as “bold,” “model,” or “Ctrl+R.”</li>
+    <li><strong>See it on the keyboard.</strong> Choose a shortcut to light up its keys on the drawn keyboard.</li>
+    <li><strong>Try keys.</strong> Turn on Try keys and press a combination. The page shows which Claude shortcut it matches.</li>
+    <li><strong>Star your favorites.</strong> Stars are saved in this browser, and the Starred filter shows only them.</li>
+  </ol>
+  <div class="callout tip">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bulb"></use></svg>Teaching tip</p>
+    <p>When you demonstrate Claude in class, say the shortcut out loud as you press it, for example “Shift plus Enter for a new line.” Students who watch the screen see the result, but they cannot see your hands.</p>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="lesson-section" id="s2" aria-labelledby="s2-title">
+  <h2 id="s2-title"><span class="sec-num" aria-hidden="true">2</span><span class="sr-only">Section 2: </span>Shortcut explorer</h2>
+
+  <div class="tool" id="explorer" aria-labelledby="ex-title">
+    <h3 id="ex-title">Explore the shortcuts</h3>
+    <p class="task">Your task: Find two shortcuts you will use this week, star them, and press each one on your own keyboard.</p>
+    <div class="ctrl-row">
+      <div class="seg" role="group" aria-label="Operating system">
+        <button type="button" id="os-mac" aria-pressed="true">Mac</button>
+        <button type="button" id="os-win" aria-pressed="false">Windows</button>
+      </div>
+      <button type="button" class="btn btn-secondary btn-try" id="try" aria-pressed="false">Try keys</button>
+    </div>
+    <div class="now" id="now" aria-live="polite"></div>
+    <div class="kb-scroll" role="region" tabindex="0" aria-label="Drawn keyboard, scrolls sideways on small screens"><div class="kb" id="kb" aria-hidden="true"></div></div>
+    <p class="hint" id="kb-hint">The browser keeps some combinations, such as Cmd+W, for itself, so a few will not register in Try keys.</p>
+    <div class="chip-row" id="filters" role="group" aria-label="Filter by product"></div>
+    <div class="field search-field">
+      <label for="q">Search shortcuts</label>
+      <input id="q" type="search" placeholder="For example: bold, model, new line, Ctrl+R" autocomplete="off" aria-describedby="q-count">
+      <p class="hint" id="q-count" aria-live="polite"></p>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div class="callout mistake">
+    <p class="callout-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>Common mistake</p>
+    <p>Pressing Enter to start a new line sends a half-finished prompt. In the claude.ai web app and in Claude Code, use Shift+Enter for a new line and Enter only when the prompt is ready.</p>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="lesson-section" id="s3" aria-labelledby="s3-title">
+  <h2 id="s3-title"><span class="sec-num" aria-hidden="true">3</span><span class="sr-only">Section 3: </span>Quiz yourself</h2>
+  <p>Pick the right keys for each action. The questions follow the product filter and the Mac or Windows setting in the explorer above. Your score is not saved or graded.</p>
+  <div class="tool practice" id="quiz-tool" aria-labelledby="qz-title">
+    <h3 id="qz-title">Shortcut quiz</h3>
+    <div class="quiz-score" aria-live="polite">
+      <div><span id="sc-r">0</span><span>correct</span></div>
+      <div><span id="sc-t">0</span><span>answered</span></div>
+      <div><span id="sc-s">0</span><span>streak</span></div>
+    </div>
+    <div class="q-block" id="card"></div>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="lesson-section" id="s4" aria-labelledby="s4-title">
+  <h2 id="s4-title"><span class="sec-num" aria-hidden="true">4</span><span class="sr-only">Section 4: </span>Sources and updates</h2>
+  <p>Checked against Anthropic’s documentation in December 2026. Shortcuts can change, and some vary by terminal, so press <kbd>?</kbd> in Claude Code or <kbd>Cmd+/</kbd> (<kbd>Ctrl+/</kbd> on Windows) in a Claude doc for the list your version shows.</p>
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/interactive-mode">Claude Code interactive mode</a></li>
+    <li><a href="https://support.claude.com/en/articles/17458093-claude-docs-keyboard-shortcuts">Claude Docs keyboard shortcuts</a></li>
+    <li><a href="https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac">Quick entry with Claude Desktop on Mac</a></li>
+  </ul>
+</section>
+
+<!-- BACK -->
+<section class="lesson-section" id="next" aria-labelledby="next-title">
+  <h2 id="next-title">Back to the lesson</h2>
+  <ul class="card-grid">
+    <li><article class="card d1" aria-labelledby="nx-les">
+      <span class="type-label type-lesson"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"></use></svg>Lesson 2</span>
+      <h3 id="nx-les">Mastering Modern Large Language Models</h3>
+      <p>Return to Section 3, Navigating the interfaces and common settings, and continue the lesson.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="lesson02.html#s3">Open<span class="sr-only"> Lesson 2, Section 3</span></a></div>
+    </article></li>
+    <li><article class="card d1" aria-labelledby="nx-act">
+      <span class="type-label type-activity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg>Activity 2</span>
+      <h3 id="nx-act">Comparing LLMs</h3>
+      <p>Give the same teaching task to several assistants and compare the results side by side.</p>
+      <div class="card-actions"><a class="btn btn-primary" href="activity02.html">Open<span class="sr-only"> Activity 2: Comparing LLMs</span></a></div>
+    </article></li>
+  </ul>
+  <p style="margin-top:1.25rem"><a href="index.html">Return to Course home</a></p>
+</section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>AI-101: AI Fundamentals for Educators, Lesson 2 reference</strong></p>
+      <p>Moraine Valley Community College</p>
+    </div>
+    <div>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations</a></p>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e) { return null; } }
+
+  /* Theme toggle (same key and behavior as the lesson pages) */
+  var toggle = $('theme-toggle');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ var t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return !!(mq && mq.matches); }
+  function syncToggle(){ toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+  toggle.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    store('ai101-theme', next);
+    syncToggle();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncToggle);
+  syncToggle();
+
+  var P = {desk:'Claude Desktop', docs:'Claude Docs', code:'Claude Code', web:'claude.ai web'};
+  /* m = Mac keys, w = Windows keys (null = not available). Chords split by space, keys by +. */
+  const D=[
+   {p:'desk',g:'Quick entry',a:'Open Claude over any app',m:'Option Option',w:null,n:'Double-tap Option. The default; change it in Settings > Desktop app.'},
+   {p:'desk',g:'Quick entry',a:'Alternative quick entry',m:'Option+Space',w:null,n:'Choose it, or your own shortcut, in Settings > Desktop app.'},
+   {p:'desk',g:'Quick entry',a:'Send a screenshot to Claude',m:'Option Option',w:null,n:'Double-tap Option, then drag to select the screen area.'},
+   {p:'desk',g:'Quick entry',a:'Dictate a new chat message',m:'Caps',w:null,n:'Caps Lock. Off by default because it takes over Caps Lock.'},
+   {p:'docs',g:'Help',a:'Show the shortcut list',m:'Cmd+/',w:'Ctrl+/',n:'Or press ? with focus in a doc.'},
+   {p:'docs',g:'Text formatting',a:'Bold',m:'Cmd+B',w:'Ctrl+B'},
+   {p:'docs',g:'Text formatting',a:'Italic',m:'Cmd+I',w:'Ctrl+I'},
+   {p:'docs',g:'Text formatting',a:'Underline',m:'Cmd+U',w:'Ctrl+U'},
+   {p:'docs',g:'Text formatting',a:'Strikethrough',m:'Cmd+Shift+X',w:'Ctrl+Shift+X',n:'Cmd+Shift+S (Ctrl+Shift+S) also works.'},
+   {p:'docs',g:'Text formatting',a:'Inline code',m:'Cmd+E',w:'Ctrl+E'},
+   {p:'docs',g:'Text formatting',a:'Insert link',m:'Cmd+K',w:'Ctrl+K'},
+   {p:'docs',g:'Blocks',a:'Normal text',m:'Cmd+Option+0',w:'Ctrl+Alt+0'},
+   {p:'docs',g:'Blocks',a:'Heading 1 to 6',m:'Cmd+Option+1–6',w:'Ctrl+Alt+1–6'},
+   {p:'docs',g:'Blocks',a:'Numbered list',m:'Cmd+Shift+7',w:'Ctrl+Shift+7'},
+   {p:'docs',g:'Blocks',a:'Bulleted list',m:'Cmd+Shift+8',w:'Ctrl+Shift+8'},
+   {p:'docs',g:'Blocks',a:'Checklist',m:'Cmd+Shift+9',w:'Ctrl+Shift+9'},
+   {p:'docs',g:'Editing',a:'Comment on selection',m:'Cmd+Option+M',w:'Ctrl+Alt+M'},
+   {p:'docs',g:'Editing',a:'Undo',m:'Cmd+Z',w:'Ctrl+Z'},
+   {p:'docs',g:'Editing',a:'Redo',m:'Cmd+Shift+Z',w:'Ctrl+Shift+Z',n:'Cmd+Y (Ctrl+Y) also works.'},
+   {p:'code',g:'Session control',a:'Interrupt Claude or close a dialog',m:'Esc',w:'Esc',n:'Claude keeps the work done so far.'},
+   {p:'code',g:'Session control',a:'Clear the draft, or rewind',m:'Esc Esc',w:'Esc Esc'},
+   {p:'code',g:'Session control',a:'Interrupt, or clear input',m:'Ctrl+C',w:'Ctrl+C',n:'On an empty prompt, press twice to exit.'},
+   {p:'code',g:'Session control',a:'Exit Claude Code',m:'Ctrl+D',w:'Ctrl+D',n:'Press twice to confirm.'},
+   {p:'code',g:'Session control',a:'Cycle permission modes',m:'Shift+Tab',w:'Shift+Tab',n:'Manual → Accept Edits → Plan.'},
+   {p:'code',g:'Session control',a:'Switch model',m:'Option+P',w:'Alt+P',n:'Keeps your prompt.'},
+   {p:'code',g:'Session control',a:'Toggle fast mode',m:'Option+O',w:'Alt+O'},
+   {p:'code',g:'Session control',a:'Send a running task to the background',m:'Ctrl+B',w:'Ctrl+B',n:'Tmux users press twice.'},
+   {p:'code',g:'Session control',a:'Suspend Claude Code',m:'Ctrl+Z',w:null,n:'Unix only. Run fg to resume.'},
+   {p:'code',g:'View',a:'Show the full transcript',m:'Ctrl+O',w:'Ctrl+O'},
+   {p:'code',g:'View',a:"Show Claude's to-do list",m:'Ctrl+T',w:'Ctrl+T'},
+   {p:'code',g:'View',a:'Redraw a garbled screen',m:'Ctrl+L',w:'Ctrl+L'},
+   {p:'code',g:'Prompt',a:'Search past prompts',m:'Ctrl+R',w:'Ctrl+R'},
+   {p:'code',g:'Prompt',a:'Edit the prompt in your text editor',m:'Ctrl+G',w:'Ctrl+G'},
+   {p:'code',g:'Prompt',a:'Paste an image',m:'Ctrl+V',w:'Alt+V',n:'Cmd+V in iTerm2. On Windows, Ctrl+V may also work.'},
+   {p:'code',g:'Prompt',a:'Stash the prompt, then restore it',m:'Ctrl+S',w:'Ctrl+S'},
+   {p:'code',g:'Prompt',a:'New line',m:'Shift+Enter',w:'Shift+Enter',n:'Also \\ then Enter, or Ctrl+J, in any terminal.'},
+   {p:'code',g:'Prompt',a:'New line in any terminal',m:'Ctrl+J',w:'Ctrl+J'},
+   {p:'code',g:'Text editing',a:'Start of line',m:'Ctrl+A',w:'Ctrl+A'},
+   {p:'code',g:'Text editing',a:'End of line',m:'Ctrl+E',w:'Ctrl+E'},
+   {p:'code',g:'Text editing',a:'Delete to end of line',m:'Ctrl+K',w:'Ctrl+K'},
+   {p:'code',g:'Text editing',a:'Delete to start of line',m:'Ctrl+U',w:'Ctrl+U'},
+   {p:'code',g:'Text editing',a:'Delete back to previous space',m:'Ctrl+W',w:'Ctrl+W'},
+   {p:'code',g:'Text editing',a:'Paste deleted text',m:'Ctrl+Y',w:'Ctrl+Y'},
+   {p:'code',g:'Text editing',a:'Undo last input edit',m:'Ctrl+_',w:'Ctrl+_'},
+   {p:'code',g:'Quick prefixes',a:'Commands and skills',m:'/',w:'/',n:'Type / at the start of the prompt.'},
+   {p:'code',g:'Quick prefixes',a:'Run a shell command',m:'!',w:'!',n:'Type ! at the start of the prompt.'},
+   {p:'code',g:'Quick prefixes',a:'Mention a file',m:'@',w:'@'},
+   {p:'code',g:'Quick prefixes',a:'Show shortcut help',m:'?',w:'?',n:'On an empty prompt.'},
+   {p:'web',g:'Chat',a:'Send a message',m:'Enter',w:'Enter'},
+   {p:'web',g:'Chat',a:'New line in a message',m:'Shift+Enter',w:'Shift+Enter',n:'Anthropic publishes no full list for the web app; open the shortcut list from your profile menu for your version.'}
+  ];
+  D.forEach(function(d, i){ d.id = 's' + i; });
+  $('fact-count').textContent = D.length;
+
+  var FAVKEY = 'ai101-shortcuts-fav';
+  var S = {os:'mac', p:'all', q:'', sel:'s23', fav:[]};
+  try { var f = JSON.parse(store(FAVKEY) || '[]'); if (Array.isArray(f)) S.fav = f; } catch(e) {}
+  try { if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) S.os = 'win'; } catch(e) {}
+
+  var LAB = {mac:{Cmd:'⌘ Cmd', Option:'⌥ Option', Ctrl:'⌃ Ctrl', Shift:'⇧ Shift', Enter:'↩ Return', Tab:'⇥ Tab', Caps:'⇪ Caps Lock'},
+             win:{Enter:'Enter', Tab:'Tab', Caps:'Caps Lock'}};
+  function keysOf(d){ return S.os === 'mac' ? d.m : d.w; }
+  function chords(s){ return s.split(' ').map(function(c){ return c === '+' ? ['+'] : c.split('+'); }); }
+  function lab(k){ return LAB[S.os][k] || k; }
+  function kbdRun(c){ return c.map(function(k){ return '<kbd>' + esc(lab(k)) + '</kbd>'; }).join('<i class="kjoin">+</i>'); }
+  function plain(s){ return s ? chords(s).map(function(c){ return c.map(lab).join('+'); }).join(' then ') : 'Mac only'; }
+  function spoken(s){
+    if (!s) return 'Mac only';
+    var cs = chords(s);
+    if (cs.length === 2 && cs[0].join() === cs[1].join()) return cs[0].map(lab).join(' plus ') + ', twice';
+    return cs.map(function(c){ return c.map(lab).join(' plus '); }).join(', then ');
+  }
+  function keyHTML(s){
+    if (!s) return '<span class="pill">Mac only</span>';
+    var cs = chords(s), vis;
+    if (cs.length === 2 && cs[0].join() === cs[1].join()) vis = kbdRun(cs[0]) + '<i class="kjoin">twice</i>';
+    else vis = cs.map(kbdRun).join('<i class="kjoin">then</i>');
+    return '<span aria-hidden="true" class="ks">' + vis + '</span><span class="sr-only">' + esc(spoken(s)) + '</span>';
+  }
+
+  /* Drawn keyboard */
+  var ROWS = [
+    [['esc','Esc',1.3],'1','2','3','4','5','6','7','8','9','0',['-','-'],['=','='],['bksp','⌫',1.6]],
+    [['tab','Tab',1.6],'q','w','e','r','t','y','u','i','o','p',['[','['],[']',']'],['\\','\\',1.3]],
+    [['caps','Caps',1.9],'a','s','d','f','g','h','j','k','l',[';',';'],["'","'"],['enter','Enter',2]],
+    [['shift','Shift',2.4],'z','x','c','v','b','n','m',[',',','],['.','.'],['/','/'],['shift','Shift',2.5]],
+    'BOTTOM'
+  ];
+  function bottom(){
+    return S.os === 'mac'
+      ? [['ctrl','⌃ ctrl',1.3],['alt','⌥ opt',1.3],['meta','⌘ cmd',1.6],['space','',6],['meta','⌘ cmd',1.6],['alt','⌥ opt',1.3],['left','←'],['up','↑'],['right','→']]
+      : [['ctrl','Ctrl',1.4],['win','Win',1.2],['alt','Alt',1.3],['space','',6],['alt','Alt',1.3],['ctrl','Ctrl',1.4],['left','←'],['up','↑'],['right','→']];
+  }
+  function drawKb(){
+    $('kb').innerHTML = ROWS.map(function(r){
+      return '<div class="kb-row">' + (r === 'BOTTOM' ? bottom() : r).map(function(k){
+        var a = Array.isArray(k) ? k : [k, k.toUpperCase(), 1];
+        return '<div class="key" data-k="' + esc(a[0]) + '" style="flex-grow:' + (a[2] || 1) + '">' + esc(a[1]) + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+  }
+  var TOK = {Cmd:['meta'], Ctrl:['ctrl'], Option:['alt'], Alt:['alt'], Shift:['shift'], Enter:['enter'], Esc:['esc'], Tab:['tab'], Space:['space'], Caps:['caps'],
+             '?':['shift','/'], '!':['shift','1'], '@':['shift','2'], '_':['shift','-'], '1–6':['r16']};
+  function ids(k){ return TOK[k] || [k.toLowerCase()]; }
+  function chordIds(c){ var out = []; c.forEach(function(k){ ids(k).forEach(function(x){ if (out.indexOf(x) < 0) out.push(x); }); }); return out; }
+  function flat(a){ return [].concat.apply([], a); }
+  function light(list, cls){
+    Array.prototype.forEach.call(document.querySelectorAll('.key'), function(el){ el.classList.remove(cls); });
+    list.forEach(function(id){
+      (id === 'r16' ? ['1','2','3','4','5','6'] : [id]).forEach(function(x){
+        Array.prototype.forEach.call(document.querySelectorAll('.key[data-k="' + CSS.escape(x) + '"]'), function(el){ el.classList.add(cls); });
+      });
+    });
+  }
+  function showNow(){
+    var d = D.filter(function(x){ return x.id === S.sel; })[0] || D[0], s = keysOf(d);
+    $('now').innerHTML = '<p class="now-meta">' + esc(P[d.p]) + ' · ' + esc(d.g) + '</p><h4>' + esc(d.a) + '</h4><div class="keys">' + keyHTML(s) + '</div>' +
+      (d.n ? '<p class="note">' + esc(d.n) + '</p>' : '') + (!s ? '<p class="note">Not available on Windows.</p>' : '');
+    light(s ? chordIds(flat(chords(s))) : [], 'on');
+  }
+
+  /* Filters and list */
+  function vis(){
+    var q = S.q.trim().toLowerCase();
+    return D.filter(function(d){
+      var inP = S.p === 'all' || (S.p === 'fav' ? S.fav.indexOf(d.id) >= 0 : d.p === S.p);
+      return inP && (!q || [d.a, d.g, d.n || '', P[d.p], plain(keysOf(d)), d.m, d.w || ''].join(' ').toLowerCase().indexOf(q) >= 0);
+    });
+  }
+  function drawFilters(){
+    var opts = [['all','All',D.length]].concat(Object.keys(P).map(function(k){ return [k, P[k], D.filter(function(d){ return d.p === k; }).length]; }), [['fav','★ Starred',S.fav.length]]);
+    $('filters').innerHTML = opts.map(function(o){
+      return '<button type="button" class="chip-btn" data-p="' + o[0] + '" aria-pressed="' + (S.p === o[0]) + '">' + esc(o[1]) + '<span class="n">' + o[2] + '</span></button>';
+    }).join('');
+  }
+  function drawList(){
+    var v = vis(), html = '', last = '', open = false;
+    v.forEach(function(d){
+      var h = P[d.p] + ' · ' + d.g;
+      if (h !== last){ if (open) html += '</ul>'; html += '<h4 class="sc-group">' + esc(h) + '</h4><ul class="sc-list">'; open = true; last = h; }
+      var fv = S.fav.indexOf(d.id) >= 0;
+      html += '<li class="sc-item"><button type="button" class="sc-pick" data-id="' + d.id + '" aria-pressed="' + (d.id === S.sel) + '"><span class="act">' + esc(d.a) + '</span>' + keyHTML(keysOf(d)) + '</button>' +
+        '<span class="sc-acts"><button type="button" class="icon-btn' + (fv ? ' fav' : '') + '" data-fav="' + d.id + '" aria-pressed="' + fv + '" aria-label="Star ' + esc(d.a) + '" title="Star">' + (fv ? '★' : '☆') + '</button>' +
+        '<button type="button" class="icon-btn" data-copy="' + d.id + '" aria-label="Copy ' + esc(d.a) + '" title="Copy">⧉</button></span>' +
+        (d.n ? '<p class="sc-note">' + esc(d.n) + '</p>' : '') + '</li>';
+    });
+    if (open) html += '</ul>';
+    $('list').innerHTML = html || '<p class="empty">No shortcuts match. Try another word, or choose All.</p>';
+    $('q-count').textContent = v.length + ' of ' + D.length + ' shortcuts shown.';
+  }
+  var tt;
+  function toast(t){ var el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove('show'); }, 1800); }
+  function all(){ drawFilters(); drawList(); showNow(); }
+
+  $('filters').addEventListener('click', function(e){ var b = e.target.closest('[data-p]'); if (!b) return; S.p = b.getAttribute('data-p'); all(); newQ(); });
+  $('q').addEventListener('input', function(e){ S.q = e.target.value; drawList(); });
+  $('list').addEventListener('click', function(e){
+    var fv = e.target.closest('[data-fav]'), cp = e.target.closest('[data-copy]'), it = e.target.closest('[data-id]');
+    if (fv){
+      var id = fv.getAttribute('data-fav');
+      S.fav = S.fav.indexOf(id) >= 0 ? S.fav.filter(function(x){ return x !== id; }) : S.fav.concat([id]);
+      store(FAVKEY, JSON.stringify(S.fav)); drawFilters(); drawList();
+      var again = document.querySelector('[data-fav="' + id + '"]'); if (again) again.focus();
+      return;
+    }
+    if (cp){
+      var d = D.filter(function(x){ return x.id === cp.getAttribute('data-copy'); })[0];
+      var txt = d.a + ' (' + P[d.p] + '): ' + plain(keysOf(d));
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast('Copied'); }, function(){ toast('Copy is blocked here'); });
+      else toast('Copy is blocked here');
+      return;
+    }
+    if (it){
+      S.sel = it.getAttribute('data-id');
+      Array.prototype.forEach.call(document.querySelectorAll('.sc-pick'), function(x){ x.setAttribute('aria-pressed', x === it ? 'true' : 'false'); });
+      showNow();
+    }
+  });
+  function setOS(o){ S.os = o; $('os-mac').setAttribute('aria-pressed', o === 'mac'); $('os-win').setAttribute('aria-pressed', o === 'win'); drawKb(); all(); newQ(); }
+  $('os-mac').addEventListener('click', function(){ setOS('mac'); });
+  $('os-win').addEventListener('click', function(){ setOS('win'); });
+
+  /* Try keys */
+  var tryOn = false, lastEsc = 0;
+  var HINT_OFF = 'The browser keeps some combinations, such as Cmd+W, for itself, so a few will not register in Try keys.';
+  var CODE = {Escape:'esc', Tab:'tab', CapsLock:'caps', Enter:'enter', Space:'space', Backspace:'bksp', Minus:'-', Equal:'=', BracketLeft:'[', BracketRight:']', Backslash:'\\', Semicolon:';', Quote:"'", Comma:',', Period:'.', Slash:'/', ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up'};
+  $('try').addEventListener('click', function(){
+    tryOn = !tryOn;
+    $('try').setAttribute('aria-pressed', tryOn);
+    $('kb-hint').textContent = tryOn ? 'Listening: press a combination (not while typing in the search box). Press Esc twice, or this button, to turn it off. While it is on, Tab does not move focus.' : HINT_OFF;
+    if (!tryOn) light([], 'live');
+  });
+  window.addEventListener('keydown', function(e){
+    if (!tryOn || e.target === $('q')) return;
+    var set = [];
+    function add(x){ if (set.indexOf(x) < 0) set.push(x); }
+    if (e.metaKey) add('meta'); if (e.ctrlKey) add('ctrl'); if (e.altKey) add('alt'); if (e.shiftKey) add('shift');
+    var c = e.code, k = CODE[c] || (c.indexOf('Key') === 0 ? c.slice(3).toLowerCase() : c.indexOf('Digit') === 0 ? c.slice(5) : null);
+    if (k) add(k);
+    if (['Tab','Space','Slash','Enter'].indexOf(c) >= 0 || e.ctrlKey || e.metaKey || e.altKey) e.preventDefault();
+    light(set, 'live');
+    if (c === 'Escape'){ if (Date.now() - lastEsc < 600){ $('try').click(); return; } lastEsc = Date.now(); }
+    if (!k) return;
+    var hit = D.filter(function(d){
+      var s = keysOf(d); if (!s) return false;
+      var want = chordIds(chords(s)[0]);
+      return want.length === set.length && want.every(function(id){ return id === 'r16' ? ['1','2','3','4','5','6'].some(function(x){ return set.indexOf(x) >= 0; }) : set.indexOf(id) >= 0; });
+    });
+    if (hit.length){ S.sel = hit[0].id; drawList(); showNow(); if (hit.length > 1) toast(hit.length + ' matches: ' + hit.map(function(h){ return P[h.p]; }).join(', ')); }
+    else toast('No Claude shortcut for that');
+  });
+
+  /* Quiz */
+  var Q = null, sc = {r:0, t:0, s:0};
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function newQ(){
+    var pool = D.filter(function(d){ return keysOf(d) && (S.p === 'all' || S.p === 'fav' || d.p === S.p); });
+    if (pool.length < 4){ $('card').innerHTML = '<p>Choose a product with more shortcuts to quiz on.</p>'; return; }
+    var d = pool[Math.floor(Math.random() * pool.length)], right = keysOf(d), seen = {}, wrongs = [];
+    pool.map(keysOf).forEach(function(k){ if (k !== right && !seen[k]){ seen[k] = 1; wrongs.push(k); } });
+    wrongs = shuffle(wrongs).slice(0, 3);
+    Q = {d:d, opts:shuffle([right].concat(wrongs)), done:false};
+    $('card').innerHTML = '<p class="q-meta-top">' + esc(P[d.p]) + '</p><p class="q-action" id="q-action">' + esc(d.a) + '</p>' +
+      '<div class="opts" role="group" aria-labelledby="q-action">' + Q.opts.map(function(o, i){ return '<button type="button" class="opt" data-o="' + i + '">' + keyHTML(o) + '</button>'; }).join('') + '</div>' +
+      '<p class="feedback" id="fb" aria-live="polite"></p><div class="tool-actions"><button type="button" class="btn btn-primary" id="nx">Next question</button></div>';
+  }
+  function score(){ $('sc-r').textContent = sc.r; $('sc-t').textContent = sc.t; $('sc-s').textContent = sc.s; }
+  $('card').addEventListener('click', function(e){
+    if (e.target.closest('#nx')){ newQ(); var first = document.querySelector('.opt'); if (first) first.focus(); return; }
+    var b = e.target.closest('[data-o]'); if (!b || Q.done) return;
+    Q.done = true;
+    var ok = Q.opts[b.getAttribute('data-o')] === keysOf(Q.d);
+    sc.t++; if (ok){ sc.r++; sc.s++; } else sc.s = 0; score();
+    Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(x){
+      x.disabled = true;
+      if (Q.opts[x.getAttribute('data-o')] === keysOf(Q.d)) x.classList.add('ok'); else if (x === b) x.classList.add('bad');
+    });
+    var fb = $('fb');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+    fb.textContent = ok ? 'Correct: ' + spoken(keysOf(Q.d)) + '.' : 'Not quite. The right keys are ' + spoken(keysOf(Q.d)) + ', outlined in green.';
+    S.sel = Q.d.id; showNow(); drawList();
+    $('nx').focus();
+  });
+
+  setOS(S.os);
+})();
+</script>
+</body>
+</html>
