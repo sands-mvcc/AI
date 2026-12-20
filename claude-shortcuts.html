@@ -658,6 +658,7 @@ kbd{display:inline-flex;align-items:center;gap:.25rem;font:700 .9rem/1 Arial,Hel
       return inP && (!q || [d.a, d.g, d.n || '', P[d.p], plain(keysOf(d)), d.m, d.w || ''].join(' ').toLowerCase().indexOf(q) >= 0);
     });
   }
+  function inFilter(d){ return S.p === 'all' || (S.p === 'fav' ? S.fav.indexOf(d.id) >= 0 : d.p === S.p); }
   function drawFilters(){
     var opts = [['all','All',D.length]].concat(Object.keys(P).map(function(k){ return [k, P[k], D.filter(function(d){ return d.p === k; }).length]; }), [['fav','★ Starred',S.fav.length]]);
     $('filters').innerHTML = opts.map(function(o){
@@ -683,15 +684,19 @@ kbd{display:inline-flex;align-items:center;gap:.25rem;font:700 .9rem/1 Arial,Hel
   function toast(t){ var el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove('show'); }, 1800); }
   function all(){ drawFilters(); drawList(); showNow(); }
 
-  $('filters').addEventListener('click', function(e){ var b = e.target.closest('[data-p]'); if (!b) return; S.p = b.getAttribute('data-p'); all(); newQ(); });
+  $('filters').addEventListener('click', function(e){ var b = e.target.closest('[data-p]'); if (!b) return; S.p = b.getAttribute('data-p'); all(); newQ(); var nb = document.querySelector('#filters [data-p="' + S.p + '"]'); if (nb) nb.focus(); });
   $('q').addEventListener('input', function(e){ S.q = e.target.value; drawList(); });
   $('list').addEventListener('click', function(e){
     var fv = e.target.closest('[data-fav]'), cp = e.target.closest('[data-copy]'), it = e.target.closest('[data-id]');
     if (fv){
       var id = fv.getAttribute('data-fav');
+      var favBtns = Array.prototype.slice.call(document.querySelectorAll('[data-fav]')), pos = favBtns.indexOf(fv);
       S.fav = S.fav.indexOf(id) >= 0 ? S.fav.filter(function(x){ return x !== id; }) : S.fav.concat([id]);
       store(FAVKEY, JSON.stringify(S.fav)); drawFilters(); drawList();
-      var again = document.querySelector('[data-fav="' + id + '"]'); if (again) again.focus();
+      var again = document.querySelector('[data-fav="' + id + '"]');
+      if (!again){ var left = document.querySelectorAll('[data-fav]'); again = left[Math.min(pos, left.length - 1)] || document.querySelector('#filters [data-p="fav"]'); }
+      if (again) again.focus();
+      if (S.p === 'fav' && Q && S.fav.indexOf(Q.d.id) < 0) newQ();
       return;
     }
     if (cp){
@@ -712,17 +717,24 @@ kbd{display:inline-flex;align-items:center;gap:.25rem;font:700 .9rem/1 Arial,Hel
   $('os-win').addEventListener('click', function(){ setOS('win'); });
 
   /* Try keys */
-  var tryOn = false, lastEsc = 0;
+  var tryOn = false, presses = [];
   var HINT_OFF = 'The browser keeps some combinations, such as Cmd+W, for itself, so a few will not register in Try keys.';
-  var CODE = {Escape:'esc', Tab:'tab', CapsLock:'caps', Enter:'enter', Space:'space', Backspace:'bksp', Minus:'-', Equal:'=', BracketLeft:'[', BracketRight:']', Backslash:'\\', Semicolon:';', Quote:"'", Comma:',', Period:'.', Slash:'/', ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up'};
+  var CODE = {Escape:'esc', Tab:'tab', CapsLock:'caps', Enter:'enter', Space:'space', Backspace:'bksp', Minus:'-', Equal:'=', BracketLeft:'[', BracketRight:']', Backslash:'\\', Semicolon:';', Quote:"'", Comma:',', Period:'.', Slash:'/', ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up',
+              AltLeft:'alt', AltRight:'alt', ControlLeft:'ctrl', ControlRight:'ctrl', ShiftLeft:'shift', ShiftRight:'shift', MetaLeft:'meta', MetaRight:'meta'};
+  var MODS = ['alt','ctrl','shift','meta'];
   $('try').addEventListener('click', function(){
-    tryOn = !tryOn;
+    tryOn = !tryOn; presses = [];
     $('try').setAttribute('aria-pressed', tryOn);
-    $('kb-hint').textContent = tryOn ? 'Listening: press a combination (not while typing in the search box). Press Esc twice, or this button, to turn it off. While it is on, Tab does not move focus.' : HINT_OFF;
+    $('kb-hint').textContent = tryOn ? 'Listening: press a combination (not while typing in the search box). Two-step shortcuts, such as Esc Esc, count when pressed within one second. While Try keys is on, Tab does not move focus, so press Enter on the Try keys button, or select it, to turn it off.' : HINT_OFF;
     if (!tryOn) light([], 'live');
   });
+  function sameChord(want, set){
+    return want.length === set.length && want.every(function(id){ return id === 'r16' ? ['1','2','3','4','5','6'].some(function(x){ return set.indexOf(x) >= 0; }) : set.indexOf(id) >= 0; });
+  }
   window.addEventListener('keydown', function(e){
     if (!tryOn || e.target === $('q')) return;
+    /* Let Enter and Space work the Try keys button itself, so the keyboard can turn it off */
+    if (e.target === $('try') && (e.key === 'Enter' || e.key === ' ') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) return;
     var set = [];
     function add(x){ if (set.indexOf(x) < 0) set.push(x); }
     if (e.metaKey) add('meta'); if (e.ctrlKey) add('ctrl'); if (e.altKey) add('alt'); if (e.shiftKey) add('shift');
@@ -730,22 +742,33 @@ kbd{display:inline-flex;align-items:center;gap:.25rem;font:700 .9rem/1 Arial,Hel
     if (k) add(k);
     if (['Tab','Space','Slash','Enter'].indexOf(c) >= 0 || e.ctrlKey || e.metaKey || e.altKey) e.preventDefault();
     light(set, 'live');
-    if (c === 'Escape'){ if (Date.now() - lastEsc < 600){ $('try').click(); return; } lastEsc = Date.now(); }
-    if (!k) return;
-    var hit = D.filter(function(d){
-      var s = keysOf(d); if (!s) return false;
-      var want = chordIds(chords(s)[0]);
-      return want.length === set.length && want.every(function(id){ return id === 'r16' ? ['1','2','3','4','5','6'].some(function(x){ return set.indexOf(x) >= 0; }) : set.indexOf(id) >= 0; });
+    if (!k || e.repeat) return;
+    var modOnly = MODS.indexOf(k) >= 0, now = Date.now();
+    if (presses.length && now - presses[presses.length - 1].t > 1000) presses = [];
+    presses.push({ids:set, t:now}); if (presses.length > 2) presses.shift();
+    var best = 0, hit = [];
+    D.forEach(function(d){
+      var s = keysOf(d); if (!s) return;
+      var cs = chords(s).map(chordIds), n = cs.length;
+      if (n > presses.length || n < best) return;
+      /* A lone modifier only matches shortcuts made only of modifiers, such as Option Option */
+      if (modOnly && !cs.every(function(w){ return w.length === 1 && MODS.indexOf(w[0]) >= 0; })) return;
+      var tail = presses.slice(presses.length - n);
+      if (cs.every(function(w, i){ return sameChord(w, tail[i].ids); })){ if (n > best){ best = n; hit = []; } hit.push(d); }
     });
-    if (hit.length){ S.sel = hit[0].id; drawList(); showNow(); if (hit.length > 1) toast(hit.length + ' matches: ' + hit.map(function(h){ return P[h.p]; }).join(', ')); }
-    else toast('No Claude shortcut for that');
+    if (hit.length){
+      var shown = hit.filter(inFilter), pick = shown.length ? shown[0] : hit[0];
+      S.sel = pick.id; drawList(); showNow();
+      if (hit.length > 1) toast(hit.length + ' matches: ' + hit.map(function(h){ return P[h.p]; }).join(', '));
+    }
+    else if (!modOnly) toast('No Claude shortcut for that');
   });
 
   /* Quiz */
   var Q = null, sc = {r:0, t:0, s:0};
   function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function newQ(){
-    var pool = D.filter(function(d){ return keysOf(d) && (S.p === 'all' || S.p === 'fav' || d.p === S.p); });
+    var pool = D.filter(function(d){ return keysOf(d) && inFilter(d); });
     if (pool.length < 4){ $('card').innerHTML = '<p>Choose a product with more shortcuts to quiz on.</p>'; return; }
     var d = pool[Math.floor(Math.random() * pool.length)], right = keysOf(d), seen = {}, wrongs = [];
     pool.map(keysOf).forEach(function(k){ if (k !== right && !seen[k]){ seen[k] = 1; wrongs.push(k); } });
