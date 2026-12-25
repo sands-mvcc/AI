@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yamanaka factors lesson</title>
+<meta name="claude:search" content="Interactive introductory lesson on the Yamanaka factors, cellular reprogramming, age reversal and AI. Learners roll a cell up and down a landscape, switch genes and factors on and off, sort full versus partial reprogramming, judge headlines, flip glossary cards and take a graded quiz. Cobalt and green, with a light and dark toggle. Also: iPSC lesson, epigenetic rejuvenation explainer, longevity biology module.">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fff,#081326);--ink:light-dark(#0c1a33,#e9f0fc);--soft:light-dark(#44536d,#aebcd4);--line:light-dark(#cbd3e0,#2b3d5e);--blue:light-dark(#0047ab,#0a2f6e);--green:light-dark(#00593a,#08402c);--link:light-dark(#0047ab,#8fbcff);--good:light-dark(#007a4d,#4fd6a0);--bad:light-dark(#b3261e,#ff9a8f);--sun:#ffd23f;--panel:light-dark(#fff,#101f3b)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(29px,3.6vw,42px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--link)}small,.note{font-size:14px;color:var(--soft)}
+section{padding:clamp(40px,6vw,84px) max(5vw,16px)}section>*{max-width:1200px;margin-inline:auto}section>p.lead{margin-bottom:28px}section>p.lead{padding:0}
+.lead{font-size:19px;max-width:1200px}.lead>span{display:block;max-width:64ch}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;line-height:1.2}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px #0c1a33}
+.fill{color:#fff}.fill a,.fill .note,.fill small{color:#dfeaff}.blue{background:var(--blue)}.green{background:var(--green)}
+.on,button[aria-pressed=true]{background:var(--sun);color:#0c1a33;border-color:var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px}.two{display:grid;gap:clamp(24px,4vw,56px)}@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.like{border-top:2px solid currentColor;padding-top:12px;margin-top:18px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav div{display:flex;gap:20px;overflow-x:auto;flex:1}nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:11px 0}nav a:hover{text-decoration:underline}
+nav button{flex:none;font-size:14px;padding:6px 12px}@media(min-width:900px){nav{position:sticky;top:0}}
+</style>
+<nav aria-label="Lesson sections"><div>
+<a href="#start">Try it</a><a href="#genes">Genes</a><a href="#factors">Factors</a><a href="#process">Process</a><a href="#ai">AI</a><a href="#evidence">Evidence</a><a href="#medicine">Medicine</a><a href="#words">Key terms</a><a href="#quiz">Quiz</a></div>
+<button id="theme" type="button">Dark mode</button></nav>
+
+<style>
+#start{padding-top:clamp(28px,4vw,52px)}
+#start .two{grid-template-areas:"t" "s" "c";gap:20px clamp(24px,4vw,56px)}
+.t{grid-area:t}.s{grid-area:s}.c{grid-area:c}.t p{font-size:19px;margin:0}
+@media(min-width:860px){#start .two{grid-template-areas:"t s" "c s";grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.scene{position:relative;border-radius:18px;overflow:hidden;background:#04245a}.scene svg{display:block;width:100%}
+.top{position:absolute;top:8px;left:0;right:0;text-align:center;font-weight:700;font-size:15px}
+.fates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;background:#04245a}.fates button{padding:6px 2px;font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--sun);margin:0}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 14px}.read b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1}.read span{font-size:14px;line-height:1.3;display:block}
+#msg{min-height:6.2em;margin:14px 0 8px}
+</style>
+<section id="start" class="fill blue"><div class="two">
+<div class="t"><h1>Can an old cell become young again?</h1>
+<p>In 2006, Shinya Yamanaka and Kazutoshi Takahashi showed that four proteins can send a mature cell back to a stem cell state. Picture a ball that has rolled down a hill into a valley. The four factors push it back up.</p></div>
+<div class="s scene">
+<svg viewBox="0 0 640 440" role="img" aria-label="A hill with four valleys. A cell sits in the skin valley and climbs toward the summit as the factors act.">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04245a"/><stop offset="1" stop-color="#3f8ae0"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#007a4d"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a8f5e"/><stop offset="1" stop-color="#00482f"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h640v440H0z"/>
+<path fill="#2a6cc0" d="M0 300C90 210 150 250 220 200S380 230 450 190 580 240 640 200V440H0z"/>
+<path fill="url(#hill)" d="M0 440V330C120 300 230 60 320 50 410 60 520 300 640 330V440z"/>
+<path fill="#005c3a" opacity=".35" d="M320 50C410 60 520 300 640 330V440H360C370 300 330 180 320 50z"/>
+<g fill="url(#gr)" stroke="#8ff0c4" stroke-width="2" stroke-opacity=".55">
+<path d="M35 385C100 250 285 210 312 75L322 75C305 230 170 270 140 390 110 405 60 402 35 385z"/>
+<path d="M195 398C225 280 308 215 316 75L322 75C322 225 275 290 290 398 265 412 220 412 195 398z"/>
+<path d="M445 398C415 280 332 215 324 75L318 75C318 225 365 290 350 398 375 412 420 412 445 398z"/>
+<path d="M605 385C540 250 355 210 328 75L318 75C335 230 470 270 500 390 530 405 580 402 605 385z"/></g>
+<ellipse cx="320" cy="74" rx="42" ry="13" fill="#7af0bd"/>
+<g fill="none"><path id="p0" d="M85 360C120 250 290 220 318 62"/><path id="p1" d="M242 372C245 280 312 220 320 62"/><path id="p2" d="M398 372C395 280 328 220 322 62"/><path id="p3" d="M555 360C520 250 350 220 324 62"/></g>
+<g id="cell" transform="translate(150 280)"><ellipse cx="6" cy="26" rx="24" ry="7" fill="#002b1c" opacity=".5"/><circle id="skin" r="25" fill="#e0a43c" stroke="#fff" stroke-width="3"/><circle cx="-3" cy="2" r="10" fill="#7a3b12"/><circle cx="-6" cy="-1" r="3.5" fill="#d98a4e"/><g id="wr" stroke="#7a3b12" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M-14-15q7-5 13-3M9-14q6 3 8 9M-19 6q2 8 9 12M12 8q-1 7-7 11"/></g></g>
+</svg><div class="top">Stem cell, any fate possible</div>
+<div class="fates" id="fates"></div></div>
+<div class="c">
+<label for="day"><b>Days with the factors switched on: <span id="dn">9</span></b></label>
+<input id="day" type="range" min="0" max="28" value="9">
+<div class="read"><div><b id="age"></b><span>molecular age, years</span></div><div><b id="ident"></b><span>skin identity in use</span></div><div><b id="risk"></b><span>risk of losing identity</span></div></div>
+<div class="row"><button type="button" id="stop" class="on">Switch the factors off</button><button type="button" id="reset">Start over</button></div>
+<p id="msg" aria-live="polite"></p>
+<small>A simplified teaching model. Its timing is loosely based on the 2022 Babraham skin cell study, where about 13 days worked best. The numbers are illustrative.</small>
+</div></div></section>
+
+<style>
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 36px;padding:0;list-style:none;margin-top:8px}.goals li{border-top:2px solid var(--good);padding-top:12px}
+</style>
+<section style="padding-bottom:0"><h2>By the end, you can</h2>
+<ul class="goals"><li><b>Explain</b> how cells with the same DNA end up so different.</li><li><b>Describe</b> what OCT4, SOX2, KLF4 and c-MYC each contribute.</li><li><b>Compare</b> full and partial reprogramming, including the risks.</li><li><b>Judge</b> claims about AI and age reversal by the evidence behind them.</li></ul></section>
+
+<style>
+.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}@media(min-width:560px){.book{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.book div{border:2px solid var(--line);border-radius:10px;padding:12px;transition:background .3s;color:var(--soft)}.book b{display:block;font-size:17px}.book span{font-size:14px;line-height:1.3;display:block}.book .lit{background:var(--sun);border-color:var(--sun);color:#0c1a33}
+</style>
+<section id="genes"><div class="two"><div><h2>Every cell owns the whole cookbook</h2>
+<p>Nearly every cell with a nucleus carries essentially the same DNA. A skin cell and a heart cell differ because they cook from different pages.</p>
+<p>Epigenetic marks, such as DNA methylation, act like bookmarks and paper clips. They hold some recipes open and clip others shut without changing a word of the text.</p>
+<p class="like"><b>What aging does, by analogy:</b> the recipes stay mostly legible, but bookmarks slip and some clips fall off. Reprogramming aims to put them back.</p></div>
+<div><h3>Choose a cell and see which recipes are open</h3><div class="row" id="ctype"></div><div class="book" id="book"></div><p id="ctext" class="note" style="margin-top:14px" aria-live="polite"></p></div></div></section>
+
+<style>
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin:26px auto}
+.crew button{text-align:left;padding:18px;border-radius:16px;display:flex;flex-direction:column;gap:8px;font-weight:400;line-height:1.4;border-color:#8fd9b8}
+.crew strong{font-size:30px;line-height:1}.crew i{font-style:normal;font-size:15px}.crew em{font-style:normal;font-weight:700;font-size:14px;margin-top:auto}
+.out{background:var(--panel);color:var(--ink);border-radius:16px;padding:22px}.out p{margin:0}.fill .out .note{color:var(--soft)}
+.meter{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;align-items:center;margin-top:16px;font-size:15px}.meter div{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.meter div i{display:block;height:100%;background:var(--good);transition:width .4s}.meter div .r{background:var(--bad)}
+</style>
+<section id="factors" class="fill green"><h2>Four factors, one renovation crew</h2>
+<p class="lead"><span>Transcription factors are proteins that turn genes up or down. Together these four are called OSKM. Imagine them renovating a house back to its bare frame. Tap a card to send that worker home.</span></p>
+<div class="crew" id="crew"></div><div class="out"><div aria-live="polite"><h3 id="mixh"></h3><p id="mixt"></p></div>
+<div class="meter"><span>Reprogramming</span><div><i id="m1"></i></div><span>Cancer concern</span><div><i id="m2" class="r"></i></div></div><p class="note" style="margin-top:10px">Bars show relative direction only, for skin cells. Other cell types that already make a factor can need fewer added.</p></div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:22px auto}.steps button{padding:10px 1px;font-size:clamp(13px,1.5vw,16px);border-color:var(--link)}.steps .done{background:var(--blue);color:#fff;border-color:var(--blue)}.steps button[aria-pressed=true]{border-color:var(--sun)}
+.stage{display:grid;gap:18px 48px;margin-bottom:22px}@media(min-width:760px){.stage{grid-template-columns:1fr 1fr}}
+.sort{margin-top:56px}.sort>div{display:grid;gap:8px 20px;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line);padding:12px 0}.sort p{margin:0}.sort .fb{grid-column:1/-1;font-size:15px}.sort .fb:empty{display:none}
+@media(max-width:560px){.sort>div{grid-template-columns:minmax(0,1fr)}}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+</style>
+<section id="process"><h2>Full reset takes five steps</h2><p class="lead"><span>Think of resetting a phone, then installing the apps you need. The hardware stays. The settings change.</span></p>
+<div class="steps" id="steps"></div><div class="stage" id="stage" aria-live="polite"></div><button type="button" id="next">Next step</button>
+<div class="sort" id="sort"><h2>Full or partial?</h2><p>A <b>full</b> reset wipes the phone to factory settings. A <b>partial</b> one clears the clutter and keeps your apps. In cells, partial means easing age-related changes while the cell keeps its job. Sort each statement.</p></div></section>
+
+<style>
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--sun)}.one{width:calc(10% - 5.4px);aspect-ratio:1;border-radius:50%;background:#fff;margin-bottom:6px}
+.big{font-size:clamp(52px,8vw,92px);font-weight:800;line-height:1;margin:0}.tabs{margin:24px auto}
+.tool{display:grid;gap:18px 40px;border-top:2px solid #fff;padding-top:20px;margin-bottom:56px}@media(min-width:760px){.tool{grid-template-columns:repeat(3,1fr)}}.tool p{margin:0}
+.mean{padding-left:1.1em;margin:0 0 1em}.mean li{margin-bottom:8px}
+</style>
+<section id="ai" class="fill blue"><h2>AI narrows the search before the lab tests it</h2>
+<p class="lead"><span>Proteins can vary in more ways than any lab could test. AI works like a well-read sous-chef who suggests which hundred dishes deserve tasting. The lab still does the tasting.</span></p>
+<div class="row tabs" id="tabs"></div><div class="tool" id="tool" aria-live="polite"></div>
+<div class="two"><div><h3>Case study: OpenAI and Retro Biosciences, 2025</h3><p class="big">50×+</p><p>A protein-design model, GPT-4b micro, proposed new versions of SOX2 and KLF4, named RetroSOX and RetroKLF. In lab dishes, cells treated with them showed more than 50 times the expression of stem cell markers.</p>
+<div aria-hidden="true"><small>Original factors</small><div class="one"></div><small>AI-designed factors</small><div class="dots" id="dots"></div></div></div>
+<div><h3>What that number supports</h3><ul class="mean"><li>AI-designed proteins outperformed natural ones in physical experiments.</li><li>Over 30% of the RetroSOX suggestions beat natural SOX2. Typical screens manage under 10%.</li><li>Treated cells also showed signs of better DNA damage repair.</li></ul>
+<h3>What it does not support</h3><ul class="mean"><li>Cells becoming 50 times younger, or people living longer.</li><li>Any treatment benefit. No patients were involved.</li><li>Independent confirmation. The companies reported their own results, and OpenAI notes that its CEO, Sam Altman, invests in Retro.</li></ul>
+<a href="https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences">Read the OpenAI announcement</a></div></div></section>
+
+<style>
+.lad{display:grid;gap:10px;margin:24px auto}.lad>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;border-top:1px solid var(--line);padding-top:8px;align-items:center}.lad h3{grid-column:1/-1;margin:0;font-size:17px}.lad button{padding:4px 0;font-size:clamp(13px,1.6vw,17px);border-color:var(--link)}.lad span{height:3px;background:var(--line);border-radius:2px}
+@media(min-width:860px){.lad>div{grid-template-columns:200px repeat(7,minmax(0,1fr))}.lad h3{grid-column:auto}}
+.claim{border-top:1px solid var(--line);padding:18px 0}.claim h3{margin-bottom:12px}.claim .fb{margin:12px 0 0}
+</style>
+<section id="evidence"><h2>Only one milestone so far has reached patients</h2><p class="lead"><span>Evidence is a ladder. A result in a dish, in a mouse and in a person are three different rungs. Tap a year.</span></p>
+<div class="lad" id="lad"></div><div id="mile" aria-live="polite" style="min-height:9em"></div>
+<h2 style="margin-top:48px">Fact-check the headline</h2><p>These sample headlines were written for practice. Give each a verdict.</p><div id="claims"></div></section>
+
+<style>
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px;margin:28px auto 56px}.apps div{border-top:2px solid #8fd9b8;padding-top:14px}.apps p{margin:0 0 .5em}
+details{border-top:1px solid currentColor}details:last-child{border-bottom:1px solid currentColor}summary{cursor:pointer;font-weight:700;padding:13px 0;font-size:17px}details p{padding-bottom:6px}
+.acc{columns:2 380px;column-gap:48px}.acc details{break-inside:avoid}
+</style>
+<section id="medicine" class="fill green"><h2>Where this could help patients</h2><p class="lead"><span>These uses sit at different stages of research. Most are not established treatments.</span></p>
+<div class="apps" id="apps"></div><h2>What stands in the way</h2><p>Open each barrier to see why it matters and how AI may help.</p><div class="acc" id="barriers"></div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(47%,170px),1fr));gap:12px}@media(min-width:1000px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{border:0;padding:0;height:235px;perspective:900px;text-align:left}.card>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .5s}.card[aria-expanded=true]>span{transform:rotateY(180deg)}
+.card b,.card em{position:absolute;inset:0;border-radius:14px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.card b{hyphens:auto;background:var(--blue);color:#fff;font-size:clamp(17px,1.7vw,21px);display:flex;align-items:flex-end}.card em{background:var(--sun);color:#0c1a33;transform:rotateY(180deg);font-style:normal;font-weight:400;font-size:15px;line-height:1.38}.card em u{display:block;text-decoration:none;font-weight:700;margin-top:8px}
+</style>
+<section id="words"><h2>Ten terms, ten comparisons</h2><p>Say your own definition first, then flip the card.</p><div class="cards" id="cards"></div></section>
+
+<style>
+.q{border-top:1px solid #7fa9e8;padding:22px 0}.q .opts{display:grid;gap:8px}.q button{text-align:left;font-weight:500;border-color:#7fa9e8}.q .right{background:#c9f5e0;color:#003d27;border-color:#c9f5e0}.q .wrong{background:#ffdcd7;color:#6b120c;border-color:#ffdcd7}.q button:disabled{opacity:1}.q button.dim{opacity:.65}.q p{margin:12px 0 0}
+#score{font-size:24px;font-weight:800}
+</style>
+<section id="quiz" class="fill blue"><h2>Check your understanding</h2><p>Six questions, with feedback after each answer.</p><div id="qs"></div><p id="score" aria-live="polite"></p><button type="button" id="again">Clear my answers</button></section>
+
+<section id="more"><h2>Go further</h2>
+<div class="two" style="align-items:start"><div><h3>Discuss</h3><ol style="padding-left:1.2em"><li>If a treatment lowers an epigenetic clock reading but nobody feels or functions better, has it worked?</li><li>Dropping c-MYC may cut risk and also slows reprogramming. How would you weigh that trade for a blinding disease? For wrinkles?</li><li>Which should a health system fund first: longer lifespan or longer healthspan, the years lived in good health?</li><li>What would you need to see before trusting a protein designed by AI in a patient?</li></ol></div>
+<div><details><summary>Organizations in the field</summary><p id="orgs"></p></details><details><summary>Recommended reading</summary><p id="reads"></p></details><details><summary>Instructor notes</summary><p>Points added to the source lesson: Yamanaka shared the 2012 Nobel Prize with John Gurdon, whose frog experiments first showed that mature cell nuclei can be reset. Removing c-MYC lowers cancer concern but does not remove it, since KLF4 and reprogramming itself also carry risk.</p><p>The ER-100 result has no comparison group, and visual field scores vary between visits and can improve with practice.</p></details></div></div>
+<p style="margin-top:40px;font-size:21px;font-weight:700;max-width:1200px"><span style="display:block;max-width:46ch">As of December 2026, safe whole-body age reversal and longer human life through Yamanaka factors remain unproven. Targeted treatments for specific tissues are the nearer goal.</span></p>
+<p class="note">For education only. This page is not medical advice.</p></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement;
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+// theme
+const label=()=>$('theme').textContent=R.dataset.theme==='dark'?'Light mode':'Dark mode';
+if(get('yf-theme'))R.dataset.theme=get('yf-theme');label();
+$('theme').onclick=()=>{R.dataset.theme=R.dataset.theme==='dark'?'light':'dark';put('yf-theme',R.dataset.theme);label()};
+const themeWatch=new MutationObserver(label);themeWatch.observe(R,{attributes:true,attributeFilter:['data-theme']});
+
+// landscape
+const F=['Skin','Nerve','Heart','Insulin'],full=['skin','nerve','heart muscle','insulin-making'];
+$('fates').innerHTML=F.map((f,i)=>`<button type="button" data-f="${i}">${f}</button>`).join('');
+let path=0,pos=1,raf=0,done=null;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const ageAt=d=>d<=13?53-30*d/13:Math.max(0,23-23*(d-13)/11);
+const place=(p,t)=>{path=p;pos=t;const e=$('p'+p),q=e.getPointAtLength(e.getTotalLength()*t);$('cell').setAttribute('transform',`translate(${q.x} ${q.y-8}) scale(${1.12-.35*t})`)};
+const glide=(p,to)=>{cancelAnimationFrame(raf);if(calm.matches)return place(p,to);const from=pos,t0=performance.now();const f=n=>{const k=Math.min(1,Math.max(0,(n-t0)/1100)),z=1-(1-k)**3;place(p,from+(to-from)*z);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const look=a=>{const y=a/53;$('wr').style.opacity=y;$('skin').setAttribute('fill',`rgb(${Math.round(255-35*y)},${Math.round(224-70*y)},${Math.round(80-20*y)})`)};
+const show=(a,id,r,m)=>{look(a);$('age').textContent=a<1?'near 0':Math.round(a);$('ident').textContent=id;$('risk').textContent=r;$('msg').textContent=m};
+const fates=on=>document.querySelectorAll('#fates button').forEach(b=>{b.disabled=!on;b.setAttribute('aria-pressed',false)});
+const run=()=>{cancelAnimationFrame(raf);done=null;const d=+$('day').value;$('dn').textContent=d;place(0,Math.min(1,d/24));fates(false);$('stop').disabled=d===0;
+ show(ageAt(d),Math.max(0,Math.round(100-100*Math.min(1,d/22)))+'%',d<=15?'Lower':d<24?'High':'Total',
+ d===0?'A 53-year-old skin cell rests in its valley. Move the slider to add the factors.':d<=15?'The cell is climbing. Its age marks are resetting, and it still remembers the skin valley. Switch the factors off to see where it goes.':d<24?'The cell is past the point where it reliably remembers being skin. What happens if you stop here?':'The cell has reached the summit. Switch the factors off, then choose a new fate below the hill.')};
+$('day').oninput=run;
+$('stop').onclick=()=>{const d=+$('day').value,a=ageAt(d);$('stop').disabled=true;
+ if(d<=15){glide(0,0);show(a,'100%','Avoided',`Partial reprogramming. The cell rolled home to the skin valley, reading about ${Math.round(53-a)} years younger. It kept its job.`)}
+ else if(d<24)show(a,'Lost','High','Stranded on the slope. The cell is neither working skin nor a usable stem cell. In a body, cells like this can fail or form tumors.');
+ else{done=1;fates(true);show(0,'0%','Total','Full reprogramming. This is now an induced pluripotent stem cell, or iPSC. Choose Skin, Nerve, Heart or Insulin to guide it down a valley.')}};
+$('fates').onclick=e=>{const b=e.target.closest('button');if(!b||!done)return;const i=+b.dataset.f;cancelAnimationFrame(raf);place(i,1);glide(i,0);fates(true);b.setAttribute('aria-pressed',true);show(0,i?'0%':'100%','Total',`Directed differentiation. Chemical signals guided the stem cell into a new ${full[i]} cell. Real protocols take weeks, and any leftover stem cells must be removed.`)};
+$('reset').onclick=()=>{$('day').value=0;run()};run();
+
+// genes
+const G=[['GAPDH','burns sugar for energy','abcde'],['ACTB','builds the inner skeleton','abcde'],['COL1A1','makes collagen','a'],['TNNT2','helps heart muscle contract','b'],['TUBB3','shapes nerve fibers','c'],['INS','makes insulin','d'],['NANOG','keeps stem cells flexible','e'],['LIN28A','supports early growth','e']];
+const T=[['a','Skin','The skin fibroblast opens its collagen recipe. The insulin recipe is present but clipped shut.'],['b','Heart','Heart muscle opens a contraction recipe that skin never uses.'],['c','Nerve','A nerve cell opens recipes for long, wire-like fibers.'],['d','Pancreas','A beta cell opens the insulin recipe. Growing these cells is one goal in diabetes research.'],['e','Stem cell','A pluripotent stem cell opens flexibility genes and keeps the specialist recipes on standby.']];
+$('ctype').innerHTML=T.map(t=>`<button type="button" data-c="${t[0]}">${t[1]}</button>`).join('');
+const cell=c=>{document.querySelectorAll('#ctype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));$('book').innerHTML=G.map(g=>`<div class="${g[2].includes(c)?'lit':''}"><b>${g[0]}</b><span>${g[1]}</span><span>${g[2].includes(c)?'Open':'Closed'}</span></div>`).join('');$('ctext').textContent=T.find(t=>t[0]===c)[2]+' The first two are everyday recipes that all these cells use.'};
+$('ctype').onclick=e=>{const b=e.target.closest('button');if(b)cell(b.dataset.c)};cell('a');
+
+// factors
+const C=[['OCT4','The site manager','Switches on stem cell genes and directs the reset to an unspecialized state.'],['SOX2','The manager\'s partner','Works side by side with OCT4 to establish and hold pluripotency.'],['KLF4','The demolition lead','Helps the cell leave its old identity and regulates growth.'],['c-MYC','The espresso machine','Speeds growth and metabolism, so the job goes faster. It is also a well-known cancer gene.']];
+const on=[1,1,1,1];
+const mix=()=>{$('crew').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${!!on[i]}"><strong>${c[0]}</strong><b>${c[1]}</b><i>${c[2]}</i><em>${on[i]?'On site. Tap to remove':'Sent home. Tap to add'}</em></button>`).join('');
+ const n=on.reduce((a,b)=>a+b),miss=C.filter((_,i)=>!on[i]).map(c=>c[0]);let h,t,a,b;
+ if(n===4){h='OSKM: the original recipe';t='The full crew can take a skin cell all the way to a stem cell. It is still inefficient. Typically under 0.1% of cells convert, over about three weeks.';a=75;b=80}
+ else if(on[0]&&on[1]&&on[2]){h='OSK: the cautious crew';t='Without c-MYC the work is slower and one cancer concern is gone, though not every risk. Researchers used OSK to restore vision in mice in 2020, and ER-100 uses it in people.';a=42;b=35}
+ else if(n===0){h='Nobody on site';t='With no factors added, the skin cell simply stays a skin cell.';a=0;b=0}
+ else{h=miss.join(' and ')+(miss.length>1?' are missing':' is missing');t='In skin cells, the renovation largely stalls. OCT4, SOX2 and KLF4 depend on one another to reopen stem cell genes.'+(on[3]?' c-MYC still pushes growth, which is speed without direction.':'');a=6;b=on[3]?60:12}
+ $('mixh').textContent=h;$('mixt').textContent=t;$('m1').style.width=a+'%';$('m2').style.width=b+'%'};
+$('crew').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;on[i]^=1;mix();$('crew').children[i].focus()};mix();
+
+// steps
+const S=[['Start','Choose a starting cell','Scientists collect mature cells, often from skin or blood.','You pick up a used phone, full of someone\'s apps and settings.'],['Factors','Express the factors','The reprogramming factors are delivered to the cell or switched on inside it.','You open the reset menu and enter the code.'],['Remodel','Remodel the epigenome','Chemical marks on DNA and its packaging are reorganized. Skin genes quiet down and stem cell genes wake up.','The phone clears its settings. The hardware, like the DNA, is untouched.'],['Reset','Reach pluripotency','The cell is now an induced pluripotent stem cell. It can become virtually any cell type in the body.','You see the welcome screen. Anything can be installed.'],['Guide','Direct its new identity','Timed signals coax the cell into a chosen type, such as heart muscle.','You install only the apps that this phone needs for its new job.']];
+let st=0;const step=()=>{$('steps').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" class="${i<st?'done':''}" aria-pressed="${i===st}">${s[0]}</button>`).join('');const s=S[st];$('stage').innerHTML=`<div><h3>${s[1]}</h3><p>${s[2]}</p></div><div><h3>On the phone</h3><p>${s[3]}</p></div>`;$('next').textContent=st<4?'Next step':'Back to the first step'};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b){st=+b.dataset.i;step();$('steps').children[st].focus()}};$('next').onclick=()=>{st=(st+1)%5;step()};step();
+
+// sort
+const O=[['Produces stem cells',0,'Full reprogramming ends in iPSCs.'],['Aims to keep the cell\'s current job',1,'A skin cell stays skin, or a nerve stays a nerve.'],['Needs directed differentiation afterward',0,'A blank cell must be guided to a new role before use.'],['Is the main approach for rejuvenating tissue inside the body',1,'Turning organs into stem cells in place would destroy function and risk tumors.'],['Suits growing replacement cells in a lab',0,'Stem cells multiply, then become the type that is needed.']];
+$('sort').insertAdjacentHTML('beforeend',O.map((o,i)=>`<div><p>${o[0]}</p><span class="row"><button type="button" data-i="${i}" data-v="0">Full</button><button type="button" data-i="${i}" data-v="1">Partial</button></span><p class="fb" aria-live="polite"></p></div>`).join(''));
+$('sort').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=O[b.dataset.i],ok=+b.dataset.v===o[1],r=b.closest('.sort>div');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r.querySelector('.fb').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'Correct.':'Not quite. This is '+(o[1]?'partial.':'full.')}</span> ${o[2]}`};
+
+// ai
+const A=[['Design proteins','Generative models learn patterns from protein sequences, structures and evolution, then propose new variants. AlphaFold, by contrast, mainly predicts the shape a protein will fold into.','A locksmith who has studied millions of keys and cuts new ones to try.','A key that looks right may still jam. Each design needs testing in cells.'],['Predict genes','scGPT learned from over 33 million cells. It can help predict how cells respond when a gene is changed, and map which genes control others.','Autocomplete for cells. It has read enough to guess what comes next.','It can struggle with cell types and changes unlike those it was trained on.'],['Read age','Aging clocks estimate biological age from DNA methylation, gene activity, proteins or metabolism.','Guessing a car\'s mileage from its wear, not its registration year.','Polishing the car changes the guess, not the engine. A lower reading does not prove a longer life.'],['Simulate cells','Virtual cell models test ideas on a computer. CellOracle simulates how changing a transcription factor may shift cell identity.','A flight simulator. Crash there first, for free.','A simulator is only as good as its physics, and cell biology is far from fully mapped.'],['Run the lab','AI plans an experiment, robots run it, and the results shape the next plan. Then the loop repeats.','A chef who tastes, adjusts and cooks again, all night long.','A fast loop can chase the wrong goal quickly. People must choose what to measure.']];
+const tool=i=>{document.querySelectorAll('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('tool').innerHTML=['What it does','It is like','Watch out'].map((h,j)=>`<div><h3>${h}</h3><p>${A[i][j+1]}</p></div>`).join('')};
+$('tabs').innerHTML=A.map((a,i)=>`<button type="button" data-i="${i}">${a[0]}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tool(+b.dataset.i)};tool(0);
+$('dots').innerHTML='<i></i>'.repeat(50);
+
+// evidence
+const M=[[2006,1,'Mouse cells reset to stem cells','Takahashi and Yamanaka turned mouse skin cells into stem cells with four factors. It showed that a specialized cell\'s identity is not necessarily permanent.','10.1016/j.cell.2006.07.024',0],[2007,1,'Human cells follow','The same team repeated the feat with adult human skin cells, opening the way to patient-specific stem cells.','10.1016/j.cell.2007.11.019',0],[2016,1,'Partial reset in living mice','Ocampo, Izpisua Belmonte and colleagues at the Salk Institute pulsed the factors on and off. Several signs of aging improved, and mice with a premature aging disease lived longer.','10.1016/j.cell.2016.11.052',1],[2020,1,'Vision restored in mice','Lu, Sinclair and colleagues at Harvard used OSK to regrow damaged optic nerve fibers and recover some sight in mice.','10.1038/s41586-020-2975-4',1],[2022,1,'About 30 years off, in a dish','Gill, Reik and colleagues at the Babraham Institute lowered the molecular age of human skin cells by about 30 years on selected clocks. No living person was made younger.','10.7554/eLife.71624',0],[2025,1,'AI redesigns two factors','OpenAI and Retro Biosciences reported over 50 times higher stem cell marker expression in lab-grown human cells.','',0],[2026,1,'First trial in people','Life Biosciences is testing ER-100, an OSK gene therapy for two optic nerve diseases: open-angle glaucoma and NAION, a sudden loss of blood flow to the optic nerve. The Phase 1 trial plans 18 participants, and its main question is safety. In October 2026 the company reported that the first three people with glaucoma tolerated it through 56 days, and two showed early signs of better visual fields. An antibiotic, doxycycline, acts as the on switch for the genes. Three people cannot show that it works.','',2]];
+const L=['In a dish','In mice','In people'],links={2025:'https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences',2026:'https://clinicaltrials.gov/study/NCT07290244'};
+$('lad').innerHTML=[2,1,0].map(l=>`<div><h3>${L[l]}</h3>${M.map((m,i)=>m[5]===l?`<button type="button" data-i="${i}">${m[0]}</button>`:'<span></span>').join('')}</div>`).join('');
+const mile=i=>{document.querySelectorAll('#lad button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));const m=M[i];$('mile').innerHTML=`<h3>${m[0]}: ${m[2]}</h3><p>${m[3]}</p><a href="${m[4]?'https://doi.org/'+m[4]:links[m[0]]}">${m[4]?'Original paper':m[0]===2026?'Trial record NCT07290244':'Company announcement'}</a>`};
+$('lad').onclick=e=>{const b=e.target.closest('button');if(b)mile(+b.dataset.i)};mile(6);
+const V=['Fair','Overstated','False'],H=[['Scientists make 53-year-old woman 30 years younger',2,'The 2022 study treated skin cells in a dish. Nobody was treated.'],['AI-designed proteins boost stem cell markers in lab tests',0,'It names what was measured and where. A careful version would add that the companies reported it themselves.'],['Gene therapy restores sight in glaucoma patients',1,'Two of three people had better visual field scores at 56 days, with no comparison group. The trial was built to test safety.'],['Dropping c-MYC makes reprogramming safe',1,'It lowers one cancer concern. Loss of identity, delivery problems and other tumor risks remain.']];
+$('claims').innerHTML=H.map((h,i)=>`<div class="claim"><h3>“${h[0]}”</h3><div class="row">${V.map((v,j)=>`<button type="button" data-i="${i}" data-v="${j}">${v}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+$('claims').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=H[b.dataset.i],ok=+b.dataset.v===h[1],r=b.closest('.claim');r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));r.querySelector('.fb').innerHTML=`<span class="${ok?'ok':'no'}">${ok?'Agreed.':'We would say: '+V[h[1]].toLowerCase()+'.'}</span> ${h[2]}`};
+
+// medicine
+$('apps').innerHTML=[['Vision','Rejuvenate retinal nerve cells in glaucoma and age-related vision loss.','Repairing the cable between camera and computer.'],['Brain disease','Replace or rejuvenate neurons lost in Parkinson\'s, Alzheimer\'s and similar conditions.','Rewiring a city while the lights stay on.'],['Heart disease','Replace heart muscle cells, which barely renew after a heart attack.','New rowers must match the crew\'s rhythm.'],['Diabetes','Grow insulin-making cells from pluripotent stem cells.','Restaffing a factory whose workers are gone.'],['Muscle loss','Restore the ability of aging muscle to repair itself.','Bringing a tired maintenance crew back to strength.'],['Organs and tissue','Make patient-matched cells, organoids and perhaps larger tissues.','Bricks come first. A whole building with plumbing is much harder.']].map(a=>`<div><h3>${a[0]}</h3><p>${a[1]}</p><small>${a[2]}</small></div>`).join('');
+$('barriers').innerHTML=[['Cancer and tumors','Cells pushed to grow, or reset too far, can form tumors.','flag early warning patterns of abnormal growth'],['Loss of identity','A heart cell that forgets its job stops beating in time.','track cell-specific gene activity and warn of drift'],['Low efficiency','Most treated cells never complete the reset.','design and rank improved proteins'],['Tissue differences','A dose that suits skin may harm liver.','model how each tissue responds'],['Delivery','The genes must reach the right cells, and only those.','help design more targeted carriers'],['Long-term safety','Some harms may take years to appear.','find patterns in long-running study data'],['Genetic variation','People may respond differently to one therapy.','help tailor therapies to the person'],['Cost of experiments','Reprogramming studies are slow and expensive.','choose the most useful experiments and automate routine work'],['Durability','Benefits might fade once the factors stop.','monitor and model how long effects last']].map(b=>`<details><summary>${b[0]}</summary><p>${b[1]} <b>AI may</b> ${b[2]}.</p></details>`).join('');
+
+// cards
+$('cards').innerHTML=[['Cellular differentiation','How cells gain specialized structures and jobs.','A student choosing a career.'],['Cellular reprogramming','Changing a cell\'s established identity or state.','Sending a specialist back to school.'],['Pluripotency','The ability to become virtually any cell type in the body.','A blank passport, valid everywhere.'],['Epigenetics','Control of gene activity without changing the DNA sequence.','Bookmarks in a cookbook.'],['DNA methylation','Chemical tags on DNA that influence which genes are used.','Sticky notes, many reading "skip this page".'],['Cellular senescence','Cells stop dividing but stay on, and may drive inflammation.','A retired worker who stays and complains loudly.'],['Biological age','An estimate of aging from measured traits, not birthdays.','Wear on the tires, not the model year.'],['Epigenetic clock','A statistical model that estimates age from epigenetic patterns.','Counting tree rings, with software.'],['Regenerative medicine','Repairing, replacing or restoring damaged cells, tissues and organs.','Restoring a house in place of patching it.'],['Partial reprogramming','Resetting some traits while trying to keep the cell\'s identity.','Clearing the cache but keeping your apps.']].map(c=>`<button type="button" class="card" aria-expanded="false"><span><b>${c[0]}</b><em aria-hidden="true">${c[1]}<u>${c[2]}</u></em></span></button>`).join('');
+$('cards').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.querySelector('em').setAttribute('aria-hidden',!o);b.querySelector('b').setAttribute('aria-hidden',o)};
+
+// quiz
+const Q=[['Why does a skin cell look and act unlike a heart cell?',['It lost the heart genes as it developed','It uses a different set of the same genes','It carries a different DNA sequence','It has fewer chromosomes than heart cells'],1,'Both carry essentially the same DNA. Epigenetic control decides which genes are active.'],['Why do some researchers leave out c-MYC?',['It blocks the action of OCT4','It cannot enter human cells','It is linked to cancer','It erases the DNA sequence'],2,'c-MYC drives growth, which speeds reprogramming and raises concern about tumors.'],['A treated skin cell reads younger and still makes collagen as skin. What happened?',['Partial reprogramming','Full reprogramming','Directed differentiation','Cellular senescence'],0,'The cell kept its identity while some age-related marks were reset.'],['What rose more than 50-fold in the OpenAI and Retro work?',['The lifespan of treated mice','The number of patients helped','The years removed from cell age','The expression of stem cell markers'],3,'The figure describes marker expression in lab-grown cells and says nothing about lifespan.'],['A therapy lowers a person\'s epigenetic clock by five years. What can you conclude?',['They will live five years longer','A molecular measure of aging changed','Their organs are five years younger','Their risk of disease has fallen'],1,'A clock is an estimate. Longer life or better health must be shown directly.'],['What is the main purpose of the first ER-100 trial?',['To prove that it cures glaucoma','To compare it with eye drops','To test safety and tolerability','To extend healthy lifespan'],2,'Phase 1 trials ask mainly about safety. Showing benefit takes larger, controlled trials.']];
+let ans={};try{ans=JSON.parse(get('yf-quiz'))||{}}catch{}
+const quiz=()=>{$('qs').innerHTML=Q.map((q,i)=>{const a=ans[i],d=a!==undefined;return `<div class="q"><h3>${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button type="button" data-i="${i}" data-v="${j}" ${d?'disabled':''} class="${d?(j===q[2]?'right':j===a?'wrong':'dim'):''}">${o}${d&&j===q[2]?' (correct)':d&&j===a?' (your answer)':''}</button>`).join('')}</div>${d?`<p tabindex="-1"><b>${a===q[2]?'Correct.':'Not quite.'}</b> ${q[3]}</p>`:''}</div>`}).join('');
+ const n=Object.keys(ans).length,r=Q.filter((q,i)=>ans[i]===q[2]).length;$('score').textContent=n<6?`${n} of 6 answered`:`You scored ${r} of 6. ${r===6?'You are ready for the full lesson.':r>3?'Good start. Revisit the ones you missed.':'Try the hill at the top again, then retake the quiz.'}`};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;ans[i]=+b.dataset.v;put('yf-quiz',JSON.stringify(ans));quiz();$('qs').children[i].querySelector('p').focus({preventScroll:true})};
+$('again').onclick=()=>{ans={};put('yf-quiz','{}');quiz()};quiz();
+
+$('orgs').innerHTML=[['Kyoto University CiRA','iPSC technology and regenerative medicine'],['Gladstone Institutes','stem cell biology and reprogramming'],['Altos Labs','cell rejuvenation and resilience'],['Retro Biosciences','reprogramming, longevity and AI-aided biology'],['OpenAI','AI models for protein design'],['Life Biosciences','clinical trials of partial reprogramming'],['Harvard Medical School','epigenetics and aging'],['Salk Institute','cell plasticity and regeneration']].map(o=>`<b>${o[0]}</b>: ${o[1]}`).join('<br>');
+$('reads').innerHTML=[['Takahashi and Yamanaka, Cell, 2006','https://doi.org/10.1016/j.cell.2006.07.024'],['Yamanaka, Nobel Lecture, 2012','https://www.nobelprize.org/prizes/medicine/2012/yamanaka/lecture/'],['Ocampo et al., Cell, 2016','https://doi.org/10.1016/j.cell.2016.11.052'],['Lu et al., Nature, 2020','https://doi.org/10.1038/s41586-020-2975-4'],['Gill et al., eLife, 2022','https://doi.org/10.7554/eLife.71624'],['CellOracle, Nature, 2023','https://doi.org/10.1038/s41586-022-05688-9'],['scGPT, Nature Methods, 2024','https://doi.org/10.1038/s41592-024-02201-0'],['OpenAI and Retro Biosciences, 2025',links[2025]],['ER-100 trial record, 2026',links[2026]]].map(r=>`<a href="${r[1]}">${r[0]}</a>`).join('<br>');
+}
+</script>
+</body>
+</html>
