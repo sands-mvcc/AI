@@ -1000,7 +1000,7 @@ var COURSE = {"lessons": [{"n": 1, "day": 1, "title": "AI Fundamentals for Educa
     document.body.style.overflow = open ? 'hidden' : '';
   }
   burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('show')); });
-  menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+  document.querySelector('.nav').addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && menu.classList.contains('show')) { setMenu(false); burger.focus(); }
   });
@@ -1056,13 +1056,13 @@ var COURSE = {"lessons": [{"n": 1, "day": 1, "title": "AI Fundamentals for Educa
   hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); ptr = e.pointerType === 'mouse' ? { x: e.clientX - b.left, y: e.clientY - b.top } : null; if (!raf) draw(); });
   hero.addEventListener('pointerleave', () => { ptr = null; if (!raf) draw(); });
   hero.addEventListener('click', e => { if (paused || e.target.closest('a,button')) return; const b = hero.getBoundingClientRect(); for (let i = 0; i < 36; i++) { const a = Math.random() * 7, v = 60 + Math.random() * 260; sparks.push({ x: e.clientX - b.left, y: e.clientY - b.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: 1, c: HUES[i % 6] }); } });
-  orbs.forEach(o => { o.draggable = false; o.onfocus = () => hover = o.matches(':focus-visible'); o.onblur = () => hover = false; o.onpointerenter = e => hover = e.pointerType === 'mouse'; o.onpointerleave = () => hover = false; });
+  orbs.forEach(o => { o.draggable = false; o.onfocus = () => { hover = o.matches(':focus-visible'); if (hover && !drag) vel = 0; }; o.onblur = () => hover = false; o.onpointerenter = e => { hover = e.pointerType === 'mouse'; if (hover && !drag) vel = 0; }; o.onpointerleave = () => hover = false; });
   const at = e => { const b = orbit.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); };
   orbit.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button')) return; drag = { a: at(e), t: e.timeStamp }; moved = 0; vel = 0; });
   addEventListener('pointermove', e => { if (!drag) return; let d = at(e) - drag.a; d = Math.atan2(Math.sin(d), Math.cos(d)); moved += Math.abs(d); if (moved > .04) orbit.classList.add('drag'); angle += d; vel = Math.max(-5, Math.min(5, d / Math.max(.008, (e.timeStamp - drag.t) / 1000))); drag = { a: at(e), t: e.timeStamp }; place(); });
   const drop = () => { drag = null; orbit.classList.remove('drag'); };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
-  orbit.addEventListener('click', e => { if (moved > .04) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  orbit.addEventListener('click', e => { if (moved > .04 && e.detail) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
   new ResizeObserver(size).observe(hero);
 })();
 </script>
